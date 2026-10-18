@@ -1,0 +1,47 @@
+path,bytes,proposed_tracking,reason
+data/raw/svi/CDCATSDR_SVI_2022_NYC.csv,3922739,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/svi/Documentation_CDCATSDR_SVI_2022.pdf,547800,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/census_tracts/2020_Census_Tracts_20261018.csv,7106087,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/census_tracts/Documentation_NYC_2020_Census_Tracts.pdf,147705,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/parks/Parks_Properties_20261018.csv,6840394,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/parks/Parks_Properties_Data_Dictionary.xlsx,68243,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/parks_access/served_areas_07_2023.cpg,5,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/parks_access/served_areas_07_2023.dbf,155,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/parks_access/served_areas_07_2023.prj,562,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/parks_access/served_areas_07_2023.sbn,132,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/parks_access/served_areas_07_2023.sbx,116,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/parks_access/served_areas_07_2023.shp,963244,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/parks_access/served_areas_07_2023.shp.xml,71941,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/parks_access/served_areas_07_2023.shx,108,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/parks_access/Walk-to-a-park_DataDictionary_20170901.xlsx,124932,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/parks_access/Walk_to_a_Park_Service_Area_20261018.csv,2281461,No (initial policy),Immutable source intake; retain locally. Consider selected small source CSVs only after provenance/license and public-release review.
+data/raw/osm/acquire_network.py,6218,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/Bronx_boundary.geojson,11381,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/Brooklyn_boundary.geojson,7191,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/fetch_supplement.py,961,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/logs/osmnx_2026-10-18.log,77159,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/Manhattan_boundary.geojson,18914,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/network_metadata.json,13849,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/nyc_walk_2026-10-18.gpkg,327122944,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/nyc_walk_2026-10-18.graphml,464651564,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/Queens_boundary.geojson,13447,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/README.txt,1873,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/requirements.txt,124,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/SHA256SUMS.txt,2348,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/source_cache/06dc4d57186db9a246e11580806c66dadf9f2c04.json,127168,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/source_cache/10834b2f6a9484f2ee53c6831bbd755b46e78972.json,24734,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/source_cache/2d28b6871fe11cce27855ef459fcad758a747a83.json,19238,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/source_cache/30d5ea85fe30a17a80b70f8b97de03f37a2328cd.json,13150,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/source_cache/9fc583c6a1317b65a712c01e38f20e32844620b4.json,10447,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/source_cache/e576458cd5f2e5ffba092982cb9214e269a5100b.json,180354325,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/source_cache/f78308343278fc04e46fae1cb9e3594488c8916f.json,4008,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/source_cache/pedestrian_cycleways_supplement.json,1900725,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/Staten_Island_boundary.geojson,2273,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/study_boundary.geojson,20846,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+data/raw/osm/validation_report.txt,1729,No (initial policy),Large/reproducible frozen network bundle; retain locally with manifest and checksums.
+.gitignore,452,Yes (review before commit),Project documentation or environment specification; inspect local-path provenance before public release.
+AGENTS.md,1643,Yes (review before commit),Project documentation or environment specification; inspect local-path provenance before public release.
+docs/data_manifest.csv,17855,Yes (review before commit),Project documentation or environment specification; inspect local-path provenance before public release.
+docs/decision_log.md,2116,Yes (review before commit),Project documentation or environment specification; inspect local-path provenance before public release.
+README.md,3735,Yes (review before commit),Project documentation or environment specification; inspect local-path provenance before public release.
+requirements.txt,253,Yes (review before commit),Project documentation or environment specification; inspect local-path provenance before public release.

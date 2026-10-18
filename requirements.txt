@@ -1,0 +1,10 @@
+# Core data/network packages pinned to the archived OSM build.
+# Python 3.12 recommended. No optimization solver selected yet.
+osmnx==2.1.1
+networkx==3.7
+geopandas==1.2.0
+shapely==2.2.0
+pandas==3.0.6
+numpy==2.5.4
+pyproj==3.8.0
+pyogrio==0.13.0
