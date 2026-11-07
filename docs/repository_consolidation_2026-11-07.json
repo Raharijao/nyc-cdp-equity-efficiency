@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-07",
+  "root_duplicates_removed_after_hash_match": [
+    {
+      "removed_duplicate": "Data_Cleaning_and_Integration_Plan_Gate0_Revised.docx",
+      "retained_canonical": "docs/references/Data_Cleaning_and_Integration_Plan_Gate0_Revised.docx",
+      "sha256": "443e5acf803c0fd989a96ba4d69223fe695bab585de8a3f56f668fdb8cf6f935"
+    },
+    {
+      "removed_duplicate": "implementation_report.md",
+      "retained_canonical": "outputs/approach_a_spatial_qa_2026-10-19/implementation_report.md",
+      "sha256": "c8e48dcb375a5668a327e78f1c4b3aac0495ed6d72b7a71eaddcfac44af66636"
+    }
+  ],
+  "canonical_submission": "docs/midterm_remediation_2026-11-07",
+  "canonical_originals": "docs/midterm_paper_2026-10-28",
+  "raw_data_changed": false,
+  "scientific_outputs_changed": false,
+  "optimization_rerun": false,
+  "redundant_backup_copies_retained_locally": true,
+  "navigation_snapshot": "docs/archive/navigation_2026-11-07/README_before_consolidation.md"
+}

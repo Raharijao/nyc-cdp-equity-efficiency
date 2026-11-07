@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-25",
+  "external_files_and_references_examined": 540,
+  "actions": {
+    "ALREADY_PRESENT_BYTE_IDENTICAL": 452,
+    "COPIED_AND_HASH_VERIFIED": 88
+  },
+  "copied_bytes": 14458876,
+  "previously_existing_files_verified_unchanged": 683,
+  "excluded_runtime_directories": [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "github-cli",
+    "node_modules",
+    "python_packages"
+  ],
+  "deleted_or_moved_files": 0,
+  "raw_or_frozen_source_changes": false
+}

@@ -1,0 +1,17 @@
+{
+  "seed": 6982026,
+  "restarts": 12,
+  "max_swaps": 1000,
+  "pilot_p": 20,
+  "exploratory_p": [5, 10, 20, 40, 80],
+  "primary_alpha": 1.0,
+  "sensitivity_alpha": [0.5, 2.0],
+  "distance_bands_m": [500, 1000, 2000, 5000],
+  "high_svi_cutoff": 0.75,
+  "equal_distance_tolerance_m": 0.000001,
+  "matrix_sha256": "c49693f7130f5b5d036b0606a590aa1b1939a38bcda0f1b379bfc36496200729",
+  "primary_algorithm": "deterministic best-improvement full 1-swap local search; multi-start; all candidates and finite pairs retained",
+  "full_milp_pilot_time_limit_seconds": 60,
+  "full_milp_gap_target": 0.001,
+  "main_scenario_rule": "Choose p=5 and p=80, and the interior p with maximum vertical distance below the straight line joining endpoints in log2(p) versus baseline population mean; lock before Model B. If elbow strength <0.05 of endpoint range, use p=20 fallback."
+}

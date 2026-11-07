@@ -1,0 +1,99 @@
+{
+  "core_directory": "data/interim/core_66d52f0a53d01ca6",
+  "core_quality_summary": "data/interim/core_66d52f0a53d01ca6/data_quality_summary.json",
+  "core_reproducibility_check": "data/interim/core_66d52f0a53d01ca6/reproducibility_check.json",
+  "svi_rank_provenance": "data/interim/svi_rank_provenance/rank_universe_verification.json",
+  "preferred_network_graphml": "data/interim/osm_snapshot_20261018T174221Z/nyc_walk.graphml",
+  "preferred_network_gpkg": "data/interim/osm_snapshot_20261018T174221Z/nyc_walk.gpkg",
+  "preferred_network_metadata": "data/interim/osm_snapshot_20261018T174221Z/network_metadata.json",
+  "original_network_qa": "data/interim/osm_original_qa/network_structural_qa.json",
+  "raw_archive_unchanged": true,
+  "spatial_acceptance": "14 repairs accepted; active tract/Parks CSV EPSG:4326 export CRS verified by official metadata and exact samples",
+  "routing_readiness": "Exact approved midterm origin/candidate/cohort universe passes directed reachability and matrix QA",
+  "modeling_readiness": "PRELIMINARY_MODELING_COMPLETED_VALIDATED_HEURISTIC_RESULTS",
+  "integration_diagnostics_2026_10_19": {
+    "report": "outputs/integration_diagnostics_2026-10-19/integration_review.md",
+    "decision_register": "outputs/integration_diagnostics_2026-10-19/one_page_decision_register.pdf",
+    "map_gallery": "outputs/integration_diagnostics_2026-10-19/map_gallery.html",
+    "configuration": "docs/candidate_screen_proposal_2026-10-19",
+    "status": "PROPOSED_NOT_APPROVED",
+    "origin_components_in_proposed_common_cohort": 32,
+    "final_policy_unchanged": true
+  },
+  "approach_a_spatial_qa_2026_10_19": {
+    "directory": "outputs/approach_a_spatial_qa_2026-10-19",
+    "report": "outputs/approach_a_spatial_qa_2026-10-19/implementation_report.md",
+    "summary": "outputs/approach_a_spatial_qa_2026-10-19/data_quality_summary.csv",
+    "status": "PROVISIONAL_QA_COMPLETED_APPROVAL_GATES_PENDING",
+    "working_crs": "EPSG:32618 approved",
+    "passed_proxy_properties_in_unapproved_superset": 909,
+    "LC_origins_without_superset_proxy_in_component": 44,
+    "candidate_filter_approved": false,
+    "final_matrix_created": false
+  },
+  "focused_reachability_review_2026_10_19": {
+    "directory": "outputs/focused_reachability_review_2026-10-19",
+    "zip": "outputs/focused_reachability_review_2026-10-19.zip",
+    "report": "outputs/focused_reachability_review_2026-10-19/implementation_report.md",
+    "executive_summary": "outputs/focused_reachability_review_2026-10-19/executive_summary.md",
+    "derived_graph": "outputs/focused_reachability_review_2026-10-19/routing_view/provisional_restricted_walk.graphml.gz",
+    "status": "PROVISIONAL_INVESTIGATION_COMPLETED_NOT_FINAL_MATRIX_READY",
+    "physical_unreachable_resident_population": "NOT_ESTABLISHED",
+    "original_44_retained": true,
+    "original_populated_exceptions": 32,
+    "likely_representation_affected_population": 135912,
+    "stronger_probe_population_within_250m": 130643,
+    "derived_fixed_origin_failure_population": 314333,
+    "no_origins_replaced": true
+  },
+  "midterm_integration_2026_10_25": {
+    "directory": "outputs/midterm_integration_2026-10-25",
+    "report": "outputs/midterm_integration_2026-10-25/implementation_report.md",
+    "summary": "outputs/midterm_integration_2026-10-25/summary.json",
+    "configuration": "docs/midterm_spatial_configuration_2026-10-25.json",
+    "status": "BLOCKED_BEFORE_MATRIX",
+    "matrix_created": false,
+    "routable_candidates": 431,
+    "additional_unresolved_tracts": 12,
+    "additional_unresolved_population": 49540
+  },
+  "final_prematrix_review_2026_10_25": {
+    "directory": "outputs/final_prematrix_review_2026-10-25",
+    "report": "outputs/final_prematrix_review_2026-10-25/implementation_report.md",
+    "status": "REVIEW_COMPLETE_DECISIONS_REQUIRED",
+    "actual_unresolved_tracts": 12,
+    "actual_unresolved_population": 49540,
+    "active_source_CRS_gate": "RESOLVED",
+    "proposal_only": true,
+    "matrix_created": false
+  },
+  "approved_midterm_matrix_2026_10_25": {
+    "directory": "outputs/approved_midterm_matrix_2026-10-25",
+    "matrix": "outputs/approved_midterm_matrix_2026-10-25/preliminary_walking_distance_m.npz",
+    "report": "outputs/approved_midterm_matrix_2026-10-25/implementation_report.md",
+    "status": "READY FOR PRELIMINARY P-MEDIAN MODELING",
+    "matrix_created": true,
+    "optimization_run": false,
+    "modeled_tracts": 2226,
+    "modeled_population": 8594727,
+    "candidate_properties": 431,
+    "temporary_four_excluded_population": 11576,
+    "sha256": "c49693f7130f5b5d036b0606a590aa1b1939a38bcda0f1b379bfc36496200729"
+  },
+  "pmedian_modeling_2026_10_28": {
+    "directory": "outputs/modeling_2026-10-28",
+    "report": "outputs/modeling_2026-10-28/reports/midterm_methods_results.md",
+    "summary": "outputs/modeling_2026-10-28/results_summary.json",
+    "status": "COMPLETE_VALIDATED_HEURISTIC_RESULTS",
+    "scientific_runs": 10,
+    "main_p": [
+      5,
+      20,
+      80
+    ],
+    "representative_p": 20,
+    "globally_certified_optima": 0,
+    "all_input_artifacts_preserved": true,
+    "package": "outputs/modeling_2026-10-28.zip"
+  }
+}

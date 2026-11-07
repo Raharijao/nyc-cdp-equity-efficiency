@@ -1,0 +1,149 @@
+Yes. **Codex can handle most of the repository setup and file organization**, especially if you use it on your local machine with access to the folder containing your downloaded datasets. Codex can read/edit files and run terminal commands in a repo, which is exactly the kind of mildly tedious setup work humans invented computers to avoid. [OpenAI Help Center](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex?utm_source=chatgpt.com)
+
+The cleanest split would be:
+
+| Task | Codex can do it? | Notes |
+|---|---:|---|
+| Create project folder structure | **Yes** | `data/raw`, `src`, `notebooks`, `outputs`, etc. |
+| Initialize Git repository | **Yes** | `git init`, branch setup, first commit |
+| Create `.gitignore` | **Yes** | Especially important for large GIS/network files |
+| Create `README.md` | **Yes** | Can scaffold project description and reproduction steps |
+| Create `requirements.txt` / environment file | **Yes** | Better once we know the Python packages |
+| Create `data_manifest.csv` | **Yes** | Can scaffold and potentially populate it from filenames |
+| Create/maintain `decision_log.md` | **Yes** | Give it our frozen decisions |
+| Move your downloaded files into the right folders | **Yes, if Codex has local folder access** | It needs permission to access both source and project folders |
+| Inspect filenames and file sizes | **Yes** | Useful for deciding what Git should track |
+| Add selected files to Git | **Yes** | It can stage/commit files |
+| Create GitHub repo remotely | **Potentially** | Depends on GitHub/CLI credentials and permissions in its environment |
+| Push commits to GitHub | **Yes, with authenticated Git access** | Codex is intended for direct repo editing/pushing workflows. [OpenAI Help Center](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt%252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525252525253F.xls?utm_source=chatgpt.com) |
+| Decide scientifically which dataset is correct | **Should not do alone** | This is where our data-acquisition/research-design layer should remain in charge |
+| Clean/model the data | **Later** | Separate phase |
+
+### What I would have Codex do **right now**
+
+Give it access to the folder where you downloaded the data and ask it to create this:
+
+```text
+nyc-cdp-equity-efficiency/
+│
+├── README.md
+├── AGENTS.md
+├── .gitignore
+├── requirements.txt
+│
+├── docs/
+│   ├── decision_log.md
+│   └── data_manifest.csv
+│
+├── data/
+│   ├── raw/
+│   │   ├── svi/
+│   │   ├── census_tracts/
+│   │   ├── parks/
+│   │   ├── parks_access/
+│   │   ├── community_districts/
+│   │   ├── acs/
+│   │   └── osm/
+│   ├── interim/
+│   └── processed/
+│
+├── notebooks/
+│
+├── src/
+│   ├── data/
+│   ├── features/
+│   ├── models/
+│   └── analysis/
+│
+└── outputs/
+    ├── figures/
+    ├── maps/
+    ├── tables/
+    └── model_results/
+```
+
+Then have it **copy or move each downloaded source file into the appropriate `data/raw/...` folder without modifying the files**.
+
+I would also explicitly instruct Codex:
+
+> Do not rename, transform, unzip, clean, convert, or overwrite raw datasets unless I explicitly approve it. Preserve original downloaded files.
+
+That matters. Otherwise a coding agent may decide to be “helpful,” which is historically how perfectly good raw data gets turned into mystery meat.
+
+### GitHub part
+
+I would **not have it commit everything blindly**.
+
+Have Codex first report something like:
+
+```text
+File
+Size
+Proposed Git tracking: Yes/No
+Reason
+```
+
+Then we approve the strategy.
+
+Likely:
+
+```text
+SVI CSV                  Git: yes
+ACS CSV                  Git: yes
+README / manifest        Git: yes
+Decision log             Git: yes
+Code                     Git: yes
+
+Large Parks GIS files    Git: maybe
+Census GIS files         Git: maybe
+OSM graph / PBF          Git: no
+Large matrices           Git: no
+```
+
+For excluded files, Codex can put them in `.gitignore` while keeping the local files exactly where the code expects them.
+
+### `AGENTS.md` is particularly useful
+
+Current Codex supports repository-level `AGENTS.md` instructions, and OpenAI specifically recommends it as a way to tell Codex how to work inside a project. [OpenAI Help Center](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan?utm_source=chatgpt.com)
+
+For this project, I would put things in there like:
+
+```text
+# Project instructions
+
+This repository contains a DATA 698 capstone.
+
+Do not modify files under data/raw/.
+
+Raw data must remain exact copies of downloaded source files.
+
+Use Python as the primary language.
+
+Use notebooks for exploratory work and src/ for reusable code.
+
+Do not substitute geographies or datasets without explicit approval.
+
+The optimization unit is the 2020 Census tract.
+
+The primary SVI population field is E_TOTPOP.
+
+The primary vulnerability field is RPL_THEMES.
+
+Do not treat researcher-constructed candidate sites as official NYCEM sites.
+
+Do not commit large OSM or generated network files unless explicitly approved.
+```
+
+That way every future Codex session starts with the project's house rules instead of rediscovering civilization from scratch.
+
+### Local Codex versus cloud Codex
+
+For **this specific task, local Codex is preferable** because your datasets are already sitting on your computer.
+
+The ChatGPT desktop/Codex environment can work with local folders when you grant access. Cloud Codex can work with repositories too, but then you'd have to deal with getting the uncommitted/raw datasets into the cloud environment first, which rather defeats the convenience. [OpenAI Help Center](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex?utm_source=chatgpt.com)
+
+So the workflow I recommend is:
+
+**Your downloaded-data folder → local Codex → create project structure → organize files → inspect sizes → create `.gitignore` → initialize Git → commit appropriate files → create/push GitHub repository.**
+
+The one part **I would keep under our control** is deciding what each dataset means and whether it belongs in the methodology. Codex should organize the warehouse. It should not suddenly become the urban emergency-planning department.

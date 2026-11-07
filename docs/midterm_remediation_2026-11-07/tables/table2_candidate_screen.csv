@@ -1,0 +1,5 @@
+Screening rule,Rationale,Properties removed,Properties remaining
+Identity mapping,One GISPROPNUM per property,0,"2,061"
+Combined attribute rules,Retain allowed category and jurisdiction combinations,"1,116",945
+At least one acre,Remove very small properties,316,629
+Validated access proxy,Require a computational pedestrian connection,198,431

@@ -7,6 +7,7 @@
 !/outputs/**/.gitkeep
 
 # Python and notebook artifacts
+/work/
 __pycache__/
 *.py[cod]
 .venv/
@@ -58,3 +59,7 @@ desktop.ini
 *.log
 *.pem
 *.key
+
+# Canonical originals are tracked once in docs/midterm_paper_2026-10-28/.
+# Keep redundant pre-remediation document copies locally for checksum audits.
+/docs/midterm_remediation_2026-11-07/pre_remediation/DATA_698_*

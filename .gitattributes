@@ -1,0 +1,4 @@
+* -text
+# Preserve byte-identical research records and checksum inputs across platforms.
+*.docx binary
+*.pdf binary

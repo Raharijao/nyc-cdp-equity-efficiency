@@ -1,0 +1,81 @@
+{
+  "status": "PROJECT_LEAD_APPROVED_MIDTERM_CONFIGURATION",
+  "recorded_date": "2026-10-25",
+  "midterm_date": "2026-10-28",
+  "approval_source": "User supplied planning memo and attached project-lead APPROVED decision in current chat",
+  "working_crs": "EPSG:32618",
+  "routing_cost": "frozen edge length meters",
+  "source_network": "unchanged frozen 2026-10-18",
+  "primary_acres": 1,
+  "sensitivity_acres": [
+    0.5,
+    2
+  ],
+  "acreage_interpretation": "TOTAL PROPERTY AREA, not usable operational CDP area",
+  "repairs_accepted": [
+    "B007",
+    "B030",
+    "B082",
+    "B166",
+    "M039",
+    "M107",
+    "M141",
+    "M144",
+    "Q012B",
+    "R129",
+    "X039",
+    "X092",
+    "X101",
+    "X148B"
+  ],
+  "source_geometry_preserved": true,
+  "origin_rule": "largest polygon point-on-surface; nearest acceptable retained node inside that polygon within 250m; no candidate input",
+  "origin_acceptability_implementation": "has retained incident arc; component >2 nodes; at least one non-indoor, non-level-only retained incident source segment. Components >2 are NOT assumed to reach candidates.",
+  "origin_component_size_sensitivity": [
+    2,
+    10,
+    50,
+    100
+  ],
+  "origin_acceptability_limitation": "The memo does not quantify trivial components. >2 is a minimal structural interpretation; additional thresholds are reported only, not selected by candidate reachability.",
+  "gate_interpretation": "not tagged locked and no explicit prohibition is retained with sensitivity flag; physical unlocked status is not established",
+  "unclassified_general_access": "manual hold; not silently considered public",
+  "directional_foot_tags": "manual hold pending explicit directional interpretation",
+  "matrix_cost": "minimum directed network cost plus proportional same-edge offset over all validated property crossings; no off-network origin connector",
+  "nonfinite_cells": "retain infinity for disconnected pairs; each included demand must reach >=1 candidate",
+  "optimization_authorized": false,
+  "csv_source_crs": "prior inferred EPSG:4326; provenance verification remains distinct from approved working CRS",
+  "primary_routing_policy": {
+    "hard_exclude_foot": [
+      "no",
+      "private"
+    ],
+    "hard_exclude_general_access_without_same_source_foot_override": [
+      "no",
+      "private"
+    ],
+    "pedestrian_overrides": [
+      "yes",
+      "designated",
+      "permissive"
+    ],
+    "locked_barriers": "exclude",
+    "keep_flag_general_access": [
+      "customers",
+      "destination"
+    ],
+    "keep_flag": "conditional without unconditional prohibition; gate without explicit prohibition/not tagged locked",
+    "manual_hold_foot": "customers,destination,permit,other unrecognized pedestrian-specific values",
+    "unclassified_general_access": "manual hold",
+    "directional_foot_tags": "manual hold",
+    "different_source_way_override": "never"
+  },
+  "demand_cohort": {
+    "missing_rank": "exclude from both principal models; retain rows; 10895 residents",
+    "unmatched_36085990100": "retain; ineligible; no imputation",
+    "sea_gate_36047033600": "retain; temporary matrix exclusion; 5269 residents",
+    "additional_unreachable": "material QA block, not automatically excluded"
+  },
+  "category_mapping_reference": "tables/applied_category_jurisdiction_lookup.csv",
+  "candidate_access": "multiple computationally validated pedestrian edge-boundary crossings only; no crossing means not routable; not official entrances"
+}

@@ -1,0 +1,138 @@
+Mostly yes. The planner did a strong job, but it has become a little too fond of gates, approvals, manifests, and other bureaucratic wildlife. The core technical findings are useful; I would make **a few important corrections before handing this to the coding GPT**.
+
+The biggest issue is that the document treats too many things as blockers for “final coding release.” In reality, we can already begin cleaning SVI, tracts, Parks attributes, the tract-SVI join, and OSM QA. The document itself actually recognizes this in Stages A and B. Data_Cleaning_and_Integration_P… So I would explicitly divide the plan into **“can implement now”** versus **“must resolve before accessibility/modeling.”**
+
+### What I would change
+
+1. **Do not let missing park entrances block the whole cleaning pipeline.**  
+   This is genuinely an unresolved issue. The Walk-to-a-Park files are service polygons, not entrances, exactly as we suspected. Data_Cleaning_and_Integration_P…
+
+   But that blocks **candidate access-point creation and routing**, not:
+   - SVI cleaning
+   - tract cleaning
+   - SVI/tract integration
+   - Parks cleaning
+   - preliminary candidate filtering
+   - OSM graph QA
+
+   So label it a **routing-stage blocker**, not a cleaning-stage blocker.
+
+2. **I would seriously consider rebuilding the OSM network now.**  
+   The frozen graph has an October base response but a July supplementary response. Data_Cleaning_and_Integration_P… That is reproducible, but awkward to explain and completely unnecessary if we can simply make one clean acquisition now.
+
+   Since we haven't done analysis with it yet, this is exactly the moment to fix it rather than dragging a weird three-month timestamp discrepancy into the paper.
+
+   My recommendation:
+   > Re-extract the NYC pedestrian graph once from a consistent acquisition session, archive it, checksum it, and then freeze that version permanently.
+
+   Much cleaner.
+
+3. **The 3,225 OSM components should not automatically be treated as alarming.**  
+   The graph contains 355,757 nodes and the largest component alone has 284,094 nodes, with another very large component of 60,334. Data_Cleaning_and_Integration_P… NYC has islands, park paths, disconnected pedestrian fragments, piers, and other weird little network organisms.
+
+   The real question is not:
+   > “Why are there 3,225 components?”
+
+   It is:
+   > “Do our tract origins and candidate sites snap to components that allow meaningful routing?”
+
+   So keep the component count as QA, but don't treat it as a methodological crisis yet.
+
+4. **Resolve the SVI ranking-universe provenance before modeling, but not before cleaning.**  
+   The planner correctly noticed that a statewide file does not prove whether `RPL_THEMES` was ranked against New York State or nationally. Data_Cleaning_and_Integration_P…
+
+   That's worth verifying from CDC documentation/download provenance.
+
+   But again, this doesn't stop us from cleaning the file. We simply preserve the provided ranks and postpone interpretation until provenance is confirmed.
+
+5. **The 11 populated tracts with missing SVI need an explicit policy before Model A vs Model B comparison.**  
+   This is one of the genuinely important decisions.
+
+   There are 11 populated tracts representing 10,895 people, about 0.126% of the SVI population. Data_Cleaning_and_Integration_P…
+
+   I agree completely with the planner that we should **not silently drop them**, because then the population-weighted and vulnerability-weighted models could operate on different demand sets.
+
+   For now:
+   - preserve them,
+   - flag `rank_unavailable`,
+   - don't impute,
+   - decide the modeling cohort later.
+
+6. **The single unmatched Census tract is fine to preserve.**  
+   Tract `36085990100` exists in the geometry but not SVI. The planner properly keeps it with missing attributes rather than inventing population zero. Data_Cleaning_and_Integration_P…
+
+   No change needed there.
+
+7. **Do not over-engineer “logical Parks properties” yet.**  
+   The audit found all 2,061 `GISPROPNUM`s are unique, and dissolving by that identifier would currently do nothing. Data_Cleaning_and_Integration_P…
+
+   I would therefore keep:
+   > one `GISPROPNUM` = one preliminary candidate property
+
+   unless we discover a specific reason to merge sites.
+
+   The proposed full “logical-property crosswalk approval process” is defensible, but it risks creating three days of administrative archaeology over something that may not matter for the capstone.
+
+8. **Candidate filtering does need a project-level decision soon.**  
+   This is probably the biggest substantive decision we still owe the coding pipeline.
+
+   Parks has useful categories like Neighborhood Park, Playground, Garden, Triangle/Plaza, etc., but `CLASS` is useless because every row is `PARK`. Data_Cleaning_and_Integration_P…
+
+   We need to establish a transparent initial rule such as:
+   - eligible park categories,
+   - minimum acreage if any,
+   - treatment of jointly operated sites,
+   - treatment of gardens/triangles,
+   - invalid-geometry policy.
+
+   That should be a **research decision**, not something Codex invents.
+
+9. **ACS and Community Districts can remain deferred.**  
+   They are absent, but neither should block the midterm. The document correctly identifies ACS as sensitivity-only and Community Districts as reporting-only. Data_Cleaning_and_Integration_P…
+
+   Given the Oct. 28 midterm, I would not spend time acquiring/cleaning them until the core pipeline works.
+
+---
+
+### The revised priority I would give the planner
+
+Instead of “final coding release remains conditional,” I would have it produce this distinction:
+
+**Green, implement immediately**
+- raw-file checksum/manifest
+- SVI cleaning
+- NYC filtering
+- Census tract cleaning
+- canonical GEOIDs
+- tract-SVI left join
+- exception report
+- Parks attribute cleaning
+- Parks geometry diagnostics/repairs into interim outputs
+- OSM graph structural QA
+
+**Yellow, needs our decision soon**
+- SVI missing-rank treatment
+- candidate-site eligibility/filter
+- treatment of 14 invalid park geometries
+- tract representative-point method
+- whether to regenerate the mixed-date OSM graph
+
+**Red, cannot implement yet**
+- true Parks entrance/access-point layer
+- snapping candidates to network
+- full tract-to-candidate cost matrix
+- final accessibility analysis
+
+**Deferred**
+- ACS robustness
+- Community District reporting
+
+That hierarchy is much more useful operationally than making the whole project appear “blocked.”
+
+### One thing I would fix immediately
+
+**Regenerate the OSM graph cleanly if feasible.**
+
+Everything else is normal research-data messiness. The mixed-date OSM extraction is a self-inflicted reproducibility blemish that we can eliminate now, before anything depends on it.
+
+Overall, though, this is a strong audit. It found exactly the kinds of problems we wanted the planner to catch: the Parks entrance misconception, statewide SVI file, the 11 missing ranks, the unmatched tract, the 14 bad park geometries, and the OSM timestamp issue. That's the planner doing its job rather than cheerfully declaring every CSV “clean.”

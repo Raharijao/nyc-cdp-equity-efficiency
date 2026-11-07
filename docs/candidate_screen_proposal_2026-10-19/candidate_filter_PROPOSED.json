@@ -1,0 +1,39 @@
+{
+  "version": "DRAFT_2026-10-19",
+  "approved": false,
+  "applies_to": "diagnostic sensitivity only; not accepted candidates",
+  "threshold_label": "minimum total Parks property acreage screening threshold",
+  "threshold_acres": [
+    0.5,
+    1,
+    2
+  ],
+  "threshold_comparison": ">=",
+  "acres_meaning": "reported total property acreage; not usable CDP footprint or capacity",
+  "type_lookup": "typecategory_lookup_PROPOSED.csv",
+  "subcategory_lookup": "subcategory_lookup_PROPOSED.csv",
+  "jurisdiction_lookup": "jurisdiction_lookup_PROPOSED.csv",
+  "unknown_type": "REVIEW",
+  "missing_subcategory": "INHERIT_TYPE_WITH_MISSING_FLAG",
+  "rule_precedence": [
+    "collect every reason",
+    "explicit category/subcategory or retired exclusion",
+    "acreage below scenario threshold excludes for that scenario",
+    "otherwise unresolved jurisdiction or invalid original geometry means REVIEW",
+    "otherwise PROPOSED_PASS; never final eligibility"
+  ],
+  "repairs": "unaccepted; no repair substitutes for source geometry",
+  "property_identity": "one GISPROPNUM; no merge",
+  "boundary_points_on_maps": "visual markers only, not access locations",
+  "origin_flags_proposed": {
+    "largest_component_share_review_below": 0.75,
+    "snap_review_above_m": 100,
+    "snap_strong_review_above_m": 250,
+    "automatic_drop": false
+  },
+  "access_fallback": null,
+  "final_eligibility": null,
+  "final_common_model_cohort": null,
+  "origin_method_approval": null,
+  "p_values": null
+}

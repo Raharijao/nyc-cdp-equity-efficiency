@@ -1,0 +1,4 @@
+import sys
+sys.path.insert(0,'work/python_packages');import pandas as pd
+from pathlib import Path
+r=Path('outputs/focused_reachability_review_2026-10-19/tables');d=pd.read_csv(r/'all_44_origin_investigations.csv',dtype={'GEOID':str});c=pd.read_csv(r/'component_geometry_and_source_context.csv');x=d.merge(c,left_on='original_component_id',right_on='original_component_id');print(x[x.population.gt(0)][['GEOID','population','same_largest_part_alternative_displacement_m','minimum_node_to_node_gap_to_baseline_proxy_component_m','has_indoor_or_level_tags']].to_string(index=False));print('indoor',x[x.population.gt(0)&x.has_indoor_or_level_tags].population.agg(['count','sum']).to_dict());print('alt max',x[x.population.gt(0)].same_largest_part_alternative_displacement_m.max());print('corrected restored',pd.read_csv(r/'all_2325_origin_reachability_before_after.csv').query('not has_any_QA_superset_access_in_component and derived_plus_override_correction_reaches_proxy').shape)

@@ -1,0 +1,9 @@
+# Python 3.12; versions actually used for October 28 modeling.
+# Separate from the historical isolated GIS environment. Do not combine pins.
+numpy==2.1.1
+scipy==1.15.2
+numba==0.65.1
+pandas==2.2.3
+geopandas==1.0.1
+matplotlib==3.9.2
+psutil==6.1.0

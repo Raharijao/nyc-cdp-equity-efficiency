@@ -1,0 +1,437 @@
+For your capstone, I would use **OSMnx to extract a pedestrian network directly from OpenStreetMap, then freeze the resulting graph as GraphML**. That matches the data-feasibility plan we already established: the project specifically calls for an archived OSM walking network, with the extraction date, boundary, settings, software version, and node/edge counts recorded. Data Feasibility Audit for an N… Your proposal likewise says the exact Fall 2026 pedestrian network will be archived for reproducibility. DATA_698_Proposal_NYC_CDP_Equit…
+
+I would **not** use a shapefile road layer as the primary network. Shapefiles are lovely if your goal is to stare at lines. They are less lovely when you need an actual routable graph with connectivity, directionality, bridges, tunnels, paths, and crossings.
+
+### Recommended setup
+
+Use:
+
+- **Source:** OpenStreetMap
+- **Downloader/network builder:** OSMnx
+- **Network type:** `"walk"`
+- **Working Python object:** NetworkX `MultiDiGraph`
+- **Main saved format:** **GraphML**
+- **Optional GIS copy:** GeoPackage
+- **Optional raw-source archive:** Geofabrik New York `.osm.pbf`
+
+OSMnx's `"walk"` network type is specifically designed to create a walkable network from OSM rather than merely downloading roads. It models OSM networks as nonplanar graphs, meaning bridges and tunnels do not magically become intersections just because their lines cross on a map. For walking networks, OSMnx also creates the graph bidirectionally by default. [OSMnx](https://osmnx.readthedocs.io/en/stable/user-reference.html?highlight=shortest_path\&utm_source=chatgpt.com)
+
+## Step 1: Create a project folder
+
+Make something like:
+
+```text
+DATA698/
+│
+├── data/
+│   ├── raw/
+│   │   └── osm/
+│   ├── processed/
+│   │   └── network/
+│   └── metadata/
+│
+├── notebooks/
+└── scripts/
+```
+
+The important bit is that the finished network should live somewhere permanent in your project and **not be downloaded fresh every time you run the notebook**.
+
+## Step 2: Create a Python environment
+
+If you're using Anaconda/Miniconda, open **Anaconda Prompt** and run:
+
+```bash
+conda create -n data698 python=3.12
+conda activate data698
+pip install osmnx
+```
+
+Then test:
+
+```python
+import osmnx as ox
+
+print(ox.__version__)
+```
+
+Current OSMnx documentation is for version **2.1.1**, so recording your installed version matters for reproducibility. [OSMnx](https://osmnx.readthedocs.io/en/stable/internals-reference.html?utm_source=chatgpt.com)
+
+If you're using Jupyter:
+
+```bash
+pip install jupyter
+jupyter notebook
+```
+
+## Step 3: Download the NYC walking network
+
+The simplest defensible first extraction is:
+
+```python
+import osmnx as ox
+
+place = "New York City, New York, USA"
+
+G = ox.graph.graph_from_place(
+    place,
+    network_type="walk",
+    simplify=True,
+    retain_all=True,
+    truncate_by_edge=True
+)
+```
+
+What that does:
+
+`graph_from_place()` gets the NYC boundary and queries OpenStreetMap through Overpass for a network inside it. `"walk"` tells OSMnx to build a pedestrian-oriented network rather than a driving network. Large geographic requests are automatically subdivided by OSMnx if necessary. [OSMnx](https://osmnx.readthedocs.io/en/stable/user-reference.html?highlight=shortest_path\&utm_source=chatgpt.com)
+
+I recommend **`retain_all=True` for your project**. The default keeps only the largest connected component. That is often convenient, but NYC contains islands, parks, pedestrian paths, ferry-adjacent pieces, and other disconnected components. Throwing them away automatically is a methodological decision you probably do not want software making behind your back.
+
+Likewise, `truncate_by_edge=True` helps retain connections crossing your study-area boundary instead of chopping every link precisely at the municipal polygon.
+
+## Step 4: Inspect what you actually downloaded
+
+Immediately check the network:
+
+```python
+print(G)
+
+print("Nodes:", len(G.nodes))
+print("Edges:", len(G.edges))
+print("CRS:", G.graph["crs"])
+```
+
+You can also inspect some edge attributes:
+
+```python
+u, v, key, data = next(iter(G.edges(keys=True, data=True)))
+
+print(data)
+```
+
+Typical edge information may include things such as:
+
+```text
+length
+highway
+name
+osmid
+bridge
+tunnel
+access
+geometry
+```
+
+OSMnx's graph construction preserves relevant OSM network topology, and its documentation specifically notes that bridges and tunnels are modeled correctly rather than flattened into a 2D line network. [OSMnx](https://osmnx.readthedocs.io/en/stable/getting-started.html?utm_source=chatgpt.com)
+
+## Step 5: Save the exact graph immediately
+
+This is one of the most important steps in your whole workflow.
+
+```python
+ox.io.save_graphml(
+    G,
+    filepath="data/processed/network/nyc_walk_2026-10-18.graphml"
+)
+```
+
+That `.graphml` becomes the **canonical network used in the analysis**.
+
+OSMnx explicitly recommends GraphML when saving a graph for later OSMnx work. It preserves the graph structure much better than converting everything into generic GIS line features. [OSMnx](https://osmnx.readthedocs.io/en/stable/internals-reference.html?utm_source=chatgpt.com)
+
+From that point onward, do **not** redownload OSM every time.
+
+Instead:
+
+```python
+G = ox.io.load_graphml(
+    "data/processed/network/nyc_walk_2026-10-18.graphml"
+)
+```
+
+Now your November analysis is using the same October network, even though OpenStreetMap itself may have changed.
+
+That solves the reproducibility problem identified in your feasibility audit: OSM is continuously updated, so simply saying "downloaded NYC from OSM" would not guarantee that somebody could reproduce the same network later. Data Feasibility Audit for an N…
+
+## Step 6: Also save a GeoPackage
+
+I would create a secondary GIS-friendly copy:
+
+```python
+ox.io.save_graph_geopackage(
+    G,
+    filepath="data/processed/network/nyc_walk_2026-10-18.gpkg",
+    directed=True
+)
+```
+
+That gives you layers you can inspect in QGIS or ArcGIS.
+
+So:
+
+```text
+nyc_walk_2026-10-18.graphml
+```
+
+is the **analysis master**, while:
+
+```text
+nyc_walk_2026-10-18.gpkg
+```
+
+is the **human-friendly GIS version**.
+
+Do not make the GeoPackage your sole network archive. GraphML is the better file for restoring the OSMnx graph exactly. OSMnx's own documentation recommends GraphML for saving/loading networks and GeoPackage for GIS software. [OSMnx](https://osmnx.readthedocs.io/en/stable/internals-reference.html?utm_source=chatgpt.com)
+
+## Step 7: Save metadata about the extraction
+
+Create something like:
+
+```text
+data/metadata/osm_network_metadata.txt
+```
+
+and record:
+
+```text
+Dataset:
+OpenStreetMap pedestrian network for New York City
+
+Study area:
+New York City, NY, USA – five boroughs
+
+Extraction date:
+2026-10-18
+
+Software:
+Python 3.12
+OSMnx 2.1.1
+
+Extraction function:
+osmnx.graph.graph_from_place()
+
+Query:
+"New York City, New York, USA"
+
+network_type:
+walk
+
+simplify:
+True
+
+retain_all:
+True
+
+truncate_by_edge:
+True
+
+Saved graph:
+nyc_walk_2026-10-18.graphml
+
+Node count:
+[fill in]
+
+Edge count:
+[fill in]
+
+Source:
+OpenStreetMap contributors
+
+License:
+Open Data Commons Open Database License (ODbL)
+```
+
+This is basically the reproducibility checklist already recommended in your feasibility review: **timestamp + boundary + OSMnx version + network type/filter + simplification + graph node/edge counts**. Data Feasibility Audit for an N…
+
+## Step 8: Create a projected copy for NYC
+
+OSM downloads will initially use geographic coordinates.
+
+For some spatial work, make a projected graph:
+
+```python
+G_proj = ox.projection.project_graph(G)
+```
+
+Then:
+
+```python
+print(G_proj.graph["crs"])
+```
+
+OSMnx will choose an appropriate projected CRS automatically. [OSMnx](https://osmnx.readthedocs.io/en/stable/getting-started.html?utm_source=chatgpt.com)
+
+However, one useful detail: **OSMnx edge `length` is already expressed in meters** when the graph is created, so shortest-path distance can use the `length` attribute directly.
+
+For example:
+
+```python
+import networkx as nx
+
+distance_m = nx.shortest_path_length(
+    G,
+    source=origin_node,
+    target=destination_node,
+    weight="length"
+)
+```
+
+That gives shortest walking-network distance in meters.
+
+## Step 9: Convert distance into modeled walking time
+
+For your primary analysis, I would **not try to estimate highly sophisticated pedestrian speeds street by street**. That adds complexity without adding much credibility to this capstone.
+
+Pick and document one constant walking speed.
+
+For example:
+
+```python
+walking_speed_mps = 1.34
+```
+
+Then calculate:
+
+```python
+for u, v, k, data in G.edges(keys=True, data=True):
+    data["walk_time"] = data["length"] / walking_speed_mps
+```
+
+Now:
+
+```python
+time_seconds = nx.shortest_path_length(
+    G,
+    source=origin_node,
+    target=destination_node,
+    weight="walk_time"
+)
+```
+
+and:
+
+```python
+time_minutes = time_seconds / 60
+```
+
+This makes your interpretation clean:
+
+> Modeled walking time is derived from shortest pedestrian-network distance under a constant assumed walking speed.
+
+It is **not** a prediction that someone evacuating after a hurricane will stroll along at exactly 1.34 m/s while civilization politely behaves itself.
+
+Your proposal already correctly limits this to geographic accessibility under modeled/normal network conditions rather than actual disaster travel time. DATA_698_Proposal_NYC_CDP_Equit…
+
+## Step 10: Snap census-tract demand points to the graph
+
+Once you have your tract representative points:
+
+```python
+origins = ox.distance.nearest_nodes(
+    G,
+    X=tract_points.geometry.x,
+    Y=tract_points.geometry.y
+)
+```
+
+Important: those coordinates must be in the **same CRS as the graph**.
+
+If `G` is still EPSG:4326, your tract points need longitude/latitude.
+
+For example:
+
+```python
+tract_points = tract_points.to_crs(G.graph["crs"])
+```
+
+Then:
+
+```python
+tract_points["network_node"] = ox.distance.nearest_nodes(
+    G,
+    X=tract_points.geometry.x,
+    Y=tract_points.geometry.y
+)
+```
+
+These become the origins of your accessibility matrix.
+
+## Step 11: Snap CDP access points, not park centroids
+
+This one matters for your specific capstone.
+
+Your feasibility research already concluded that routing pedestrians to the centroid of a park polygon would be bad methodology. A centroid can fall in a lake, athletic field, inaccessible interior, or hundreds of meters from an entrance. The recommended workflow is to use NYC Parks access points where available and then connect those to the pedestrian graph. Data Feasibility Audit for an N…
+
+So after you obtain your candidate access-point layer:
+
+```python
+park_access = park_access.to_crs(G.graph["crs"])
+
+park_access["network_node"] = ox.distance.nearest_nodes(
+    G,
+    X=park_access.geometry.x,
+    Y=park_access.geometry.y
+)
+```
+
+Then your routing becomes:
+
+```text
+tract representative point
+        ↓
+nearest pedestrian-network node
+        ↓
+shortest walking route
+        ↓
+nearest CDP entrance/network node
+```
+
+That is exactly the network-distance matrix your p-median model needs.
+
+---
+
+# One additional thing I recommend
+
+For **extra archival rigor**, download the raw **Geofabrik New York `.osm.pbf`** on the same day and keep it in `data/raw/osm/`.
+
+Geofabrik currently provides a New York State OSM PBF of roughly **475 MB**, with dated daily snapshots available on its server. [Geofabrik Download Server](https://download.geofabrik.de/north-america/us/?utm_source=chatgpt.com)
+
+That gives you:
+
+```text
+raw source snapshot
+      ↓
+Geofabrik NY .osm.pbf
+
+derived routable dataset
+      ↓
+OSMnx NYC walk GraphML
+
+GIS inspection copy
+      ↓
+GeoPackage
+```
+
+I would **not use the Geofabrik shapefile**. The `.osm.pbf` preserves the actual OSM data model much better and is the appropriate archival source format.
+
+For your capstone, however, you do **not need to build the routing graph from the PBF** unless you want a more elaborate offline pipeline. The OSMnx/Overpass route is far simpler, and the saved GraphML is what you actually need for NetworkX shortest paths.
+
+So the clean recommendation is:
+
+```text
+OpenStreetMap
+     ↓
+OSMnx graph_from_place(..., network_type="walk")
+     ↓
+NYC routable pedestrian MultiDiGraph
+     ↓
+SAVE ONCE
+     ↓
+nyc_walk_2026-10-18.graphml
+     ↓
+shortest-path distance/time matrix
+     ↓
+p-median model
+```
+
+That is the version I would use for DATA 698. It directly supports the capstone's requirement to calculate pedestrian-network accessibility between tract demand locations and Parks-derived CDP access points, while keeping the network fixed between your population and vulnerability models. DATA_698_Proposal_NYC_CDP_Equit…

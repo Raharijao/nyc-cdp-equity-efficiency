@@ -1,0 +1,21 @@
+TYPECATEGORY,proposed_status,observed_records,basis,reason,approved
+Buildings/Institutions,REVIEW,20,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Cemetery,EXCLUDE,12,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Community Park,ALLOW,113,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Flagship Park,ALLOW,15,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Garden,EXCLUDE,351,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Historic House Park,REVIEW,12,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Jointly Operated Playground,ALLOW,260,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Lot,REVIEW,5,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Mall,REVIEW,34,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Managed Sites,REVIEW,15,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Nature Area,REVIEW,89,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Neighborhood Park,ALLOW,295,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Operations,REVIEW,2,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Parkway,REVIEW,29,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Playground,ALLOW,250,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Recreational Field/Courts,ALLOW,75,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Strip,EXCLUDE,67,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Triangle/Plaza,REVIEW,356,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Undeveloped,REVIEW,38,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False
+Waterfront Facility,REVIEW,23,RESEARCH_ASSUMPTION,Supplied draft lookup; not approved eligibility,False

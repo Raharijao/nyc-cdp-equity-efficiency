@@ -1,62 +1,51 @@
-# NYC CDP Equityâ€“Efficiency Capstone
+# NYC CDP Equity and Efficiency
 
-DATA 698 project preparing a comparison of population-weighted and vulnerability-weighted p-median placement of researcher-constructed NYC CDP candidates. These candidates are not official NYCEM locations.
+DATA 698 capstone comparing population-weighted and vulnerability-sensitive placement of hypothetical Commodity Distribution Points in New York City.
 
-## Current status
+## Current submission
 
-Repository scaffolding and file intake are complete. Files were copied unchanged from the existing download folder and SHA-256 verified. The original files remain intact. Dataset cleaning, joins, accessibility matrices, and optimization have not started.
+The [revised midterm package](docs/midterm_remediation_2026-11-07/README.md) is the current submission, revised November 7, 2026.
 
-The frozen OSM network has 355,757 nodes and 1,096,928 directed edges, with all five boroughs represented. Its documented method adds explicitly pedestrian-permitted cycleways to the OSMnx walk filter. Read data/raw/osm/README.txt, network_metadata.json, and validation_report.txt before use.
+- [Paper PDF](docs/midterm_remediation_2026-11-07/DATA_698_Midterm_Paper_REVISED_2026-11-07.pdf) and [editable Word paper](docs/midterm_remediation_2026-11-07/DATA_698_Midterm_Paper_REVISED_2026-11-07.docx): 12 pages, six tables, three figures, and references.
+- [Research and code walkthrough](docs/midterm_remediation_2026-11-07/DATA_698_Walkthrough_REVISED_2026-11-07.md): seven segments for an approximately ten-minute discussion.
+- [Remediation report](docs/midterm_remediation_2026-11-07/IMPLEMENTATION_REPORT.md): verified candidate screening, NTA methodology, matrix feasibility, and preservation checks.
+- [Documentation index](docs/README.md): current decisions, implementation history, source references, and earlier drafts.
 
-**Data gap:** data/raw/parks_access/ contains service-area polygons, not entrance points. Separate ACS and community-district datasets were not found. Resolve these issues before destination routing; see docs/decision_log.md.
+## Research status
 
-## Layout
+Ten completed scientific specifications use the same 2,226 census tracts, 8,594,727 modeled residents, 431 candidate Parks properties, and frozen directed pedestrian-distance matrix. Model A uses population; Model B uses population multiplied by (1 + alpha × SVI). Baseline facility counts are 5, 10, 20, 40, and 80; primary comparisons use 5, 20, and 80, with alpha sensitivity at 20.
 
-```text
-docs/                 Decisions, file manifest, proposed Git tracking
-data/raw/svi/         SVI CSV and supplied documentation
-data/raw/census_tracts/ 2020 tract CSV geometry export and documentation
-data/raw/parks/       Parks Properties CSV and data dictionary
-data/raw/parks_access/ Walk-to-a-Park service-area files (not entrances)
-data/raw/community_districts/  Empty pending data/research review
-data/raw/acs/         Empty pending data/research review
-data/raw/osm/         Complete frozen OSM network acquisition bundle
-data/interim/         Intermediate derived data
-data/processed/       Analysis-ready derived data
-notebooks/            Exploratory work
-src/data/             Reusable intake and validation code
-src/features/         Demand/candidate construction and accessibility code
-src/models/           Future optimization code
-src/analysis/         Future comparison and interpretation code
-outputs/figures/      Figures
-outputs/maps/         Maps
-outputs/tables/       Tables
-outputs/model_results/ Optimization results
-```
+Solutions are validated multi-start one-swap local optima, not certified global optima. At 20 sites, aggregate mean accessibility is essentially unchanged while high-SVI mean distance is about 20 m shorter under B. The unfavorable high-SVI result at five sites and geographic winners and losers remain disclosed. These are hypothetical candidates, not official NYCEM sites or operational recommendations.
 
-## Python setup (PowerShell)
+No optimization was rerun during November 7 reporting remediation or repository consolidation. The accepted data, network, matrix, solutions, assignments, and historical execution evidence remain intact.
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
+## Repository layout
 
-The dependencies are pinned to the archived network's data/network packages. This setup has not been installed or tested as a new environment during repository intake. An optimization solver will be chosen separately.
+| Location | Purpose |
+|---|---|
+| `docs/midterm_remediation_2026-11-07/` | Current submission, presentation tables, audit evidence, and document regeneration sources |
+| `docs/midterm_paper_2026-10-28/` | Canonical original paper and walkthrough |
+| `docs/references/` | Proposal, integration plan, and supplied decisions |
+| `docs/modeling/` | Experiment configuration and execution decisions |
+| `docs/archive/` | Historical navigation snapshots |
+| `src/data/` | Cleaning, intake, source provenance, and frozen-network QA |
+| `src/analysis/` | Spatial preparation, access proxies, exception review, and matrix construction |
+| `src/models/` | Existing p-median heuristic, experiments, independent reporting, and exact-pilot code |
+| `src/archive/` | Historical helpers; not the active pipeline |
+| `data/` | Local immutable raw inputs and derived data; excluded from Git |
+| `outputs/` | Local dated scientific evidence and results; excluded from Git |
+| `work/` | Local scratch files; excluded from Git |
 
-Load the saved graph from the project root without another download:
+## Reproduction and environment
 
-```python
-from pathlib import Path
-import osmnx as ox
-G = ox.load_graphml(Path("data/raw/osm/nyc_walk_2026-10-18.graphml"))
-```
+Use Python 3.12. `requirements.txt` records spatial dependencies, `requirements-diagnostics.txt` supports diagnostics, and `requirements-modeling.txt` records the modeling stack. The recorded scientific execution environment is local at `outputs/modeling_2026-10-28/environment.json`.
 
-Read tract GEOID/FIPS fields as strings. Use E_TOTPOP and RPL_THEMES only after documenting missing/sentinel-value treatment and tract compatibility.
+The accepted inputs are local under `outputs/approved_midterm_matrix_2026-10-25/`; model results are under `outputs/modeling_2026-10-28/`. A Git clone alone does not contain these data packages. Read the [artifact registry](docs/current_artifacts.json), [decision log](docs/decision_log.md), and [pipeline index](docs/project_file_index.md) before attempting any reproduction. Do not rerun historical scripts or optimization merely to regenerate the paper.
 
-## Data and Git
+For reporting-only regeneration, follow the [submission package instructions](docs/midterm_remediation_2026-11-07/README.md). GEOIDs remain strings, disconnected matrix pairs remain positive infinity, and the original data are immutable.
 
-docs/data_manifest.csv records original path, repository path, size, hash, and intake notes for every copied file. Original paths are local provenance and may need redaction before public release.
+## Git tracking and data attribution
 
-The initial .gitignore excludes data contents and generated outputs while retaining directory placeholders. Documentation, code, and environment specifications are proposed for tracking; docs/git_tracking_proposal.csv gives file-level recommendations. The initial commit includes project documentation, environment specifications, and folder placeholders. Raw datasets and generated outputs remain local. The GitHub repository is intended to be private; review public-release suitability before changing visibility. See docs/git_tracking_review.md for the reviewed tracking policy.
+GitHub contains project code, decisions, reference documents, and the current and original midterm deliverables. Raw data, large network files, binary matrices, bulk scientific outputs, environments, credentials, and redundant backup copies remain excluded. Local backups are retained; the original October 28 documents are the canonical version tracked once. See the [tracking review](docs/git_tracking_review.md).
 
-Raw files are immutable intake artifacts. Write all transformations to interim/processed directories and record provenance. OSM is attributed to OpenStreetMap contributors under ODbL; consult the archived source documents for other dataset terms.
+Keep the repository's existing visibility. OpenStreetMap data are attributed to OpenStreetMap contributors under the Open Database License. Source-specific documentation and provenance remain in the local data archive and project manifests.
