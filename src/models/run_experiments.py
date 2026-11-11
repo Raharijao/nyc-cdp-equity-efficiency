@@ -1,4 +1,3 @@
-"""Run from project root: python src/models/run_experiments.py [--restarts 12]."""
 from pathlib import Path
 import argparse,hashlib,json,time,platform,sys,itertools,subprocess
 import importlib.metadata as im
@@ -32,6 +31,7 @@ def main():
     assert D.shape==(2226,431) and np.isfinite(D).sum()==827895 and (~np.isfinite(D)).sum()==131511
     assert P.sum()==8594727 and (P>0).all() and np.isfinite(S).all() and ((S>=0)&(S<=1)).all() and not np.isnan(D).any() and (D>=0).all()
     assert len(set(ids))==431 and len(set(geo))==2226 and np.array_equal(P*(1+0*S),P)
+    # Rows with the same finite columns can reach exactly the same facilities.
     patterns,inv=np.unique(np.isfinite(D),axis=0,return_inverse=True)
     groups=[np.where(p)[0] for p in patterns]
     assert len(groups)==2 and not set(groups[0])&set(groups[1]) and sum(map(len,groups))==431
@@ -40,7 +40,6 @@ def main():
     env={'python':sys.version,'executable':sys.executable,'platform':platform.platform(),'packages':{k:im.version(k) for k in ['numpy','scipy','numba','pandas','geopandas','matplotlib','psutil']},'memory_total_bytes':psutil.virtual_memory().total,'memory_available_bytes':psutil.virtual_memory().available,'cpus':psutil.cpu_count(),'formulation_assessment':{'direct_MILP_variables':827895+431,'binary_facility_variables':431,'continuous_assignment_variables':827895,'constraint_rows':827895+2226+1,'sparse_nonzeros':3*827895+431,'note':'Continuous assignments suffice with binary facility selection. Full finite-pair MILP pilot benchmark is separately time-limited; no candidate or pair pruning.'}}
     dump(OUT/'environment.json',env)
     print('INPUT QA PASS',feasibility,flush=True)
-    # Small disconnected instance exhaustively verifies objective and swap arithmetic.
     rng=np.random.default_rng(cfg['seed']);small=rng.uniform(1,100,size=(12,8));small[:8,6:]=np.inf;small[8:,:6]=np.inf;sw=rng.integers(1,100,size=12).astype(float)
     candidates=[]
     for comb in itertools.combinations(range(8),3):
@@ -86,7 +85,6 @@ def main():
                     best=(sel,obj,converged);np.savez_compressed(folder/'best_checkpoint.npz',selected=sel,objective=obj)
                 print(name,'restart',restart+1,'objective',round(obj,2),'swaps',iterations,flush=True)
             sel,obj,converged=best;assigned,dist=reconstruct(D,sel)
-            # Independent scalar reconstruction uses all selected IDs in sorted order.
             manual=np.array([min((D[i,j],j) for j in sel)[1] for i in range(len(P))])
             assert np.array_equal(manual,assigned)
             m=metrics(dist,P,S,cfg['distance_bands_m'])
@@ -99,7 +97,6 @@ def main():
             solutions[key]=(sel,result);manifest.append({k:v for k,v in result.items() if not isinstance(v,(list,dict))});save_manifest();return solutions[key]
         except Exception as e:
             manifest.append({'run_id':name,'p':p,'alpha':alpha,'status':'FAILED','error':repr(e)});save_manifest();raise
-    # Pilot must pass before any batch model; p20 is reused.
     pilot=run(20,0);dump(OUT/'pilot_validation.json',{'status':'PASS','run_id':pilot[1]['run_id'],'details':'runs/p020_alpha0/validation.json','seconds':pilot[1]['seconds']})
     print('PILOT PASS; proceeding automatically',flush=True)
     for p in cfg['exploratory_p']:
@@ -109,6 +106,7 @@ def main():
     baseline['mean_reduction_m']=baseline.mean_m.shift()-baseline.mean_m
     baseline['reduction_per_added_facility_m']=baseline.mean_reduction_m/baseline.p.diff()
     baseline.to_csv(OUT/'tables/table2_exploratory_p.csv',index=False)
+    # Measure the bend in the baseline curve relative to the line between its endpoints.
     x=np.log2(baseline.p.to_numpy());y=baseline.mean_m.to_numpy();xn=(x-x[0])/(x[-1]-x[0]);yn=(y-y[-1])/(y[0]-y[-1]);strength=(1-xn)-yn
     index=int(np.argmax(strength[1:-1]))+1;middle=int(baseline.p.iloc[index]) if strength[index]>=.05 else 20
     mainps=[5,middle,80]
@@ -116,7 +114,6 @@ def main():
     dump(OUT/'scenario_selection_before_model_B.json',selection);print('LOCKED SCENARIOS',selection,flush=True)
     for p in mainps:run(p,1,solutions[(p,0)][0])
     for alpha in cfg['sensitivity_alpha']:run(middle,alpha,solutions[(middle,1)][0])
-    # Check whether B exposed an obviously better baseline; no concealment.
     quality=[]
     for p in mainps:
         for alpha in ([.5,1,2] if p==middle else [1]):
@@ -124,7 +121,6 @@ def main():
             quality.append({'p':p,'alpha':alpha,'B_population_objective_minus_A':float(P@d-solutions[(p,0)][1]['objective_person_m']),'B_weighted_objective_minus_A_set':float(r['objective_person_m']-(P*(1+alpha*S))@reconstruct(D,solutions[(p,0)][0])[1])})
     pd.DataFrame(quality).to_csv(OUT/'tables/cross_objective_quality_checks.csv',index=False)
     assert all(r['B_weighted_objective_minus_A_set']<=.01 for r in quality)
-    # Any negative population cost from B is explicitly flagged for interpretation.
     dump(OUT/'quality_warnings.json',{'B_better_than_baseline_under_population_objective':[r for r in quality if r['B_population_objective_minus_A']<-.01],'global_optimality_certified':False,'reason':'Heuristic results; complete one-swap local optimality is not global optimality.'})
     for p,h in before.items():assert sha(p)==h,p
     for r in protected.itertuples():assert sha(r.path)==r.sha256

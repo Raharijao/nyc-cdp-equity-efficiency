@@ -1,4 +1,3 @@
-"""Draft integration diagnostics only: no eligibility approval, matrix or optimization."""
 from pathlib import Path
 import argparse,csv,hashlib,json,math,re,sqlite3,datetime as dt
 import numpy as np,pandas as pd,geopandas as gpd,shapely
@@ -15,7 +14,7 @@ def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def csvout(df,p):df.to_csv(p,index=False,lineterminator='\n')
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--root',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--config-dir',type=Path,help='Read edited PROPOSED lookup CSVs and candidate_filter_PROPOSED.json from this directory');args=ap.parse_args()
+    ap=argparse.ArgumentParser(description='Draft integration diagnostics only: no eligibility approval, matrix or optimization.');ap.add_argument('--root',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--config-dir',type=Path,help='Read edited PROPOSED lookup CSVs and candidate_filter_PROPOSED.json from this directory');args=ap.parse_args()
     external={}
     if args.config_dir:
         for key,file in [('type','typecategory_lookup_PROPOSED.csv'),('sub','subcategory_lookup_PROPOSED.csv'),('jur','jurisdiction_lookup_PROPOSED.csv')]:external[key]=pd.read_csv(args.config_dir/file)
@@ -51,8 +50,7 @@ def main():
     csvout(p.groupby(['TYPECATEGORY','SUBCATEGORY'],dropna=False).size().rename('records').reset_index(),tables/'type_by_subcategory.csv')
     csvout(p.groupby(['TYPECATEGORY','borough']).acres_reported.describe(percentiles=[.25,.5,.75]).reset_index(),tables/'acreage_by_type_borough.csv')
     csvout(pd.concat([p.nsmallest(25,'acres_reported').assign(sample='smallest_25'),p.nlargest(25,'acres_reported').assign(sample='largest_25')])[['sample','park_property_id','display_name','borough','TYPECATEGORY','SUBCATEGORY','JURISDICTION','acres_reported']],tables/'acreage_extremes.csv')
-    # Every observed category gets an explicit, editable proposal. This is NOT
-    # an approved policy. Combined Triangle/Plaza is never split by name.
+    # Keep the combined Triangle/Plaza category intact.
     allows={'Neighborhood Park','Community Park','Flagship Park','Playground','Jointly Operated Playground','Recreational Field/Courts'}
     excludes={'Garden','Cemetery','Strip'}
     lookup=[]
@@ -143,7 +141,6 @@ def main():
         base(ax);point.plot(ax=ax,markersize=3,color='#d2d7dc');mask=g.park_property_id.isin(passsets[a]-passsets[b]);point.loc[mask].plot(ax=ax,markersize=16,color='#ae3371');ax.set_title(f'{a:g} to {b:g} acres: {int(mask.sum())} proposed-pass losses')
         lost.extend({'park_property_id':v,'from_threshold':a,'to_threshold':b} for v in sorted(passsets[a]-passsets[b]))
     csvout(pd.DataFrame(lost,columns=['park_property_id','from_threshold','to_threshold']),tables/'threshold_losses.csv');finish(fig,maps/'threshold_difference.png')
-    # Purposive review samples, with reproducible selection and all reasons.
     selected={}
     def sample(ids,reason):
         for i in ids:selected.setdefault(i,set()).add(reason)
@@ -165,13 +162,11 @@ def main():
     review_sample=one.loc[one.park_property_id.isin(selected)].copy();review_sample['sample_reasons']=review_sample.park_property_id.map(lambda v:';'.join(sorted(selected[v])))
     csvout(review_sample,tables/'questionable_property_review_sample.csv');csvout(conflicts[['park_property_id','display_name','TYPECATEGORY','SUBCATEGORY','acres_reported']],tables/'type_subcategory_conflicts.csv')
 
-    # Candidate eligibility and modeling-cohort flags are recommendations only.
     known_pop=float(t.E_TOTPOP.sum());valid=t.E_TOTPOP.gt(0)&t.RPL_THEMES.between(0,1)
     cohort=t[['GEOID','BoroName','CT2020','CTLabel','BoroCT2020','NTAName','NTA2020','CDTA2020','E_TOTPOP','M_TOTPOP','RPL_THEMES','match_status','geometry_valid']].copy()
     cohort['proposed_attribute_only_common_cohort']=valid
     cohort['recommendation']=np.select([t.E_TOTPOP.gt(0)&t.RPL_THEMES.isna(),t.E_TOTPOP.eq(0),t.E_TOTPOP.isna()],['exclude_both_principal_models_pending_approval','zero_population_no_positive_demand','pending_unmatched_svi'],default='same_both_models_if_spatial_conditions_pass')
     cohort['final_model_eligibility']='PENDING';csvout(cohort,tables/'demand_cohort_recommendation.csv')
-    # Origin experiments do not replace the existing polygons or approve a rule.
     origins=[];origin_geoms=[];largest=[]
     for i,geom in enumerate(tg.geometry):
         parts=list(geom.geoms) if geom.geom_type=='MultiPolygon' else [geom];areas=[v.area for v in parts];idx=max(range(len(parts)),key=lambda j:(areas[j],-j));big=parts[idx];pt=big.representative_point()
@@ -180,14 +175,11 @@ def main():
         origin_geoms.append(pt);largest.append(big)
     origin=gpd.GeoDataFrame(origins,geometry=origin_geoms,crs=32618)
     network=root/artifacts['preferred_network_gpkg'];nodes=gpd.read_file(network,layer='nodes',columns=['osmid']).to_crs(32618)
-    # Stable tie resolution by shortest distance then OSM node ID.
     near=gpd.sjoin_nearest(origin,nodes,how='left',distance_col='snap_distance_m').sort_values(['GEOID','snap_distance_m','osmid']).drop_duplicates('GEOID').set_index('GEOID').loc[t.GEOID].reset_index()
     origin['nearest_node']=near.osmid.astype('int64').to_numpy();origin['snap_distance_m']=near.snap_distance_m.to_numpy()
     nearest_geo=nodes.set_index('osmid').geometry.loc[origin.nearest_node].to_list()
     origin['nearest_node_outside_tract']=[not tg.geometry.iloc[i].covers(n) for i,n in enumerate(nearest_geo)]
     origin['snap_over_100m_review']=origin.snap_distance_m.gt(100);origin['snap_over_250m_strong_review']=origin.snap_distance_m.gt(250)
-    # Weak components from the checksummed directed GIS export; this graph was
-    # independently archived as bidirectional with equal strong/weak counts.
     ids=nodes.osmid.astype('int64').to_list();parent={n:n for n in ids};sizes={n:1 for n in ids}
     def find(v):
         while parent[v]!=v:parent[v]=parent[parent[v]];v=parent[v]
@@ -236,8 +228,7 @@ def main():
     axes.ravel()[0].legend(fontsize=7);fig.suptitle('Six longest origin-to-node displacements | schematic, no barrier validation',fontsize=14)
     finish(fig,maps/'six_longest_origin_snaps.png')
 
-    # Individual geometry review: undefined invalid-polygon overlay is NA,
-    # never a fabricated zero symmetric difference or an automatic acceptance.
+    # Undefined polygon differences are missing, not zero.
     repair_metrics=[]
     to_metric=Transformer.from_crs(4326,32618,always_xy=True).transform
     repair_folder=maps/'geometry_repairs';repair_folder.mkdir(exist_ok=True)

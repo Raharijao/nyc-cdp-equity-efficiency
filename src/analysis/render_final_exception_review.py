@@ -1,4 +1,3 @@
-"""Classify and map all 12 cases; proposals stay separate from the accepted baseline."""
 from pathlib import Path
 import json,pickle,html,textwrap,collections
 import pandas as pd,numpy as np,geopandas as gpd,shapely
@@ -56,6 +55,7 @@ def main():
         if manual_node is not None:
             ag=pd.concat([ag,gpd.GeoDataFrame([{'GEOID':r.GEOID,'node':manual_node,'geometry':nodegeom[manual_node]}],crs=32618)],ignore_index=True)
         bounds=shapely.union_all([poly,*targetpts,*ag.geometry]).bounds;pad=max(100,(bounds[2]-bounds[0])*.06,(bounds[3]-bounds[1])*.06)
+        # Use a tract-wide view and a close-up around the proposed origin.
         overview=shapely.box(bounds[0]-pad,bounds[1]-pad,bounds[2]+pad,bounds[3]+pad);detail=pos.buffer(550).envelope
         fig,axs=plt.subplots(1,2,figsize=(16,8))
         for ax,extent,title in zip(axs,[overview,detail],['Whole tract and nearby routable properties','Origin and network detail (250 m search circle)']):

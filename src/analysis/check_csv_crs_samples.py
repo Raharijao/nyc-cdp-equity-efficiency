@@ -1,4 +1,3 @@
-"""Read-only official metadata/sample evidence; never replace archived datasets."""
 from pathlib import Path
 import csv,json,re,urllib.request,urllib.parse,datetime,hashlib
 OUT=Path('outputs/final_prematrix_review_2026-10-25/evidence')
@@ -13,6 +12,7 @@ def main():
     specs=[('63ge-mke6','data/raw/census_tracts/2020_Census_Tracts_20261018.csv','GEOID','BoroName','the_geom'),('enfh-gkve','data/raw/parks/Parks_Properties_20261018.csv','GISPROPNUM','BOROUGH','multipolygon')]
     for dataset,path,key,borough,geom in specs:
         rows=list(csv.DictReader(Path(path).open(encoding='utf-8-sig')));chosen=[]
+        # Sample both ends of each borough’s sorted ID list.
         for b in sorted({r[borough] for r in rows}):
             group=sorted((r for r in rows if r[borough]==b),key=lambda r:r[key]);chosen.extend([group[0][key],group[-1][key]])
         assert all(re.fullmatch('[A-Za-z0-9]+',s) for s in chosen)
@@ -20,7 +20,6 @@ def main():
         url='https://data.cityofnewyork.us/resource/'+dataset+'.json?'+urllib.parse.urlencode(params)
         result=fetch(url,dataset+'_geometry_samples.json');result.update(local_source=path,sample_ids=chosen,purpose='CRS/source verification only; no replacement or cleaning')
         records.append(result)
-    # Archived service-area CSV is not an input to current routing, but still audited.
     url='https://api.us.socrata.com/api/catalog/v1?'+urllib.parse.urlencode({'search_context':'data.cityofnewyork.us','q':'Walk to a Park Service Area','limit':5})
     records.append(fetch(url,'service_area_catalog.json'))
     (OUT/'official_fetch_log.json').write_text(json.dumps({'retrieved_date':'2026-10-25','requests':records},indent=2))

@@ -1,4 +1,3 @@
-"""Reuses established transverse/shared-node crossing QA with approved primary policy."""
 import ast,collections,json
 import numpy as np,geopandas as gpd,shapely
 from approach_a_spatial_qa import tags
@@ -21,7 +20,7 @@ def extract(pg,edges,nodegeom,comp,ways,special_nodes,special_xy,decide):
         if any(ways[int(w)]['tags'].get('highway')=='cycleway' and ways[int(w)]['tags'].get('foot') not in ['yes','designated','permissive'] for w in ids):reasons.append('CYCLEWAY_FOOT_PERMISSION_NOT_EXPLICIT_ON_SOURCE_WAY')
         if (tags(row.bridge)-{'no','false','0'}) or (tags(row.tunnel)-{'no','false','0'}) or (tags(row.layer)-{'0','0.0'}):reasons.append('GRADE_SEPARATION_OR_LAYER_REVIEW')
         return reasons
-    # Every edge is oriented u -> v solely for station arithmetic. This does not alter topology.
+    # Every edge is oriented u -> v for measuring offsets only.
     linecache={}
     def line_for(ei):
         if ei not in linecache:
@@ -53,7 +52,7 @@ def extract(pg,edges,nodegeom,comp,ways,special_nodes,special_xy,decide):
             if min(station,L-station)<.05:
                 node=int(row.u if station<L/2 else row.v);kind='EXISTING_SHARED_NODE'
                 inside=False;outside=False
-                # Require inside AND outside continuations on approved-tag edges at THIS exact graph node.
+                # Require inside and outside paths at the same node.
                 for ej in incident[node]:
                     rr=edges.iloc[ej]
                     if edge_permission(rr):continue

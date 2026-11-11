@@ -1,4 +1,3 @@
-"""Finish review evidence and reconcile category-conflict labels; no upstream cleaning."""
 from pathlib import Path
 import json,hashlib,shutil,zipfile,collections,sqlite3,html,sys
 import pandas as pd,numpy as np,geopandas as gpd,shapely,networkx as nx
@@ -76,7 +75,7 @@ def main(root=Path('.')):
         ax.set_title(f'{r.GEOID} | {r.borough} | {int(r.E_TOTPOP):,} residents\n{r.origin_status}; existing component nodes: {r.component_nodes}')
         ax.legend(loc='upper left',fontsize=7);fig.text(.02,.015,'Orange rings: independent threshold alternatives, NOT adopted. Maps do not verify physical access. EPSG:32618.',fontsize=8)
         fig.savefig(localdir/f'{r.GEOID}.png',dpi=140,bbox_inches='tight');plt.close(fig)
-    # Correction lines are displacement diagnostics, never added graph connectors.
+    # Lines show origin displacement, not walkable connections.
     corrections=pd.read_csv(tables/'all_origin_corrections_over_100m.csv',dtype={'GEOID':str,'origin_node':'Int64','original_nearest_node':'Int64'})
     lines=gpd.GeoSeries([shapely.LineString([nodegeom[int(r.original_nearest_node)],nodegeom[int(r.origin_node)]]) for r in corrections.itertuples()],crs=32618)
     fig,ax=plt.subplots(figsize=(9,9));tg.dissolve(by='BoroName').plot(ax=ax,color='#eef0f2',edgecolor='#aaa',linewidth=.5)
@@ -87,7 +86,6 @@ def main(root=Path('.')):
     gallery=(out/'map_gallery.html').read_text(encoding='utf-8').replace('</html>','')+'<h2>Individual unresolved tracts</h2>'
     for path in sorted(localdir.glob('*.png')):gallery+=f'<h3>{path.stem}</h3><img src="maps/unresolved_tracts/{path.name}">'
     (out/'map_gallery.html').write_text(gallery+'</html>',encoding='utf-8')
-    # Validate graph policy precedence independently from the run's output counts.
     import ast
     tree=ast.parse((root/'src/analysis/build_midterm.py').read_text());mainfn=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main')
     fn=next(n for n in mainfn.body if isinstance(n,ast.FunctionDef) and n.name=='decide');ns={'positive':{'yes','designated','permissive'}}
@@ -98,7 +96,7 @@ def main(root=Path('.')):
     test=nx.DiGraph();test.add_weighted_edges_from([(1,2,5),(2,3,7),(4,3,2)],weight='length');test.add_node(5)
     d=reverse_distances(test,[(3,2),(2,10)])
     assert d=={3:2,2:9,4:4,1:14} and 5 not in d and reverse_distances(test,[(1,0)])=={1:0}
-    # Distinct source-way permissions never collapse into a transferable override.
+    # A foot override applies only to its own source way.
     assert decide({'access':'no'})[0]=='EXCLUDE' and decide({'foot':'yes'})[0]=='KEEP'
     summary=json.loads((out/'summary.json').read_text())
     summary['original_44_now_assigned_with_any_candidate_route']=int((old.origin_status.eq('ASSIGNED')&old.finite_route_to_candidate).sum())
@@ -107,13 +105,6 @@ def main(root=Path('.')):
     summary['additional_assigned_without_route_tracts']=int(unresolved.origin_status.eq('ASSIGNED').sum())
     summary['additional_assigned_without_route_population']=int(unresolved.loc[unresolved.origin_status.eq('ASSIGNED'),'E_TOTPOP'].sum())
     (out/'summary.json').write_text(json.dumps(summary,indent=2))
-    # Read-only source documentation evidence: geodatabase CRS is not CSV-export CRS.
-    (out/'source_crs_provenance_note.md').write_text('The existing tract PDF identifies the geodatabase CRS as EPSG:2263 (NAD83 New York Long Island feet). The archived CSV WKT is longitude/latitude. The geodatabase metadata does not establish the CRS of this CSV export. EPSG:4326 remains an explicit prior inference; EPSG:32618 is the approved working CRS. No source data were changed.\n')
-    report=(out/'implementation_report.md').read_text(encoding='utf-8')
-    report+='\n## Focused gate findings\n\n'+f"Three tracts have no acceptable within-envelope origin ({summary['additional_no_origin_population']:,} residents). Nine retain an assigned node but cannot reach any screened candidate ({summary['additional_assigned_without_route_population']:,} residents). The original 44-case cohort now has {summary['original_44_now_assigned_with_any_candidate_route']} assigned origins with a route under the new policy; see its full reconciliation table.\n\n"
-    report+=unresolved[['GEOID','borough','E_TOTPOP','origin_status','component_nodes']].to_csv(index=False)
-    report+='\nIndependent component-size sensitivity alternatives are mapped and assessed only AFTER selection. They are not adopted or selected for reaching parks. Crossing-free candidate properties and ambiguous categories remain explicit records. All category/subcategory conflicts are REVIEW, including allowed/excluded conflicts.\n\nThe gate-protected matrix job is available in src/analysis/midterm_matrix.py; it refuses the current failing QA register. Unit checks verify directed reverse costs with boundary offsets and ten restriction-precedence cases. No matrix values, dimensions or modeled population are certified while these gates fail.\n'
-    (out/'implementation_report.md').write_text(report,encoding='utf-8')
     validation={'policy_precedence_cases_passed':len(cases),'directed_offset_shortest_path_test':'PASS','protected_inputs_unchanged':True,'all_tracts_retained':len(origins),'category_conflicts_in_review':int(conflict.sum()),'individual_unresolved_maps':len(list(localdir.glob('*.png'))),'matrix_gate':'BLOCKED_AS_REQUIRED'}
     checks=pd.read_csv(tables/'protected_inputs_verified_after.csv')
     for r in checks.itertuples():assert sha(root/r.path)==r.sha256

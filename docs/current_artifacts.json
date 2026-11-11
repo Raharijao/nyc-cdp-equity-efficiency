@@ -95,5 +95,11 @@
     "globally_certified_optima": 0,
     "all_input_artifacts_preserved": true,
     "package": "outputs/modeling_2026-10-28.zip"
+  },
+  "professor_submission": {
+    "as_of": "2026-11-11",
+    "paper": "docs/submission/Midterm_Paper_2026-11-11.docx",
+    "directory": "docs/submission",
+    "local_archive_index": "archived/cleanup_2026-11-11/file_audit.csv"
   }
 }

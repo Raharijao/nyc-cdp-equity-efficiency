@@ -1,4 +1,3 @@
-"""Bounded full finite-pair SciPy/HiGHS benchmark; no candidate pruning."""
 from pathlib import Path
 import time,json,traceback
 import numpy as np,pandas as pd,psutil
@@ -11,7 +10,8 @@ def main():
     with np.load(BASE/'preliminary_walking_distance_m.npz') as z:D=z['distance_m'];ids=z['GISPROPNUM']
     pop=pd.read_csv(BASE/'tables/tract_index.csv').E_TOTPOP.to_numpy()
     n,m=D.shape;i,j=np.where(np.isfinite(D));q=len(i);k=np.arange(q);cols=m+k
-    # x variables are continuous; binary y makes the standard assignment LP integral.
+    # With selected sites fixed, each tract can take its cheapest feasible assignment.
+    # Constraint blocks: assign every tract, link assignments to open sites, then fix the site count.
     rows=np.r_[i,n+k,n+k,np.full(m,n+q)];columns=np.r_[cols,cols,j,np.arange(m)];values=np.r_[np.ones(q),np.ones(q),-np.ones(q),np.ones(m)]
     A=coo_matrix((values,(rows,columns)),shape=(n+q+1,m+q)).tocsc()
     objective=np.r_[np.zeros(m),pop[i]/pop.sum()*D[i,j]/1000]
@@ -25,7 +25,6 @@ def main():
             sel=np.where(r.x[:m]>.5)[0];d=D[:,sel].min(axis=1)
             assert len(sel)==20 and np.isfinite(d).all()
             model['selected_ids']=ids[sel].tolist();model['recomputed_mean_m']=float(pop@d/pop.sum())
-        # JSON permits no infinite solver placeholders.
         for k,v in list(model.items()):
             if isinstance(v,float) and not np.isfinite(v):model[k]=None
     except Exception as e:model.update({'status':'FAILED','message':repr(e),'traceback':traceback.format_exc()})

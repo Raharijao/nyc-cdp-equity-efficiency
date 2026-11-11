@@ -1,4 +1,3 @@
-"""Provisional Approach A QA; never produces an accessibility matrix or eligibility filter."""
 from pathlib import Path
 import argparse,ast,collections,csv,hashlib,json,math,shutil,sqlite3,time
 import numpy as np,pandas as pd,geopandas as gpd,shapely,networkx as nx
@@ -19,7 +18,6 @@ def tags(v):
         except (ValueError,SyntaxError):return {v.lower()}
     return {v.lower()}
 def read_gpkg(path,table,columns,where='1=1'):
-    # Read-only SQLite avoids driver-side feature scans and preserves every frozen edge.
     with sqlite3.connect(f'file:{path.as_posix()}?mode=ro',uri=True) as c:
         rows=c.execute('SELECT '+','.join(columns)+',geom FROM '+table+' WHERE '+where).fetchall()
     def wkb(blob):
@@ -43,7 +41,7 @@ def elements(path):
                 buf+=more;continue
             yield obj;buf=buf[end:]
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--root',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args()
+    ap=argparse.ArgumentParser(description='Provisional Approach A QA; never produces an accessibility matrix or eligibility filter.');ap.add_argument('--root',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args()
     root=a.root;out=a.out;out.mkdir(parents=True,exist_ok=True)
     for sub in ['tables','maps/routes','maps/crossings','maps/geometry_repairs']: (out/sub).mkdir(parents=True,exist_ok=True)
     def save(df,name):df.to_csv(out/'tables'/name,index=False,lineterminator='\n')
@@ -85,11 +83,10 @@ def main():
         if not G.has_edge(r.u,r.v) or r.length<G[r.u][r.v]['length']:G.add_edge(r.u,r.v,length=float(r.length),edge_index=i)
     components=sorted(nx.connected_components(G),key=lambda c:(-len(c),min(c)));comp={n:cid for c in components for cid in [min(c)] for n in c};sizes={min(c):len(c) for c in components};nodes['component_id']=nodes.osmid.map(comp)
     metadata=json.loads((root/art['preferred_network_metadata']).read_text(encoding='utf-8'));assert len(nodes)==355750 and len(components)==metadata['weak_components']==3216
-    # Reverse-directed arc equivalence is checked before the undirected shortest-path view is used.
     with sqlite3.connect(f'file:{net.as_posix()}?mode=ro',uri=True) as c:
         arcs={(u,v,k):length for u,v,k,length in c.execute('select u,v,key,length from edges')}
         assert len(arcs)==1097026
-        # Parallel-edge keys need not identify the same physical edge in reverse.
+        # Reverse arcs can have different parallel-edge keys.
         same_key_mismatches=sum((v,u,k) not in arcs or abs(arcs[(v,u,k)]-length)>=1e-8 for (u,v,k),length in arcs.items())
         bypair=collections.defaultdict(list)
         for (u,v,k),length in arcs.items():bypair[u,v].append(length)
@@ -98,7 +95,6 @@ def main():
     del bypair
     del arcs
     save(pd.DataFrame([{'component_id':min(c),'nodes':len(c),'share_nodes':len(c)/len(nodes)} for c in components]),'graph_component_sizes.csv')
-    # Query the node index with prepared complex polygons, rather than the reverse.
     coverage=gpd.sjoin(background[['geometry']],nodes,predicate='intersects',how='inner').reset_index();coverage=coverage.rename(columns={'index':'BoroName'})
     assigned=set(coverage.osmid);outside=nodes.loc[~nodes.osmid.isin(assigned)].assign(BoroName=None);coverage=pd.concat([coverage[['BoroName','osmid','component_id']],outside[['BoroName','osmid','component_id']]],ignore_index=True)
     save(coverage.groupby('BoroName',dropna=False).agg(nodes=('osmid','size'),components=('component_id','nunique')).reset_index(),'graph_borough_coverage.csv')
@@ -116,7 +112,6 @@ def main():
             origin_rows.append(rec);origin_points.append(pt)
     origins=pd.DataFrame(origin_rows);save(origins,'origin_comparison_ALL_TRACTS_PROVISIONAL.csv');save(origins.loc[origins.origin_outside_polygon|origins.snap_over_100m|origins.largest_share_below_75pct|origins.displacement_over_250m],'origin_exceptions.csv')
     og=gpd.GeoDataFrame(origins,geometry=origin_points,crs=32618);og.to_file(out/'provisional_spatial_qa.gpkg',layer='diagnostic_origin_comparison',driver='GPKG')
-    # Parse extra node access/barrier evidence from the SAME frozen response; no new OSM request.
     print('Stream frozen node restriction/entrance evidence',flush=True)
     evidence=[]
     for el in elements(net.parent/'source_response.json'):
@@ -137,7 +132,7 @@ def main():
         if tags(row.access).intersection({'unknown'}) or tags(row.foot).intersection({'unknown','destination'}):reasons.append('ACCESS_PERMISSION_REVIEW')
         if (tags(row.bridge)-{'no','false','0'}) or (tags(row.tunnel)-{'no','false','0'}) or (tags(row.layer)-{'0','0.0'}):reasons.append('GRADE_SEPARATION_OR_LAYER_REVIEW')
         return reasons
-    # Every edge is oriented u -> v solely for station arithmetic. This does not alter topology.
+    # Every edge is oriented u -> v for measuring offsets only.
     linecache={}
     def line_for(ei):
         if ei not in linecache:
@@ -169,7 +164,7 @@ def main():
             if min(station,L-station)<.05:
                 node=int(row.u if station<L/2 else row.v);kind='EXISTING_SHARED_NODE'
                 inside=False;outside=False
-                # Require inside AND outside continuations on approved-tag edges at THIS exact graph node.
+                # Require inside and outside paths at the same node.
                 for ej in incident[node]:
                     rr=edges.iloc[ej]
                     if edge_permission(rr):continue
@@ -203,7 +198,7 @@ def main():
     save(proxies.drop(columns='geometry'),'ALL_boundary_intersections_PROVISIONAL.csv');proxies.to_file(out/'provisional_spatial_qa.gpkg',layer='boundary_crossing_diagnostics',driver='GPKG')
     save(proxies.loc[~proxies.status.eq('PROVISIONAL_QA_PASS')].drop(columns='geometry'),'crossing_exceptions.csv')
     passed['component_size']=passed.component_id.map(sizes)
-    # Single access sensitivity is a fixed property-side rule independent of all demand and route costs.
+    # Choose one proxy per property independently of demand.
     single=passed.sort_values(['park_property_id','evidence_tier','component_size','u','v','key','station_m_projected'],ascending=[True,True,False,True,True,True,True]).drop_duplicates('park_property_id')
     save(single.drop(columns='geometry'),'single_access_sensitivity_FIXED_RULE.csv')
     accesscounts=proxies.groupby(['park_property_id','status']).size().unstack(fill_value=0).reset_index();prop=pg.drop(columns='geometry').merge(accesscounts,on='park_property_id',how='left').fillna({'PROVISIONAL_QA_PASS':0,'REVIEW':0,'REJECT':0});prop['geometry_valid']=valid.to_numpy();prop['eligibility']='NOT_APPROVED_QA_SUPERSET';save(prop,'property_access_coverage_QA_SUPERSET.csv')
@@ -248,7 +243,6 @@ def main():
         options.plot(ax=ax,color='#dc9025',markersize=12);ax.scatter([pt0.x],[pt0.y],color='#b02955',s=35,zorder=5);ax.scatter([pt1.x],[pt1.y],color='#1a705a',marker='*',s=100,zorder=6)
         ax.set_xlim(extent.bounds[0],extent.bounds[2]);ax.set_ylim(extent.bounds[1],extent.bounds[3]);ax.set_aspect('equal');ax.tick_params(labelsize=7);ax.set_title(f'{label} | {origin.borough} | {pid}\n{geoid}: network distance {cost:.0f} m; single {onebest[0]:.0f} m' if onebest else f'{label} {pid}: multi {cost:.0f} m; single NO PATH')
         finish(fig,f'maps/routes/{label}.png','QA property, not approved candidate. Magenta: provisional network origin; green star: screened proxy. No validated origin connector.')
-    # Two extreme north/south properties per borough provide reproducible geographic separation.
     for borough in BORO.values():
         available=set(lcrows.loc[lcrows.borough.eq(borough),'network_component'])
         props=single.loc[single.borough.eq(borough)&single.component_id.isin(available)].sort_values('park_property_id').copy();props['northing']=props.geometry.y
@@ -259,19 +253,15 @@ def main():
             eligible['distance']=[nodegeom[int(n)].distance(target.geometry) for n in eligible.nearest_node]
             eligible=eligible.loc[~eligible.index.isin(used_origins)].sort_values('distance');geoid=eligible.index[0];used_origins.add(geoid)
             route_test(geoid,target.park_property_id,borough.replace(' ','_')+'_'+str(j+1))
-    # Actual origin components without any passed access in the entire QA superset.
     noaccess=lcrows.loc[~lcrows.has_any_QA_superset_access_in_component&lcrows.E_TOTPOP.gt(0)].sort_values('snap_m',ascending=False)
     for geoid,origin in noaccess.head(3).iterrows():
         options=single.loc[single.borough.eq(origin.borough)].copy();options['distance']=options.geometry.distance(nodegeom[int(origin.nearest_node)]);target=options.sort_values('distance').iloc[0];route_test(geoid,target.park_property_id,'NO_PATH_'+geoid)
-    # Negative control across disconnected mainland/Staten Island components.
     si=lcrows.loc[lcrows.borough.eq('Staten Island')&lcrows.E_TOTPOP.gt(0)].sort_values('snap_m').iloc[0];main=single.loc[single.borough.eq('Manhattan')].iloc[0];route_test(si.name,main.park_property_id,'CONTROL_SI_MAINLAND')
     save(pd.DataFrame(routes),'sample_routes_and_no_path_cases.csv');rg=gpd.GeoDataFrame(pd.DataFrame(routes),geometry=route_geoms,crs=32618);rg.to_file(out/'provisional_spatial_qa.gpkg',layer='sample_routes',driver='GPKG')
-    # Before/after repair artifacts already completed: exact reuse, never apply proposals.
     for file in (old/'maps/geometry_repairs').glob('*.png'):shutil.copy2(file,out/'maps/geometry_repairs'/file.name)
     for file in ['park_geometry_review_DECISIONS_PENDING.csv','geometry_repair_source_and_proposal.csv']:
         shutil.copy2(old/'tables'/file,out/'tables'/file)
     repairs=pd.read_csv(out/'tables/park_geometry_review_DECISIONS_PENDING.csv');assert len(repairs)==14 and repairs.proposed_valid.all()
-    # Evidence images: successful and rejected/reviewed crossings, one per borough/status when present.
     review_samples=[]
     for borough in BORO.values():
         for status in ['PROVISIONAL_QA_PASS','REVIEW','REJECT']:
@@ -279,7 +269,6 @@ def main():
             if choices.empty:continue
             rr=choices.sort_values('proxy_id').iloc[0];review_samples.append(rr.drop('geometry').to_dict());pt=rr.geometry;extent=shapely.box(pt.x-80,pt.y-80,pt.x+80,pt.y+80);fig,ax=plt.subplots(figsize=(6,6));local=edges.sindex.query(extent,predicate='intersects');edges.iloc[local].plot(ax=ax,color='#b4bac1',linewidth=.8);pg.loc[pg.park_property_id.eq(rr.park_property_id)].boundary.plot(ax=ax,color='#26813d',linewidth=1.3);gpd.GeoSeries([edges.geometry.iloc[int(rr.edge_index)]],crs=32618).plot(ax=ax,color='#1a65a0',linewidth=2);ax.scatter([pt.x],[pt.y],color='#c22a58',s=40);ax.set_xlim(pt.x-80,pt.x+80);ax.set_ylim(pt.y-80,pt.y+80);ax.set_aspect('equal');ax.set_title(f'{borough} {rr.park_property_id} {rr.proxy_id}\n{status}',fontsize=10);finish(fig,f'maps/crossings/{borough.replace(" ","_")}_{status}.png')
     save(pd.DataFrame(review_samples),'crossing_visual_review_samples.csv')
-    # Final immutable-input check after all computations.
     for entry in verified:assert sha(root/entry['path'])==entry['sha256']
     report={'run_date':'2026-10-19','scope':'PROVISIONAL_ALL_PROPERTIES_QA_SUPERSET_NO_ELIGIBILITY_APPROVAL','working_crs':'EPSG:32618 approved by project lead 2026-10-19','source_csv_crs_provenance':'PENDING; lon/lat interpreted as EPSG:4326 as in prepared inputs','properties':len(pg),'invalid_geometry_holdouts':int((~valid).sum()),'acreage_only_counts':{str(x):int(p.acres_reported.ge(x).sum()) for x in [.5,1,2]},'category_inclusion_counts':'NOT_REPORTED_NO_APPROVED_FILTER','graph_nodes':len(nodes),'graph_directed_edges':1097026,'graph_components':len(components),'crossing_status_counts':proxies.status.value_counts().to_dict(),'passed_proxy_properties':int(passed.park_property_id.nunique()),'property_superset_without_passed_proxy':int(len(pg)-passed.park_property_id.nunique()),'frozen_tagged_evidence_nodes':len(ev),'origin_summary':summaries.to_dict('records'),'sample_route_statuses':pd.DataFrame(routes).status.value_counts().to_dict(),'missing_rank_positive_population_tracts':int((t.E_TOTPOP.gt(0)&t.RPL_THEMES.isna()).sum()),'unmatched_preserved':t.loc[t.GEOID.eq('36085990100'),['GEOID','E_TOTPOP','RPL_THEMES']].fillna('MISSING').to_dict('records'),'repairs_reviewed_not_accepted':len(repairs),'graph_modified':False,'raw_inputs_unchanged':True,'final_matrix_produced':False}
     (out/'diagnostic_summary.json').write_text(json.dumps(report,indent=2,allow_nan=False),encoding='utf-8')

@@ -1,4 +1,3 @@
-"""Read-only focused exception evidence; no cleaning, origin promotion or matrix."""
 from pathlib import Path
 import ast,collections,json,math,sqlite3,pickle
 import pandas as pd,numpy as np,geopandas as gpd,shapely,networkx as nx
@@ -31,6 +30,7 @@ def main():
             B.add_edge(u,v)
             if (u,v,k) not in excluded:G.add_edge(u,v)
     comps=list(nx.weakly_connected_components(G));cm={n:cid for ns in comps for cid in [min(ns)] for n in ns};sizes={min(ns):len(ns) for ns in comps}
+    # Compare component membership before and after applying access restrictions.
     bc={n:cid for ns in nx.connected_components(B) for cid in [min(ns)] for n in ns}
     anchors=set()
     for r in cp.itertuples():
@@ -96,7 +96,6 @@ def main():
         records.append(rec)
     save(pd.DataFrame(records),'12_exception_detailed_evidence.csv');save(pd.DataFrame(attempts),'origin_attempted_nodes.csv');save(pd.DataFrame(nearrows),'nearest_routable_properties.csv');save(pd.DataFrame(cutrows),'restriction_cut_edges_at_exception_components.csv')
     save(pd.DataFrame([{'osm_way_id':w,'source_tags':json.dumps(ways[w],sort_keys=True)} for w in sorted(focuseids)]),'exception_component_source_way_tags.csv')
-    # Analysis cache is local derived evidence, never a replacement source graph.
     with (out/'evidence/review_context.pkl').open('wb') as f:pickle.dump({'nodes':nodes,'edges':edges,'G':G,'B':B,'cm':cm,'bc':bc,'sizes':sizes,'reach':reach,'stats':stats,'o':o,'focus':focus,'tg':tg,'pg':pg,'cand':cand,'cp':cp,'ev':ev,'records':records,'attempts':attempts,'nearrows':nearrows,'ways':ways,'nodegeom':nodegeom},f,pickle.HIGHEST_PROTOCOL)
     print(pd.DataFrame(records)[['GEOID','primary_component_size','physical_nonloop_length_m','bbox_diagonal_m','street_edges','fragment_tag_edges','frozen_component_reaches_same_primary_candidates','deleted_connecting_edges','nearest_baseline_acceptable_distance_m']].to_string(index=False),flush=True)
 if __name__=='__main__':main()

@@ -1,4 +1,3 @@
-"""Approved midterm integration: derived primary routing view; frozen inputs untouched."""
 from pathlib import Path
 import argparse,ast,collections,gzip,hashlib,html,json,math,sqlite3,shutil,sys
 from xml.sax.saxutils import escape
@@ -17,10 +16,9 @@ def tag(v):
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--root',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args();root=a.root;out=a.out
+    ap=argparse.ArgumentParser(description='Approved midterm integration: derived primary routing view; frozen inputs untouched.');ap.add_argument('--root',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args();root=a.root;out=a.out
     for sub in ['tables','maps/unreachable_tracts','maps/property_validation','maps/geometry_repairs','routing_view']: (out/sub).mkdir(parents=True,exist_ok=True)
     def save(df,name):df.to_csv(out/'tables'/name,index=False,lineterminator='\n')
-    # Reuse the previous QA helper only for read-only decoding of the fixed GeoPackage and response.
     sys.path.insert(0,str(Path(__file__).parent));from approach_a_spatial_qa import read_gpkg,elements
     art=json.loads((root/'docs/current_artifacts.json').read_text(encoding='utf-8'));core=root/art['core_directory'];net=root/art['preferred_network_gpkg'];prior=root/'outputs/approach_a_spatial_qa_2026-10-19'
     protected=pd.read_csv(prior/'tables/immutable_input_verification.csv')
@@ -71,7 +69,7 @@ def main():
         state='EXCLUDE' if any(x[0]=='EXCLUDE' for x in results) else ('AMBIGUOUS_HOLD' if any(x[0]=='AMBIGUOUS_HOLD' for x in results) else ('KEEP_FLAG' if any(x[0]=='KEEP_FLAG' for x in results) else ('KEEP_OVERRIDE' if any(x[2] for x in results) else 'KEEP')))
         reasons=';'.join(x[1] for x in results if x[0] not in ['KEEP'])
         cache[s]=(state,reasons,any(x[2] for x in results));return cache[s]
-    # A barrier elsewhere on a long source way must not remove unrelated simplified segments.
+    # Apply barriers to the affected segment only.
     trans=Transformer.from_crs(4326,32618,always_xy=True)
     badnodes={n:(*decide(ts,True),shapely.Point(*trans.transform(*special_xy[n]))) for n,ts in special_nodes.items() if decide(ts,True)[0] in ['EXCLUDE','AMBIGUOUS_HOLD','KEEP_FLAG']}
     way_badnodes={wid:[n for n in w['nodes'] if n in badnodes] for wid,w in ways.items()};physical={};physical_rows={};node_effects=[]
@@ -105,7 +103,7 @@ def main():
             if abs(closest[0]-l)<1e-6:return closest[1]
         return 'AMBIGUOUS_HOLD','NO_MATCHING_FROZEN_PHYSICAL_EDGE',False
     G=nx.DiGraph();G.add_nodes_from(nodes.osmid);B=nx.Graph();B.add_nodes_from(nodes.osmid);policyrows=[];counts=collections.Counter();restricted_counts=collections.Counter();arcs=[]
-    # The original 11,880-arc review group is retained as a distinct audit denominator.
+    # Keep the original 11,880 arcs as the audit denominator.
     def oldflag(f,a):return bool(tag(f)&{'no','private','customers','permit','use_sidepath'} or tag(a)&{'no','private','customers','permit','delivery','agricultural','forestry'})
     with sqlite3.connect('file:'+net.as_posix()+'?mode=ro',uri=True) as c:
         for u,v,k,l,osmid,f,ac in c.execute('select u,v,key,length,osmid,foot,access from edges'):

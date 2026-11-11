@@ -1,4 +1,3 @@
-"""Single project-root command; reuse completed scientific runs and benchmark."""
 from pathlib import Path
 import subprocess,sys
 

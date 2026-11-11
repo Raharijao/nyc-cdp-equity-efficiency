@@ -1,6 +1,0 @@
-rule,rationale,removed,remaining
-Source records and identity property mapping,One GISPROPNUM per property; no dissolving or merging,0,2061
-Fourteen geometry repairs in analysis copies,Restore valid polygon geometry; no properties removed,0,2061
-Combined retired/category/subcategory/jurisdiction rules,Retain only ALLOW; exclusions and review holds do not enter the candidate universe,1116,945
-Reported total acreage at least one acre,Researcher-selected removal of very small properties,316,629
-At least one validated boundary-crossing proxy,Require computationally usable pedestrian access,198,431

@@ -1,4 +1,3 @@
-"""Focused provisional reachability investigation; no cleaning, source rebuild, or optimization."""
 from pathlib import Path
 import argparse,ast,collections,gzip,hashlib,html,json,math,sqlite3,shutil,sys
 from xml.sax.saxutils import escape
@@ -17,10 +16,9 @@ def tag(v):
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--root',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args();root=a.root;out=a.out
+    ap=argparse.ArgumentParser(description='Focused provisional reachability investigation; no cleaning, source rebuild, or optimization.');ap.add_argument('--root',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args();root=a.root;out=a.out
     for sub in ['tables','maps/unreachable_tracts','maps/property_validation','maps/geometry_repairs','routing_view']: (out/sub).mkdir(parents=True,exist_ok=True)
     def save(df,name):df.to_csv(out/'tables'/name,index=False,lineterminator='\n')
-    # Reuse the previous QA helper only for read-only decoding of the fixed GeoPackage and response.
     sys.path.insert(0,str(Path(__file__).parent));from approach_a_spatial_qa import read_gpkg,elements
     art=json.loads((root/'docs/current_artifacts.json').read_text(encoding='utf-8'));core=root/art['core_directory'];net=root/art['preferred_network_gpkg'];prior=root/'outputs/approach_a_spatial_qa_2026-10-19'
     protected=pd.read_csv(prior/'tables/immutable_input_verification.csv')
@@ -71,7 +69,7 @@ def main():
         state='EXCLUDE' if any(x[0]=='EXCLUDE' for x in results) else ('AMBIGUOUS_HOLD' if any(x[0]=='AMBIGUOUS_HOLD' for x in results) else ('KEEP_OVERRIDE' if any(x[2] for x in results) else 'KEEP'))
         reasons=';'.join(x[1] for x in results if x[0] not in ['KEEP'])
         cache[s]=(state,reasons,any(x[2] for x in results));return cache[s]
-    # A barrier elsewhere on a long source way must not remove unrelated simplified segments.
+    # Apply barriers to the affected segment only.
     trans=Transformer.from_crs(4326,32618,always_xy=True)
     badnodes={n:(*decide(ts,True),shapely.Point(*trans.transform(*special_xy[n]))) for n,ts in special_nodes.items() if decide(ts,True)[0] in ['EXCLUDE','AMBIGUOUS_HOLD']}
     way_badnodes={wid:[n for n in w['nodes'] if n in badnodes] for wid,w in ways.items()};physical={};physical_rows={};node_effects=[]
@@ -104,7 +102,7 @@ def main():
             if abs(closest[0]-l)<1e-6:return closest[1]
         return 'AMBIGUOUS_HOLD','NO_MATCHING_FROZEN_PHYSICAL_EDGE',False
     G=nx.DiGraph();G.add_nodes_from(nodes.osmid);B=nx.Graph();B.add_nodes_from(nodes.osmid);policyrows=[];counts=collections.Counter();restricted_counts=collections.Counter();arcs=[]
-    # The original 11,880-arc review group is retained as a distinct audit denominator.
+    # Keep the original 11,880 arcs as the audit denominator.
     def oldflag(f,a):return bool(tag(f)&{'no','private','customers','permit','use_sidepath'} or tag(a)&{'no','private','customers','permit','delivery','agricultural','forestry'})
     with sqlite3.connect('file:'+net.as_posix()+'?mode=ro',uri=True) as c:
         for u,v,k,l,osmid,f,ac in c.execute('select u,v,key,length,osmid,foot,access from edges'):
@@ -122,16 +120,14 @@ def main():
     bc,bs=compmap(B);dc,ds=compmap(G);assert len(bs)==3216
     strong=list(nx.strongly_connected_components(G));sc={n:cid for c in strong for cid in [min(c)] for n in c};ss={min(c):len(c) for c in strong}
     save(pd.DataFrame([{'component_id':k,'nodes':v,'kind':'weak'} for k,v in ds.items()]+[{'component_id':min(c),'nodes':len(c),'kind':'strong'} for c in strong]),'derived_component_sizes.csv')
-    # Every proxy retains only anchors on its exact original edge if that edge survives.
+    # Every proxy retains only anchors on its retained source edge.
     kept_edge={(int(r.u),int(r.v),int(r.key)) for r in edges.loc[edges.derived_keep].itertuples()}
     passes['survives_derived_view']=[(int(r.u),int(r.v),int(r.key)) in kept_edge for r in passes.itertuples()];dp=passes.loc[passes.survives_derived_view].copy();save(passes.drop(columns='geometry'),'existing_proxy_survival_under_restrictions.csv')
-    # Separate extraction-correction sensitivity: no new geometric intersection, only corrected modal precedence.
     exactstates={(int(r.u),int(r.v),int(r.key)):r.policy_state for r in edges.itertuples()}
     recover=cross.loc[cross.reasons.fillna('').eq('RESTRICTED_ACCESS')&~cross.status.eq('PROVISIONAL_QA_PASS')].copy()
     recover=recover.loc[[exactstates.get((int(r.u),int(r.v),int(r.key)))=='KEEP_OVERRIDE' for r in recover.itertuples()]].copy()
     recover['recovery_basis']='Existing transverse/shared-node screen; sole failure was general restriction; same-source-way foot override and edge-local node checks pass. PROVISIONAL, not official entrance.'
     save(recover.drop(columns='geometry'),'source_override_recovered_crossings_PROVISIONAL.csv')
-    # Reverse reachability proves actual directed node -> at least one accepted anchor reachability.
     anchors=set(dp.anchor_u.astype('int64'))|set(dp.anchor_v.astype('int64'));reach=set(anchors);queue=collections.deque(anchors)
     while queue:
         v=queue.popleft()
@@ -145,7 +141,6 @@ def main():
         for u in G.predecessors(v):
             if u not in corrected_reach:corrected_reach.add(u);queue.append(u)
     lc['derived_reaches_any_existing_proxy']=lc.nearest_node.astype('int64').isin(reach);lc['derived_plus_override_correction_reaches_proxy']=lc.nearest_node.astype('int64').isin(corrected_reach);lc['derived_component']=[dc[int(n)] for n in lc.nearest_node];lc['derived_component_size']=[ds[dc[int(n)]] for n in lc.nearest_node];lc['derived_strong_component']=[sc[int(n)] for n in lc.nearest_node];save(lc,'all_2325_origin_reachability_before_after.csv');save(lc.loc[lc.has_any_QA_superset_access_in_component&~lc.derived_reaches_any_existing_proxy],'newly_unreachable_after_restrictions.csv')
-    # Save the derived routing graph as compressed GraphML; every original node retained, no new edge.
     path=out/'routing_view/provisional_restricted_walk.graphml.gz'
     with gzip.open(path,'wt',encoding='utf-8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?><graphml xmlns="http://graphml.graphdrawing.org/xmlns"><key id="x" for="node" attr.name="x" attr.type="double"/><key id="y" for="node" attr.name="y" attr.type="double"/><key id="l" for="edge" attr.name="length" attr.type="double"/><key id="k" for="edge" attr.name="original_key" attr.type="int"/><key id="w" for="edge" attr.name="original_osm_way_ids" attr.type="string"/><graph id="PROVISIONAL_RESTRICTED_VIEW" edgedefault="directed">')
@@ -171,7 +166,6 @@ def main():
             pr=parks.iloc[pi]
             if any(pr.geometry.covers(x) for x in ownparts):insidepark.append(pr.park_property_id)
         centroid_reach=int(cent.loc[r.GEOID,'nearest_node']) in reach
-        # Classifications are evidence-ranked hypotheses; physical connector validation is never inferred.
         if alt is not None and (pt.distance(alt.geometry)<=250 or centroid_reach):
             cause='inappropriate origin-to-network snapping';confidence='LIKELY_REPRESENTATION_ISSUE';reason='An existing node in the same largest tract polygon reaches a surviving proxy; its straight displacement is diagnostic, not an approved connector.'
         elif len(intersections) or insidepark:
@@ -192,7 +186,6 @@ def main():
     for cols,name in [(['primary_likely_cause'],'affected_population_by_likely_cause.csv'),(['borough'],'affected_population_by_borough.csv'),(['borough','primary_likely_cause'],'affected_population_by_borough_and_cause.csv')]:save(detail.groupby(cols,dropna=False).agg(tracts=('GEOID','size'),populated_tracts=('population',lambda x:x.gt(0).sum()),known_population=('population','sum')).reset_index(),name)
     detail.to_json(out/'origin_investigations.json',orient='records',indent=2)
     print(detail.groupby('primary_likely_cause').population.agg(['size','sum']).to_string(),flush=True)
-    # Compare existing ten successful routes, retaining the exact original proxies and origin nodes.
     previous=pd.read_csv(prior/'tables/sample_routes_and_no_path_cases.csv',dtype={'GEOID':str});routecomp=[]
     for r in previous.itertuples():
         ps=dp.loc[dp.park_property_id.eq(r.park_property_id)];start=int(r.origin_node);cost=None
@@ -222,7 +215,6 @@ def main():
         fig.suptitle(f'{r.GEOID} | {r.borough} | population {r.population:,.0f} | {r.primary_likely_cause}',fontsize=11)
         finish(fig,f'maps/unreachable_tracts/{r.GEOID}.png','Blue circle: origin; magenta X/lines: original component; green triangle: UNVALIDATED alternative; orange: removed/held edge. No new connector.')
         if (i+1)%10==0:print('Origin maps',i+1,flush=True)
-    # Twelve deliberately problematic properties across all five boroughs, prioritizing missing proxies.
     near=pd.DataFrame(nearestrows);pool=near.merge(parks.drop(columns='geometry'),on='park_property_id').drop_duplicates('park_property_id');selected=[]
     for b in ['B','M','Q','R','X']:
         choices=pool.loc[pool.BOROUGH.eq(b)&pool.prior_passing_proxies.eq(0)].sort_values(['point_to_property_m_DIAGNOSTIC','park_property_id'])
@@ -255,7 +247,6 @@ def main():
         axs[0].set_title('Original property + exact intersection diagnostics',fontsize=10);axs[1].set_title('Existing graph nodes + frozen barrier/access-tag evidence',fontsize=10);fig.suptitle(f'{pid}: {pr.display_name}\n{diagnosis}',fontsize=10)
         finish(fig,f'maps/property_validation/{pid}.png','Green: original boundary / passing proxy; amber: review/removed edge; pink: reject; purple X: access/barrier evidence (not necessarily obstruction). Dashed repair, if shown, NOT accepted.')
     save(pd.DataFrame(propertyreview),'12_property_proxy_validation.csv')
-    # Retain all source node-tag evidence used in these maps in a compact auditable table.
     relevant=set()
     for r in detail.itertuples():
         pt=lcp.loc[r.GEOID];relevant.update(evid_nodes.iloc[evtree.query(pt.buffer(400),predicate='intersects')].osm_node_id)

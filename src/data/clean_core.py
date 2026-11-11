@@ -1,4 +1,3 @@
-"""Prepare SVI, tract and Parks intermediates; do not select modeling cohorts/sites."""
 from pathlib import Path
 import argparse,csv,hashlib,json,datetime as dt,re,platform
 import pandas as pd, geopandas as gpd, shapely
@@ -27,7 +26,7 @@ def shape_parts(g):
 def save_csv(df,p):df.to_csv(p,index=False,lineterminator='\n')
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--root',type=Path,required=True);args=ap.parse_args()
+    ap=argparse.ArgumentParser(description='Prepare SVI, tract and Parks intermediates; do not select modeling cohorts/sites.');ap.add_argument('--root',type=Path,required=True);args=ap.parse_args()
     root=args.root.resolve();raw=root/'data/raw';config=root/'docs/cleaning_decisions.json'
     decisions=json.loads(config.read_text())
     manifest=pd.read_csv(root/'docs/data_manifest.csv',dtype=str,keep_default_na=False)
@@ -47,7 +46,6 @@ def main():
     def source_frame(df,p):
         df=df.copy();df['source_id']=sha(p);df['source_row']=range(1,len(df)+1);return df
     try:
-        # Preserve lexical originals for every SVI column alongside parsed measures.
         p=raw/'svi/CDCATSDR_SVI_2022_NYC.csv';s=source_frame(read(p),p)
         check(len(s)==5394,'Unexpected statewide SVI row count');identity(s,'FIPS',11)
         check((s['FIPS'].str[:2]==s['ST']).all(),'SVI state FIPS inconsistency')
@@ -56,6 +54,7 @@ def main():
         text_cols={'ST','STATE','ST_ABBR','STCNTY','COUNTY','FIPS','LOCATION','source_id','source_row'}
         originals_svi=s.drop(columns=['source_id','source_row']).add_prefix('raw_')
         numeric=[c for c in s if c not in text_cols]
+        # Convert -999 to missing; zero is a valid SVI rank.
         sentinel_counts={}
         for c in numeric:
             vals=pd.to_numeric(blank_to_na(s[c]),errors='raise')
@@ -94,8 +93,8 @@ def main():
         projected=tg.to_crs('EPSG:2263')
         t['diagnostic_area_sqft']=projected.area;t['diagnostic_perimeter_ft']=projected.length
         save_csv(t,out/'tracts_clean.csv')
-        # A one-to-one left join retains the unmatched geometry with null attributes.
         svi_cols=['GEOID','FIPS_source','E_TOTPOP','M_TOTPOP','RPL_THEMES','RPL_THEME1','RPL_THEME2','RPL_THEME3','RPL_THEME4','zero_population','rank_unavailable','population_usable','equity_rank_usable','model_cohort_status','source_id','source_row']
+        # Keep tract geometry even when there is no matching SVI record.
         join=t.merge(s[svi_cols].rename(columns={'source_id':'svi_source_id','source_row':'svi_source_row'}),on='GEOID',how='left',validate='one_to_one',indicator=True)
         join['match_status']=join['_merge'].astype(str).map({'both':'both','left_only':'tract_only'});join=join.drop(columns='_merge')
         outer=t[['GEOID']].merge(s[['GEOID']],on='GEOID',how='outer',validate='one_to_one',indicator=True)
@@ -166,8 +165,7 @@ def main():
         checks={str(p.relative_to(out)):sha(p) for p in sorted(out.rglob('*')) if p.is_file() and p.name not in ['artifact_checksums.json','data_quality_summary.json']}
         qa['artifact_sha256']=checks
         (out/'artifact_checksums.json').write_text(json.dumps(checks,indent=2),encoding='utf-8')
-        # A semantic signature permits repeat-run verification without binary
-        # container timestamps in the GeoPackage affecting the comparison.
+        # Exclude GeoPackage timestamps from the reproducibility check.
         qa['semantic_signature']=hashlib.sha256(json.dumps({'csv_hashes':{k:v for k,v in checks.items() if k.endswith('.csv')},'run_id':run_id,'check_results':qa['checks']},sort_keys=True).encode()).hexdigest()
         (out/'data_quality_summary.json').write_text(json.dumps(qa,indent=2),encoding='utf-8')
         print(json.dumps({'output':str(out),'status':qa['overall_status'],'semantic_signature':qa['semantic_signature'],'checks':qa['checks']},indent=2))

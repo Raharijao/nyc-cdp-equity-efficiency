@@ -1,14 +1,9 @@
-"""Directed same-edge-offset matrix job. Refuses any unresolved pre-matrix gate."""
 import argparse,hashlib,heapq,json,math
 from pathlib import Path
 import numpy as np,pandas as pd,networkx as nx
 
 def reverse_distances(graph,seeds):
-    """Costs from each node to any crossing anchor with nonnegative edge offset.
-
-    No artificial network connections: seeds initialize cost-to-boundary on their
-    exact source edge. Incoming graph arcs are traversed in reverse for distances.
-    """
+    """Shortest directed costs to crossing anchors, including edge offsets."""
     dist={};heap=[]
     for node,offset in seeds:
         if node not in graph or not math.isfinite(offset) or offset<0:raise ValueError('Invalid crossing anchor/offset')

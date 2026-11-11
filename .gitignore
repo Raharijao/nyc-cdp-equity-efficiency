@@ -63,3 +63,6 @@ desktop.ini
 # Canonical originals are tracked once in docs/midterm_paper_2026-10-28/.
 # Keep redundant pre-remediation document copies locally for checksum audits.
 /docs/midterm_remediation_2026-11-07/pre_remediation/DATA_698_*
+
+# Local-only historical material, including its file-level audit.
+/archived/

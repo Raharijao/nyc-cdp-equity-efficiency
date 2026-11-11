@@ -1,4 +1,3 @@
-"""Compare the intake ranks with the official CDC 2022 New York state extract."""
 from pathlib import Path
 import argparse,datetime as dt,hashlib,json
 import pandas as pd,requests
@@ -7,7 +6,7 @@ DOC='https://svi.cdc.gov/dataDownloads/data-download.html'
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--root',type=Path,required=True);args=ap.parse_args();root=args.root.resolve()
+    ap=argparse.ArgumentParser(description='Compare the intake ranks with the official CDC 2022 New York state extract.');ap.add_argument('--root',type=Path,required=True);args=ap.parse_args();root=args.root.resolve()
     out=root/'data/interim/svi_rank_provenance';out.mkdir(parents=True,exist_ok=True);official=out/'NewYork_official_2022.csv'
     if not official.exists():
         r=requests.get(URL,timeout=60);r.raise_for_status();official.write_bytes(r.content)
@@ -16,6 +15,7 @@ def main():
     for frame in [a,b]:
         if frame.FIPS.duplicated().any():raise ValueError('Duplicate FIPS')
     fields=['E_TOTPOP','RPL_THEMES','RPL_THEME1','RPL_THEME2','RPL_THEME3','RPL_THEME4']
+    # Align by tract ID before comparing the intake and official state ranks.
     same_keys=set(a.FIPS)==set(b.FIPS);joined=a[['FIPS']+fields].merge(b[['FIPS']+fields],on='FIPS',how='outer',validate='one_to_one',suffixes=('_intake','_official'),indicator=True)
     mismatches=[];counts={}
     for f in fields:

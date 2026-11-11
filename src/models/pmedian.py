@@ -1,4 +1,3 @@
-"""Full-neighborhood uncapacitated p-median, preserving forbidden +inf pairs."""
 import numpy as np
 from numba import njit
 
@@ -20,6 +19,7 @@ def best_swap(D,w,selected):
     best=0.; remove=-1; add=-1
     for j in range(D.shape[1]):
         if occupied[j]:continue
+        # Score opening j once; add the removal penalty for each possible closure.
         base=0.; penalties=np.zeros(len(selected))
         for i in range(D.shape[0]):
             new=min(first[i],D[i,j]); base+=w[i]*(new-first[i])
@@ -57,6 +57,7 @@ def greedy_add(D,w,selected,p):
     return np.where(chosen)[0]
 
 def reconstruct(D,selected):
+    # Sorted property IDs break ties between equally close sites.
     selected=np.sort(np.asarray(selected,dtype=np.int64))
     choices=np.argmin(D[:,selected],axis=1)
     assigned=selected[choices]
@@ -64,6 +65,7 @@ def reconstruct(D,selected):
 
 def weighted_quantile(distance,pop,q):
     order=np.argsort(distance,kind='stable')
+    # Take the first distance where cumulative population reaches the target share.
     return float(distance[order[np.searchsorted(np.cumsum(pop[order]),q*pop.sum(),side='left')]])
 
 def metrics(distance,pop,svi,bands):

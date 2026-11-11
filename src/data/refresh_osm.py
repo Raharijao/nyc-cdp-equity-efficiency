@@ -1,4 +1,3 @@
-"""Acquire one coherent OSM walking snapshot without changing data/raw/."""
 from pathlib import Path
 import argparse, datetime as dt, hashlib, json, platform, gc
 import requests, osmnx as ox, networkx as nx, geopandas as gpd
@@ -7,7 +6,7 @@ def sha(path):
     with path.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__)
+    ap=argparse.ArgumentParser(description='Acquire one coherent OSM walking snapshot without changing data/raw/.')
     ap.add_argument('--root',type=Path,required=True)
     ap.add_argument('--snapshot',default='2026-10-18T00:00:00Z')
     ap.add_argument('--download-only',action='store_true')
@@ -25,6 +24,7 @@ def main():
     shared='["highway"="cycleway"]["foot"~"^(yes|designated|permissive)$"]["access"!~"private"]["area"!~"yes"]'
     bbox='(40.46,-74.28,40.94,-73.67)'
     date_clause='' if args.snapshot=='latest' else f'[date:"{args.snapshot}"]'
+    # Reject responses older than the requested snapshot.
     minimum_timestamp='2026-10-18T00:00:00Z' if args.snapshot=='latest' else args.snapshot
     query=f'[out:json][timeout:300]{date_clause};(way{walk}{bbox};way{shared}{bbox};);(._;>;);out;'
     source=out/'source_response.json'; attempts=[]
@@ -56,8 +56,6 @@ def main():
     ox.settings.log_console=True
     ox.settings.useful_tags_way=list(dict.fromkeys(ox.settings.useful_tags_way+['foot','sidewalk','crossing','access','bridge','tunnel','layer']))
     original=ox._overpass._download_overpass_network
-    # Feed a single archived union response through OSMnx's normal polygon,
-    # buffering, topology, simplification and truncation pipeline.
     ox._overpass._download_overpass_network=lambda *a,**kw:iter([data])
     try:G=ox.graph_from_polygon(polygon,network_type='walk',simplify=True,retain_all=True,truncate_by_edge=True,custom_filter=[walk,shared])
     finally:ox._overpass._download_overpass_network=original
@@ -105,8 +103,6 @@ def main():
     (out/'checksums.json').write_text(json.dumps(checks,indent=2),encoding='utf-8')
     if args.snapshot=='latest':
         frozen_out=out.with_name('osm_snapshot_'+metadata['source_timestamp'].replace('-','').replace(':',''))
-        # Verify both absolute paths remain direct children of the intended
-        # interim directory before renaming the completed acquisition folder.
         interim=(root/'data/interim').resolve()
         if out.resolve().parent!=interim or frozen_out.resolve().parent!=interim:raise ValueError('Unsafe archive destination')
         if frozen_out.exists():raise FileExistsError('Refusing to replace existing frozen acquisition')

@@ -5,6 +5,7 @@ ap=argparse.ArgumentParser(description='Check preserved source values and repeat
 ap.add_argument('--root',type=Path,required=True)
 ap.add_argument('--core-dir',type=Path,required=True,help='Core run directory relative to project root')
 args=ap.parse_args();root=args.root.resolve();out=root/args.core_dir
+# Compare the data signature before and after repeating the cleaning step.
 before=json.loads((out/'data_quality_summary.json').read_text())['semantic_signature']
 sys.argv=['clean_core.py','--root',str(root)]
 runpy.run_path(str(root/'src/data/clean_core.py'),run_name='__main__')

@@ -1,4 +1,3 @@
-"""Independent route arithmetic and explicit no-path investigation, no source edits."""
 from pathlib import Path
 import sys,json,sqlite3,math,ast,argparse
 import pandas as pd,geopandas as gpd,shapely,networkx as nx,numpy as np
@@ -6,7 +5,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from pyproj import Transformer
-parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--root',type=Path,required=True);parser.add_argument('--out',type=Path,required=True);args=parser.parse_args();root=args.root;out=args.out
+parser=argparse.ArgumentParser(description='Independent route arithmetic and explicit no-path investigation, no source edits.');parser.add_argument('--root',type=Path,required=True);parser.add_argument('--out',type=Path,required=True);args=parser.parse_args();root=args.root;out=args.out
 art=json.loads((root/'docs/current_artifacts.json').read_text(encoding='utf-8'));net=root/art['preferred_network_gpkg'];core=root/art['core_directory']
 routes=pd.read_csv(out/'tables/sample_routes_and_no_path_cases.csv',dtype={'GEOID':str});proxies=gpd.read_file(out/'provisional_spatial_qa.gpkg',layer='boundary_crossing_diagnostics');passed=proxies.loc[proxies.status.eq('PROVISIONAL_QA_PASS')];single=pd.read_csv(out/'tables/single_access_sensitivity_FIXED_RULE.csv');orig=pd.read_csv(out/'tables/origin_connectivity_QA_SUPERSET_ALL_TRACTS.csv',dtype={'GEOID':str});orig=orig.loc[orig.method.eq('largest_component_point_on_surface')].set_index('GEOID')
 G=nx.Graph()
@@ -37,6 +36,7 @@ for r in routes.itertuples():
     if r.status=='PATH_FOUND':
         dist=nx.single_source_dijkstra_path_length(G,start,weight='length')
         options=[]
+        # Compare routes to both crossing endpoints, including the partial edge.
         for x in ps.itertuples():
             for end,offset in [(int(x.anchor_u),x.anchor_u_offset_m),(int(x.anchor_v),x.anchor_v_offset_m)]:
                 if end in dist:options.append((dist[end]+offset,x.proxy_id,end,offset))
@@ -59,7 +59,6 @@ for r in routes.itertuples():
         audit.append({'sample_id':r.sample_id,'status':'PASS_EXPECTED_NO_PATH','origin_component_nodes':len(component),'property_anchor_count':len(anchors),'reachable_property_anchors':0})
         finding='Expected Staten Island/mainland separation; negative control.' if r.sample_id.startswith('CONTROL') else 'Origin node component has no screened property-access anchor; retains explicit no-path. Nearest-node placement and local network gaps require project review, not automatic repair.'
         invest.append({'sample_id':r.sample_id,'finding':'COMPONENT_MISMATCH_CONFIRMED','evidence':finding})
-        # Read a small region directly using the existing GeoPackage R-tree, never modify its index.
         pt=nodegeom[start];target=ps.geometry.iloc[ps.geometry.distance(pt).argmin()];extent=shapely.box(min(pt.x,target.x)-150,min(pt.y,target.y)-150,max(pt.x,target.x)+150,max(pt.y,target.y)+150)
         if extent.bounds[2]-extent.bounds[0]>6000 or extent.bounds[3]-extent.bounds[1]>6000:extent=shapely.box(pt.x-1500,pt.y-1500,pt.x+1500,pt.y+1500)
         ll=gpd.GeoSeries([extent],crs=32618).to_crs(4326).total_bounds
@@ -86,6 +85,5 @@ for ax,geoid in zip(axes.ravel(),selected):
     from matplotlib.ticker import MaxNLocator
     ax.set_aspect('equal');ax.tick_params(labelsize=6);ax.xaxis.set_major_locator(MaxNLocator(3));ax.yaxis.set_major_locator(MaxNLocator(4));ax.ticklabel_format(axis='both',style='plain',useOffset=False);ax.set_title(f'{geoid}\nLC–centroid {rows.LC_centroid_displacement_m.iloc[0]:.0f} m',fontsize=9)
 axes.ravel()[0].legend(fontsize=7);fig.suptitle('Diagnostic origins and nearest-node displacements — no origin replacement');fig.text(.02,.01,'Blue = centroid; magenta = largest-component point-on-surface; crosses = graph nodes; dashed = unvalidated straight displacement.',fontsize=9);fig.savefig(out/'maps/origin_comparison_detail.png',dpi=140,bbox_inches='tight');plt.close(fig)
-# The cross-borough negative control needs a city overview, not a cropped local street map.
 control=routes.loc[routes.sample_id.eq('CONTROL_SI_MAINLAND')].iloc[0];si_nodes=nx.node_connected_component(G,int(control.origin_node));ps=passed.loc[passed.park_property_id.eq(control.park_property_id)];main_nodes=nx.node_connected_component(G,int(ps.anchor_u.iloc[0]))
 fig,ax=plt.subplots(figsize=(9,9));nodeframe.plot(ax=ax,color='#c0c6cc',markersize=.15);nodeframe.loc[nodeframe.osmid.isin(main_nodes)].plot(ax=ax,color='#477da3',markersize=.15);nodeframe.loc[nodeframe.osmid.isin(si_nodes)].plot(ax=ax,color='#b72a68',markersize=.2);pt=nodegeom[int(control.origin_node)];ax.scatter([pt.x],[pt.y],s=75,color='#b72a68',edgecolor='black',label='Staten Island origin');ps.plot(ax=ax,color='#17926c',marker='*',markersize=90,label='Manhattan property proxies');ax.legend(fontsize=9);ax.set_aspect('equal');ax.set_axis_off();ax.set_title('Negative control: Staten Island → Manhattan\nDifferent frozen walking components; NO PATH');fig.text(.03,.02,'Blue = mainland component; magenta = Staten Island component; no connection or finite cost added.',fontsize=9);fig.savefig(out/'maps/routes/CONTROL_SI_MAINLAND.png',dpi=140,bbox_inches='tight');plt.close(fig)

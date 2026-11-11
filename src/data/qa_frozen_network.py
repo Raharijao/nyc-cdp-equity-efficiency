@@ -1,4 +1,3 @@
-"""Structural QA of the frozen GraphML without changing or selecting components."""
 from pathlib import Path
 import argparse,hashlib,json,math,sqlite3
 import networkx as nx,osmnx as ox
@@ -6,13 +5,14 @@ import networkx as nx,osmnx as ox
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--root',type=Path,required=True);args=ap.parse_args();root=args.root.resolve()
+    ap=argparse.ArgumentParser(description='Structural QA of the frozen GraphML without changing or selecting components.');ap.add_argument('--root',type=Path,required=True);args=ap.parse_args();root=args.root.resolve()
     folder=root/'data/raw/osm';graph=folder/'nyc_walk_2026-10-18.graphml';out=root/'data/interim/osm_original_qa';out.mkdir(parents=True,exist_ok=True)
     G=ox.load_graphml(graph)
     if (len(G),G.number_of_edges())!=(355757,1096928):raise ValueError('Frozen graph count drift')
     lengths=[float(d.get('length',float('nan'))) for _,_,d in G.edges(data=True)]
     invalid=sum(not math.isfinite(v) or v<=0 for v in lengths)
     if invalid:raise ValueError('Invalid/nonpositive lengths')
+    # Weak components ignore arc direction when grouping connected nodes.
     components=sorted(nx.weakly_connected_components(G),key=len,reverse=True)
     sizes=[len(c) for c in components]
     source_metadata=json.loads((folder/'network_metadata.json').read_text())

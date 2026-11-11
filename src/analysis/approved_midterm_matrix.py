@@ -1,9 +1,3 @@
-"""Apply eight reviewed assignments, four approved holds, then gated directed costs.
-
-Reuses the accepted October 25 inputs. No source cleaning, geometry repair,
-crossing extraction, access-policy change, new network link or optimization.
-Run from repository root; all persisted paths are project-relative.
-"""
 from pathlib import Path
 import collections, gzip, hashlib, heapq, json, math, sqlite3, time
 import xml.etree.ElementTree as ET
@@ -209,10 +203,8 @@ def main():
     origins=o.loc[o.principal_model_eligible].reset_index(drop=True).sort_values('GEOID').reset_index(drop=True)
     origins.insert(0,'row_index',np.arange(len(origins))); parks.insert(0,'column_index',np.arange(len(parks)))
     table(origins,'tract_index.csv'); table(parks,'candidate_property_index.csv')
-    # Preserve every original integrated column and append the final audit by GEOID.
     master=t.merge(o.reset_index(drop=True),on='GEOID',how='left',validate='one_to_one',suffixes=('', '_midterm_audit'))
     master.to_csv(OUT/'integrated_master_with_midterm_flags.csv.gz',index=False)
-    # Map inputs are derived views, all in approved meter CRS.
     spatial=tg.join(o.drop(columns='GEOID'),how='left')
     spatial.reset_index().to_file(OUT/'final_midterm_universe_PROVISIONAL.gpkg',layer='all_tracts_with_cohort_flags',driver='GPKG')
     origin_geo=gpd.GeoDataFrame(origins.copy(),geometry=[nodegeom[int(n)] for n in origins.origin_node],crs=32618)
@@ -224,6 +216,7 @@ def main():
     pd.DataFrame(qa).to_csv(OUT/'pre_matrix_quality_summary.csv',index=False)
 
     print('PRE-MATRIX QA PASS. Build 2226 x 431 directed property-minimum distance matrix.',flush=True)
+    # Search backward from each property’s crossings to fill one matrix column.
     pred={v:[(u,float(a['length'])) for u,a in G.pred[v].items()] for v in G}
     matrix=np.full((len(origins),len(parks)),np.inf,dtype=np.float64)
     for j,pid in enumerate(parks.park_property_id):
@@ -234,8 +227,7 @@ def main():
     finite=np.isfinite(matrix)
     gate('matrix_values_and_row_reachability', matrix.shape==(2226,431) and not np.isnan(matrix).any() and not (matrix<0).any() and finite.any(axis=1).all(), f'{finite.sum()} finite; {(~finite).sum()} nonfinite; zero rows without finite candidate', 'POST_MATRIX')
 
-    # Independent validation uses forward NetworkX single-source distances and
-    # minimizes over all property anchors, rather than the reverse implementation.
+    # Check reverse costs with forward shortest paths.
     selected=set(changes.GEOID)
     for borough,group in origins.groupby('borough'): selected.update(group.GEOID.iloc[[0,len(group)//2,-1]])
     comparisons=[]
@@ -249,7 +241,6 @@ def main():
     table(pd.DataFrame(comparisons),'independent_forward_routing_validation.csv')
     gate('independent_forward_vs_reverse_routes', all(r['finite_mask_matches'] and r['maximum_absolute_error_m']<1e-6 for r in comparisons), f'{len(comparisons)} origins x 431 properties; all eight corrections and all boroughs; max error {max(r["maximum_absolute_error_m"] for r in comparisons):.3g} m','POST_MATRIX')
     print('Independent route validation complete',flush=True)
-    # Explain infinities without dropping either demand or candidate keys.
     blocks=[]
     for cid,group in origins.groupby('component_id'):
         idx=group.index.to_numpy(); pc={pid:sorted({cm[a] for a in seeds[pid]}) for pid in parks.park_property_id}
