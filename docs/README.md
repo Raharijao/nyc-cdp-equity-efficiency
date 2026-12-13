@@ -1,6 +1,6 @@
 # Project documentation
 
-The [submission folder](submission/) contains the November 11 paper, proposal, revised presentation, and four supporting tables.
+The [final tables](submission/tables/final/) report the best solutions found in 1,000 starts per model at 5, 20 and 80 sites. Use these results for the final 80-site comparison. The [midterm materials](submission/) retain the original 12-start results.
 
 - [Modeling decisions](modeling/execution_decisions_2026-10-28.md) and [experiment configuration](modeling/experiment_config.json)
 - [Spatial configuration](midterm_spatial_configuration_2026-10-25.json), [cleaning decisions](cleaning_decisions.json), and [artifact registry](current_artifacts.json)
@@ -8,7 +8,18 @@ The [submission folder](submission/) contains the November 11 paper, proposal, r
 
 ## Reproduction
 
-Run `python src/models/run_modeling.py` from the project root with the frozen inputs and local provenance files in place. A clone alone does not include them. The approved matrix is in `outputs/approved_midterm_matrix_2026-10-25/`; model results are in `outputs/modeling_2026-10-28/`.
+The [search configuration](modeling/search_config.json) records the seeds and checksums. Reproduction requires the local walking matrix and index files in `outputs/approved_midterm_matrix_2026-10-25/`, the original runs in `outputs/modeling_2026-10-28/`, and the source files and checksums referenced by the integration and modeling records. These inputs are excluded from Git.
+
+Run from the project root with Python 3.12 and `requirements-modeling.txt` installed.
+
+```sh
+python src/models/final_search.py benchmark
+python src/models/final_search.py search --starts 1000 --workers 6
+python src/models/final_evaluation.py
+python src/models/final_figures.py
+```
+
+`acreage_sensitivity.py` runs the separate two-acre check. `freeze_analysis.py` prepares the final tables and figures from the saved analysis, including its local summary and verification records.
 
 ## Why small network components were reviewed
 

@@ -1,0 +1,25 @@
+{
+  "starts": 1000,
+  "workers": 6,
+  "counts": [
+    20,
+    5,
+    80
+  ],
+  "models": {
+    "0": "A",
+    "1": "Linear",
+    "3": "Cubic",
+    "5": "Quintic"
+  },
+  "alpha": 1,
+  "matrix_sha256": "c49693f7130f5b5d036b0606a590aa1b1939a38bcda0f1b379bfc36496200729",
+  "seed": 6982026,
+  "max_swaps": 1000,
+  "script_sha256": "136f4d9933c9836cb9ea976545e183efde7fdd4decebdc4eabaebaf49410a082",
+  "seed_rule": "seed + 1000*p + 1000*(exponent > 0) + zero-based start index",
+  "timing": "Wall seconds including initialization and descent, excluding assertions. Pilot excluded.",
+  "first_start": "A uses greedy. Alternatives start from the archived 12-start A set for identical replay.",
+  "remaining_starts": "Odd indices seed each block then add greedily. Even indices fill randomly without replacement.",
+  "objective": "Sum of weighted distance in meters. A uses P. Alternatives use P*(1+SVI**exponent)."
+}

@@ -1,0 +1,421 @@
+park_property_id,display_name,borough,acres_reported,p,model,in_A
+B073,Prospect Park,Brooklyn,526.25,5,A,True
+M010,Central Park,Manhattan,840.01,5,A,True
+Q015,Forest Park,Queens,506.86,5,A,True
+R017,Freshkills Park,Staten Island,953.065,5,A,True
+X002,Bronx Park,Bronx,718.373,5,A,True
+B073,Prospect Park,Brooklyn,526.25,5,Linear,True
+M010,Central Park,Manhattan,840.01,5,Linear,True
+Q015,Forest Park,Queens,506.86,5,Linear,True
+R013,LaTourette Park & Golf Course,Staten Island,760.79,5,Linear,False
+X002,Bronx Park,Bronx,718.373,5,Linear,True
+B073,Prospect Park,Brooklyn,526.25,5,Cubic,True
+M010,Central Park,Manhattan,840.01,5,Cubic,True
+Q015,Forest Park,Queens,506.86,5,Cubic,True
+R013,LaTourette Park & Golf Course,Staten Island,760.79,5,Cubic,False
+X002,Bronx Park,Bronx,718.373,5,Cubic,True
+B073,Prospect Park,Brooklyn,526.25,5,Quintic,True
+M010,Central Park,Manhattan,840.01,5,Quintic,True
+Q015,Forest Park,Queens,506.86,5,Quintic,True
+R013,LaTourette Park & Golf Course,Staten Island,760.79,5,Quintic,False
+X002,Bronx Park,Bronx,718.373,5,Quintic,True
+B052,Leif Ericson Park,Brooklyn,16.8,20,A,True
+B055,Sternberg Park,Brooklyn,4.044,20,A,True
+B057,Marine Park,Brooklyn,800.0,20,A,True
+B073,Prospect Park,Brooklyn,526.25,20,A,True
+B079,Saratoga Park,Brooklyn,3.214,20,A,True
+B100,Seth Low Playground/ Bealin Square,Brooklyn,4.945,20,A,True
+B247,Breukelen Ballfields,Brooklyn,16.16,20,A,True
+M010,Central Park,Manhattan,840.01,20,A,True
+M037,Highbridge Park,Manhattan,130.1,20,A,True
+M105,Sara D. Roosevelt Park,Manhattan,7.85,20,A,True
+Q001,Alley Pond Park,Queens,635.514,20,A,True
+Q005,Baisley Pond Park,Queens,109.609,20,A,True
+Q007,Bayswater Park,Queens,40.16,20,A,True
+Q015,Forest Park,Queens,506.86,20,A,True
+Q031,Lawrence Virgilio Playground,Queens,3.009,20,A,True
+Q099,Flushing Meadows Corona Park,Queens,870.761,20,A,True
+R005,Clove Lakes Park,Staten Island,193.423,20,A,True
+R017,Freshkills Park,Staten Island,953.065,20,A,True
+X002,Bronx Park,Bronx,718.373,20,A,True
+X353,Yolanda García Park,Bronx,1.075,20,A,True
+B052,Leif Ericson Park,Brooklyn,16.8,20,Linear,True
+B054,Lincoln Terrace / Arthur S. Somers Park,Brooklyn,17.14,20,Linear,False
+B055,Sternberg Park,Brooklyn,4.044,20,Linear,True
+B057,Marine Park,Brooklyn,800.0,20,Linear,True
+B073,Prospect Park,Brooklyn,526.25,20,Linear,True
+B100,Seth Low Playground/ Bealin Square,Brooklyn,4.945,20,Linear,True
+B247,Breukelen Ballfields,Brooklyn,16.16,20,Linear,True
+M010,Central Park,Manhattan,840.01,20,Linear,True
+M037,Highbridge Park,Manhattan,130.1,20,Linear,True
+M105,Sara D. Roosevelt Park,Manhattan,7.85,20,Linear,True
+Q001,Alley Pond Park,Queens,635.514,20,Linear,True
+Q005,Baisley Pond Park,Queens,109.609,20,Linear,True
+Q007,Bayswater Park,Queens,40.16,20,Linear,True
+Q015,Forest Park,Queens,506.86,20,Linear,True
+Q031,Lawrence Virgilio Playground,Queens,3.009,20,Linear,True
+Q099,Flushing Meadows Corona Park,Queens,870.761,20,Linear,True
+R005,Clove Lakes Park,Staten Island,193.423,20,Linear,True
+R017,Freshkills Park,Staten Island,953.065,20,Linear,True
+X002,Bronx Park,Bronx,718.373,20,Linear,True
+X353,Yolanda García Park,Bronx,1.075,20,Linear,True
+B052,Leif Ericson Park,Brooklyn,16.8,20,Cubic,True
+B054,Lincoln Terrace / Arthur S. Somers Park,Brooklyn,17.14,20,Cubic,False
+B055,Sternberg Park,Brooklyn,4.044,20,Cubic,True
+B057,Marine Park,Brooklyn,800.0,20,Cubic,True
+B073,Prospect Park,Brooklyn,526.25,20,Cubic,True
+B100,Seth Low Playground/ Bealin Square,Brooklyn,4.945,20,Cubic,True
+B247,Breukelen Ballfields,Brooklyn,16.16,20,Cubic,True
+M010,Central Park,Manhattan,840.01,20,Cubic,True
+M037,Highbridge Park,Manhattan,130.1,20,Cubic,True
+M105,Sara D. Roosevelt Park,Manhattan,7.85,20,Cubic,True
+Q001,Alley Pond Park,Queens,635.514,20,Cubic,True
+Q005,Baisley Pond Park,Queens,109.609,20,Cubic,True
+Q007,Bayswater Park,Queens,40.16,20,Cubic,True
+Q015,Forest Park,Queens,506.86,20,Cubic,True
+Q031,Lawrence Virgilio Playground,Queens,3.009,20,Cubic,True
+Q099,Flushing Meadows Corona Park,Queens,870.761,20,Cubic,True
+R005,Clove Lakes Park,Staten Island,193.423,20,Cubic,True
+R017,Freshkills Park,Staten Island,953.065,20,Cubic,True
+X002,Bronx Park,Bronx,718.373,20,Cubic,True
+X045,St. Mary's Park,Bronx,35.311,20,Cubic,False
+B052,Leif Ericson Park,Brooklyn,16.8,20,Quintic,True
+B054,Lincoln Terrace / Arthur S. Somers Park,Brooklyn,17.14,20,Quintic,False
+B055,Sternberg Park,Brooklyn,4.044,20,Quintic,True
+B057,Marine Park,Brooklyn,800.0,20,Quintic,True
+B073,Prospect Park,Brooklyn,526.25,20,Quintic,True
+B100,Seth Low Playground/ Bealin Square,Brooklyn,4.945,20,Quintic,True
+B247,Breukelen Ballfields,Brooklyn,16.16,20,Quintic,True
+M010,Central Park,Manhattan,840.01,20,Quintic,True
+M037,Highbridge Park,Manhattan,130.1,20,Quintic,True
+M105,Sara D. Roosevelt Park,Manhattan,7.85,20,Quintic,True
+Q001,Alley Pond Park,Queens,635.514,20,Quintic,True
+Q005,Baisley Pond Park,Queens,109.609,20,Quintic,True
+Q007,Bayswater Park,Queens,40.16,20,Quintic,True
+Q015,Forest Park,Queens,506.86,20,Quintic,True
+Q031,Lawrence Virgilio Playground,Queens,3.009,20,Quintic,True
+Q099,Flushing Meadows Corona Park,Queens,870.761,20,Quintic,True
+R005,Clove Lakes Park,Staten Island,193.423,20,Quintic,True
+R017,Freshkills Park,Staten Island,953.065,20,Quintic,True
+X002,Bronx Park,Bronx,718.373,20,Quintic,True
+X045,St. Mary's Park,Bronx,35.311,20,Quintic,False
+B012,Brower Park,Brooklyn,7.047,80,A,True
+B016,Maria Hernandez Park,Brooklyn,6.873,80,A,True
+B018,Canarsie Park,Brooklyn,132.2,80,A,True
+B019,Carroll Park,Brooklyn,1.874,80,A,True
+B028,Dyker Beach Park,Brooklyn,216.655,80,A,True
+B032,Fort Greene Park,Brooklyn,30.168,80,A,True
+B052,Leif Ericson Park,Brooklyn,16.8,80,A,True
+B054,Lincoln Terrace / Arthur S. Somers Park,Brooklyn,17.14,80,A,True
+B055,Sternberg Park,Brooklyn,4.044,80,A,True
+B056,Martin Luther King Jr. Playground,Brooklyn,2.29,80,A,True
+B057,Marine Park,Brooklyn,800.0,80,A,True
+B058,McCarren Park,Brooklyn,36.493,80,A,True
+B073,Prospect Park,Brooklyn,526.25,80,A,True
+B079,Saratoga Park,Brooklyn,3.214,80,A,True
+B080,Asser Levy Park,Brooklyn,21.039,80,A,True
+B082,Shore Park and Parkway,Brooklyn,58.0,80,A,True
+B087,Sunset Park,Brooklyn,24.498,80,A,True
+B088,Herbert Von King Park,Brooklyn,7.819,80,A,True
+B100,Seth Low Playground/ Bealin Square,Brooklyn,4.945,80,A,True
+B141,City Line Park,Brooklyn,6.05,80,A,True
+B150,Kolbert Playground,Brooklyn,1.581,80,A,True
+B151,Dome Playground,Brooklyn,1.385,80,A,True
+B157,Kelly Park Playground,Brooklyn,1.447,80,A,True
+B236,Glenwood Playground,Brooklyn,1.43,80,A,True
+B247,Breukelen Ballfields,Brooklyn,16.16,80,A,True
+B250,Nostrand Playground,Brooklyn,3.023,80,A,True
+M010,Central Park,Manhattan,840.01,80,A,True
+M011,Chelsea Park,Manhattan,3.9,80,A,True
+M037,Highbridge Park,Manhattan,130.1,80,A,True
+M071,Riverside Park,Manhattan,253.168,80,A,True
+M076,St. Vartan Park,Manhattan,2.759,80,A,True
+M077,St. Nicholas Park,Manhattan,22.74,80,A,True
+M088,Tompkins Square Park,Manhattan,10.502,80,A,True
+M098,Washington Square Park,Manhattan,9.749,80,A,True
+M105,Sara D. Roosevelt Park,Manhattan,7.85,80,A,True
+M283,Battery Park City,Manhattan,26.042,80,A,True
+Q001,Alley Pond Park,Queens,635.514,80,A,True
+Q005,Baisley Pond Park,Queens,109.609,80,A,True
+Q008,Brookville Park,Queens,89.946,80,A,True
+Q010A,Little Bay Park,Queens,55.22,80,A,True
+Q011,Poppenhusen Playground,Queens,1.14,80,A,True
+Q015,Forest Park,Queens,506.86,80,A,True
+Q022,Margaret I. Carman Green - Weeping Beech,Queens,2.6,80,A,True
+Q024,Kissena Park,Queens,237.147,80,A,True
+Q031,Lawrence Virgilio Playground,Queens,3.009,80,A,True
+Q052,Captain Tilly Park,Queens,9.16,80,A,True
+Q066F,Hoyt Playground,Queens,2.2,80,A,True
+Q094,Tudor Park,Queens,13.543,80,A,True
+Q099,Flushing Meadows Corona Park,Queens,870.761,80,A,True
+Q102,Juniper Valley Park,Queens,55.639,80,A,True
+Q104,Queensbridge Park,Queens,20.863,80,A,True
+Q119,Frederick B. Judge Playground,Queens,2.217,80,A,True
+Q302,Evergreen Park,Queens,3.32,80,A,True
+Q303,Travers Park,Queens,1.919,80,A,True
+Q335,Russell Sage Playground,Queens,1.526,80,A,True
+Q339,Cambria Playground,Queens,4.635,80,A,True
+Q353,Grassmere Playground,Queens,1.239,80,A,True
+Q359,Haggerty Park,Queens,3.867,80,A,True
+Q361,Moore Homestead Playground,Queens,1.978,80,A,True
+Q371,Rockaway Community Park,Queens,255.4,80,A,True
+R013,LaTourette Park & Golf Course,Staten Island,760.79,80,A,True
+R017,Freshkills Park,Staten Island,953.065,80,A,True
+R022,Silver Lake Park,Staten Island,205.977,80,A,True
+R026,Gerard P. Dugan Playground,Staten Island,3.333,80,A,True
+R071,Great Kills Veterans Playground,Staten Island,1.065,80,A,True
+R073,Naples Playground,Staten Island,3.216,80,A,True
+R076,Markham Playground,Staten Island,2.836,80,A,True
+R106,Bloomingdale Park,Staten Island,138.1,80,A,True
+X001A,Aqueduct Walk,Bronx,8.607,80,A,True
+X002,Bronx Park,Bronx,718.373,80,A,True
+X010,Crotona Park,Bronx,127.5,80,A,True
+X039,Pelham Bay Park,Bronx,2771.747,80,A,True
+X045,St. Mary's Park,Bronx,35.311,80,A,True
+X092,Van Cortlandt Park,Bronx,1146.43,80,A,True
+X118,Soundview Park,Bronx,269.415,80,A,True
+X126,Ferry Point Park,Bronx,398.09,80,A,True
+X160,Caserta Playground,Bronx,1.0,80,A,True
+X165,Edenwald Playground,Bronx,2.537,80,A,True
+X251,Co-op City Field,Bronx,3.4,80,A,True
+X271,Grant Park,Bronx,4.72,80,A,True
+B012,Brower Park,Brooklyn,7.047,80,Linear,True
+B016,Maria Hernandez Park,Brooklyn,6.873,80,Linear,True
+B018,Canarsie Park,Brooklyn,132.2,80,Linear,True
+B019,Carroll Park,Brooklyn,1.874,80,Linear,True
+B028,Dyker Beach Park,Brooklyn,216.655,80,Linear,True
+B032,Fort Greene Park,Brooklyn,30.168,80,Linear,True
+B052,Leif Ericson Park,Brooklyn,16.8,80,Linear,True
+B054,Lincoln Terrace / Arthur S. Somers Park,Brooklyn,17.14,80,Linear,True
+B055,Sternberg Park,Brooklyn,4.044,80,Linear,True
+B056,Martin Luther King Jr. Playground,Brooklyn,2.29,80,Linear,True
+B057,Marine Park,Brooklyn,800.0,80,Linear,True
+B058,McCarren Park,Brooklyn,36.493,80,Linear,True
+B073,Prospect Park,Brooklyn,526.25,80,Linear,True
+B079,Saratoga Park,Brooklyn,3.214,80,Linear,True
+B087,Sunset Park,Brooklyn,24.498,80,Linear,True
+B088,Herbert Von King Park,Brooklyn,7.819,80,Linear,True
+B100,Seth Low Playground/ Bealin Square,Brooklyn,4.945,80,Linear,True
+B129,Kaiser Park,Brooklyn,26.257,80,Linear,False
+B141,City Line Park,Brooklyn,6.05,80,Linear,True
+B150,Kolbert Playground,Brooklyn,1.581,80,Linear,True
+B151,Dome Playground,Brooklyn,1.385,80,Linear,True
+B157,Kelly Park Playground,Brooklyn,1.447,80,Linear,True
+B236,Glenwood Playground,Brooklyn,1.43,80,Linear,True
+B247,Breukelen Ballfields,Brooklyn,16.16,80,Linear,True
+B250,Nostrand Playground,Brooklyn,3.023,80,Linear,True
+B275,Grady Playground,Brooklyn,3.403,80,Linear,False
+M010,Central Park,Manhattan,840.01,80,Linear,True
+M011,Chelsea Park,Manhattan,3.9,80,Linear,True
+M037,Highbridge Park,Manhattan,130.1,80,Linear,True
+M071,Riverside Park,Manhattan,253.168,80,Linear,True
+M076,St. Vartan Park,Manhattan,2.759,80,Linear,True
+M077,St. Nicholas Park,Manhattan,22.74,80,Linear,True
+M089,Union Square Park,Manhattan,6.51,80,Linear,False
+M105,Sara D. Roosevelt Park,Manhattan,7.85,80,Linear,True
+M283,Battery Park City,Manhattan,26.042,80,Linear,True
+Q001,Alley Pond Park,Queens,635.514,80,Linear,True
+Q005,Baisley Pond Park,Queens,109.609,80,Linear,True
+Q008,Brookville Park,Queens,89.946,80,Linear,True
+Q010A,Little Bay Park,Queens,55.22,80,Linear,True
+Q011,Poppenhusen Playground,Queens,1.14,80,Linear,True
+Q015,Forest Park,Queens,506.86,80,Linear,True
+Q022,Margaret I. Carman Green - Weeping Beech,Queens,2.6,80,Linear,True
+Q024,Kissena Park,Queens,237.147,80,Linear,True
+Q031,Lawrence Virgilio Playground,Queens,3.009,80,Linear,True
+Q052,Captain Tilly Park,Queens,9.16,80,Linear,True
+Q066F,Hoyt Playground,Queens,2.2,80,Linear,True
+Q094,Tudor Park,Queens,13.543,80,Linear,True
+Q099,Flushing Meadows Corona Park,Queens,870.761,80,Linear,True
+Q102,Juniper Valley Park,Queens,55.639,80,Linear,True
+Q104,Queensbridge Park,Queens,20.863,80,Linear,True
+Q119,Frederick B. Judge Playground,Queens,2.217,80,Linear,True
+Q302,Evergreen Park,Queens,3.32,80,Linear,True
+Q303,Travers Park,Queens,1.919,80,Linear,True
+Q339,Cambria Playground,Queens,4.635,80,Linear,True
+Q353,Grassmere Playground,Queens,1.239,80,Linear,True
+Q357B,Real Good Playground,Queens,1.598,80,Linear,False
+Q359,Haggerty Park,Queens,3.867,80,Linear,True
+Q361,Moore Homestead Playground,Queens,1.978,80,Linear,True
+Q371,Rockaway Community Park,Queens,255.4,80,Linear,True
+R005,Clove Lakes Park,Staten Island,193.423,80,Linear,False
+R013,LaTourette Park & Golf Course,Staten Island,760.79,80,Linear,True
+R017,Freshkills Park,Staten Island,953.065,80,Linear,True
+R061,Rev. Dr. Maggie Howard Playground,Staten Island,4.096,80,Linear,False
+R067,Gen. Douglas MacArthur Park,Staten Island,5.165,80,Linear,False
+R068,The Big Park,Staten Island,3.014,80,Linear,False
+R106,Bloomingdale Park,Staten Island,138.1,80,Linear,True
+X001A,Aqueduct Walk,Bronx,8.607,80,Linear,True
+X002,Bronx Park,Bronx,718.373,80,Linear,True
+X008,Claremont Park,Bronx,38.536,80,Linear,False
+X010,Crotona Park,Bronx,127.5,80,Linear,True
+X028,Joyce Kilmer Park,Bronx,6.882,80,Linear,False
+X039,Pelham Bay Park,Bronx,2771.747,80,Linear,True
+X045,St. Mary's Park,Bronx,35.311,80,Linear,True
+X092,Van Cortlandt Park,Bronx,1146.43,80,Linear,True
+X118,Soundview Park,Bronx,269.415,80,Linear,True
+X126,Ferry Point Park,Bronx,398.09,80,Linear,True
+X160,Caserta Playground,Bronx,1.0,80,Linear,True
+X165,Edenwald Playground,Bronx,2.537,80,Linear,True
+X251,Co-op City Field,Bronx,3.4,80,Linear,True
+X255,Bill Rainey Park,Bronx,7.738,80,Linear,False
+B012,Brower Park,Brooklyn,7.047,80,Cubic,True
+B016,Maria Hernandez Park,Brooklyn,6.873,80,Cubic,True
+B019,Carroll Park,Brooklyn,1.874,80,Cubic,True
+B028,Dyker Beach Park,Brooklyn,216.655,80,Cubic,True
+B032,Fort Greene Park,Brooklyn,30.168,80,Cubic,True
+B052,Leif Ericson Park,Brooklyn,16.8,80,Cubic,True
+B054,Lincoln Terrace / Arthur S. Somers Park,Brooklyn,17.14,80,Cubic,True
+B055,Sternberg Park,Brooklyn,4.044,80,Cubic,True
+B056,Martin Luther King Jr. Playground,Brooklyn,2.29,80,Cubic,True
+B057,Marine Park,Brooklyn,800.0,80,Cubic,True
+B058,McCarren Park,Brooklyn,36.493,80,Cubic,True
+B073,Prospect Park,Brooklyn,526.25,80,Cubic,True
+B079,Saratoga Park,Brooklyn,3.214,80,Cubic,True
+B087,Sunset Park,Brooklyn,24.498,80,Cubic,True
+B088,Herbert Von King Park,Brooklyn,7.819,80,Cubic,True
+B100,Seth Low Playground/ Bealin Square,Brooklyn,4.945,80,Cubic,True
+B129,Kaiser Park,Brooklyn,26.257,80,Cubic,False
+B141,City Line Park,Brooklyn,6.05,80,Cubic,True
+B150,Kolbert Playground,Brooklyn,1.581,80,Cubic,True
+B151,Dome Playground,Brooklyn,1.385,80,Cubic,True
+B157,Kelly Park Playground,Brooklyn,1.447,80,Cubic,True
+B236,Glenwood Playground,Brooklyn,1.43,80,Cubic,True
+B247,Breukelen Ballfields,Brooklyn,16.16,80,Cubic,True
+B250,Nostrand Playground,Brooklyn,3.023,80,Cubic,True
+B275,Grady Playground,Brooklyn,3.403,80,Cubic,False
+M010,Central Park,Manhattan,840.01,80,Cubic,True
+M037,Highbridge Park,Manhattan,130.1,80,Cubic,True
+M052,Madison Square Park,Manhattan,6.234,80,Cubic,False
+M058,Marcus Garvey Park,Manhattan,20.165,80,Cubic,False
+M071,Riverside Park,Manhattan,253.168,80,Cubic,True
+M077,St. Nicholas Park,Manhattan,22.74,80,Cubic,True
+M088,Tompkins Square Park,Manhattan,10.502,80,Cubic,True
+M105,Sara D. Roosevelt Park,Manhattan,7.85,80,Cubic,True
+M283,Battery Park City,Manhattan,26.042,80,Cubic,True
+Q001,Alley Pond Park,Queens,635.514,80,Cubic,True
+Q004,Astoria Park,Queens,59.956,80,Cubic,False
+Q005,Baisley Pond Park,Queens,109.609,80,Cubic,True
+Q008,Brookville Park,Queens,89.946,80,Cubic,True
+Q010A,Little Bay Park,Queens,55.22,80,Cubic,True
+Q011,Poppenhusen Playground,Queens,1.14,80,Cubic,True
+Q015,Forest Park,Queens,506.86,80,Cubic,True
+Q022,Margaret I. Carman Green - Weeping Beech,Queens,2.6,80,Cubic,True
+Q023,Rufus King Park,Queens,11.5,80,Cubic,False
+Q024,Kissena Park,Queens,237.147,80,Cubic,True
+Q031,Lawrence Virgilio Playground,Queens,3.009,80,Cubic,True
+Q094,Tudor Park,Queens,13.543,80,Cubic,True
+Q099,Flushing Meadows Corona Park,Queens,870.761,80,Cubic,True
+Q102,Juniper Valley Park,Queens,55.639,80,Cubic,True
+Q119,Frederick B. Judge Playground,Queens,2.217,80,Cubic,True
+Q218,Dutch Kills Playground,Queens,2.4,80,Cubic,False
+Q302,Evergreen Park,Queens,3.32,80,Cubic,True
+Q303,Travers Park,Queens,1.919,80,Cubic,True
+Q339,Cambria Playground,Queens,4.635,80,Cubic,True
+Q353,Grassmere Playground,Queens,1.239,80,Cubic,True
+Q357B,Real Good Playground,Queens,1.598,80,Cubic,False
+Q359,Haggerty Park,Queens,3.867,80,Cubic,True
+Q361,Moore Homestead Playground,Queens,1.978,80,Cubic,True
+Q371,Rockaway Community Park,Queens,255.4,80,Cubic,True
+R005,Clove Lakes Park,Staten Island,193.423,80,Cubic,False
+R013,LaTourette Park & Golf Course,Staten Island,760.79,80,Cubic,True
+R017,Freshkills Park,Staten Island,953.065,80,Cubic,True
+R061,Rev. Dr. Maggie Howard Playground,Staten Island,4.096,80,Cubic,False
+R067,Gen. Douglas MacArthur Park,Staten Island,5.165,80,Cubic,False
+R068,The Big Park,Staten Island,3.014,80,Cubic,False
+R106,Bloomingdale Park,Staten Island,138.1,80,Cubic,True
+X001A,Aqueduct Walk,Bronx,8.607,80,Cubic,True
+X002,Bronx Park,Bronx,718.373,80,Cubic,True
+X008,Claremont Park,Bronx,38.536,80,Cubic,False
+X010,Crotona Park,Bronx,127.5,80,Cubic,True
+X028,Joyce Kilmer Park,Bronx,6.882,80,Cubic,False
+X039,Pelham Bay Park,Bronx,2771.747,80,Cubic,True
+X045,St. Mary's Park,Bronx,35.311,80,Cubic,True
+X092,Van Cortlandt Park,Bronx,1146.43,80,Cubic,True
+X118,Soundview Park,Bronx,269.415,80,Cubic,True
+X126,Ferry Point Park,Bronx,398.09,80,Cubic,True
+X160,Caserta Playground,Bronx,1.0,80,Cubic,True
+X165,Edenwald Playground,Bronx,2.537,80,Cubic,True
+X202,Marble Hill Playground,Bronx,1.646,80,Cubic,False
+X251,Co-op City Field,Bronx,3.4,80,Cubic,True
+X255,Bill Rainey Park,Bronx,7.738,80,Cubic,False
+B008,Betsy Head Park,Brooklyn,10.555,80,Quintic,False
+B012,Brower Park,Brooklyn,7.047,80,Quintic,True
+B016,Maria Hernandez Park,Brooklyn,6.873,80,Quintic,True
+B019,Carroll Park,Brooklyn,1.874,80,Quintic,True
+B028,Dyker Beach Park,Brooklyn,216.655,80,Quintic,True
+B032,Fort Greene Park,Brooklyn,30.168,80,Quintic,True
+B052,Leif Ericson Park,Brooklyn,16.8,80,Quintic,True
+B054,Lincoln Terrace / Arthur S. Somers Park,Brooklyn,17.14,80,Quintic,True
+B055,Sternberg Park,Brooklyn,4.044,80,Quintic,True
+B056,Martin Luther King Jr. Playground,Brooklyn,2.29,80,Quintic,True
+B057,Marine Park,Brooklyn,800.0,80,Quintic,True
+B058,McCarren Park,Brooklyn,36.493,80,Quintic,True
+B073,Prospect Park,Brooklyn,526.25,80,Quintic,True
+B079,Saratoga Park,Brooklyn,3.214,80,Quintic,True
+B087,Sunset Park,Brooklyn,24.498,80,Quintic,True
+B088,Herbert Von King Park,Brooklyn,7.819,80,Quintic,True
+B100,Seth Low Playground/ Bealin Square,Brooklyn,4.945,80,Quintic,True
+B129,Kaiser Park,Brooklyn,26.257,80,Quintic,False
+B141,City Line Park,Brooklyn,6.05,80,Quintic,True
+B150,Kolbert Playground,Brooklyn,1.581,80,Quintic,True
+B151,Dome Playground,Brooklyn,1.385,80,Quintic,True
+B236,Glenwood Playground,Brooklyn,1.43,80,Quintic,True
+B247,Breukelen Ballfields,Brooklyn,16.16,80,Quintic,True
+B250,Nostrand Playground,Brooklyn,3.023,80,Quintic,True
+B275,Grady Playground,Brooklyn,3.403,80,Quintic,False
+M010,Central Park,Manhattan,840.01,80,Quintic,True
+M011,Chelsea Park,Manhattan,3.9,80,Quintic,True
+M037,Highbridge Park,Manhattan,130.1,80,Quintic,True
+M058,Marcus Garvey Park,Manhattan,20.165,80,Quintic,False
+M071,Riverside Park,Manhattan,253.168,80,Quintic,True
+M076,St. Vartan Park,Manhattan,2.759,80,Quintic,True
+M077,St. Nicholas Park,Manhattan,22.74,80,Quintic,True
+M089,Union Square Park,Manhattan,6.51,80,Quintic,False
+M105,Sara D. Roosevelt Park,Manhattan,7.85,80,Quintic,True
+M283,Battery Park City,Manhattan,26.042,80,Quintic,True
+Q001,Alley Pond Park,Queens,635.514,80,Quintic,True
+Q005,Baisley Pond Park,Queens,109.609,80,Quintic,True
+Q008,Brookville Park,Queens,89.946,80,Quintic,True
+Q010A,Little Bay Park,Queens,55.22,80,Quintic,True
+Q011,Poppenhusen Playground,Queens,1.14,80,Quintic,True
+Q015,Forest Park,Queens,506.86,80,Quintic,True
+Q022,Margaret I. Carman Green - Weeping Beech,Queens,2.6,80,Quintic,True
+Q023,Rufus King Park,Queens,11.5,80,Quintic,False
+Q024,Kissena Park,Queens,237.147,80,Quintic,True
+Q031,Lawrence Virgilio Playground,Queens,3.009,80,Quintic,True
+Q066F,Hoyt Playground,Queens,2.2,80,Quintic,True
+Q094,Tudor Park,Queens,13.543,80,Quintic,True
+Q099,Flushing Meadows Corona Park,Queens,870.761,80,Quintic,True
+Q102,Juniper Valley Park,Queens,55.639,80,Quintic,True
+Q104,Queensbridge Park,Queens,20.863,80,Quintic,True
+Q119,Frederick B. Judge Playground,Queens,2.217,80,Quintic,True
+Q302,Evergreen Park,Queens,3.32,80,Quintic,True
+Q303,Travers Park,Queens,1.919,80,Quintic,True
+Q339,Cambria Playground,Queens,4.635,80,Quintic,True
+Q353,Grassmere Playground,Queens,1.239,80,Quintic,True
+Q359,Haggerty Park,Queens,3.867,80,Quintic,True
+Q361,Moore Homestead Playground,Queens,1.978,80,Quintic,True
+Q371,Rockaway Community Park,Queens,255.4,80,Quintic,True
+R005,Clove Lakes Park,Staten Island,193.423,80,Quintic,False
+R013,LaTourette Park & Golf Course,Staten Island,760.79,80,Quintic,True
+R017,Freshkills Park,Staten Island,953.065,80,Quintic,True
+R061,Rev. Dr. Maggie Howard Playground,Staten Island,4.096,80,Quintic,False
+R067,Gen. Douglas MacArthur Park,Staten Island,5.165,80,Quintic,False
+R068,The Big Park,Staten Island,3.014,80,Quintic,False
+R106,Bloomingdale Park,Staten Island,138.1,80,Quintic,True
+X001A,Aqueduct Walk,Bronx,8.607,80,Quintic,True
+X002,Bronx Park,Bronx,718.373,80,Quintic,True
+X008,Claremont Park,Bronx,38.536,80,Quintic,False
+X010,Crotona Park,Bronx,127.5,80,Quintic,True
+X028,Joyce Kilmer Park,Bronx,6.882,80,Quintic,False
+X039,Pelham Bay Park,Bronx,2771.747,80,Quintic,True
+X045,St. Mary's Park,Bronx,35.311,80,Quintic,True
+X092,Van Cortlandt Park,Bronx,1146.43,80,Quintic,True
+X118,Soundview Park,Bronx,269.415,80,Quintic,True
+X126,Ferry Point Park,Bronx,398.09,80,Quintic,True
+X160,Caserta Playground,Bronx,1.0,80,Quintic,True
+X165,Edenwald Playground,Bronx,2.537,80,Quintic,True
+X202,Marble Hill Playground,Bronx,1.646,80,Quintic,False
+X251,Co-op City Field,Bronx,3.4,80,Quintic,True
+X255,Bill Rainey Park,Bronx,7.738,80,Quintic,False
