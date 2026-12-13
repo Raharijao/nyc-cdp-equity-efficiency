@@ -1,10 +1,7 @@
-# Data and generated outputs remain local; track directory placeholders only.
+# Keep new data and outputs local unless explicitly selected for Git.
 /data/**
-!/data/**/
-!/data/**/.gitkeep
 /outputs/**
-!/outputs/**/
-!/outputs/**/.gitkeep
+.gitkeep
 
 # Python and notebook artifacts
 /work/

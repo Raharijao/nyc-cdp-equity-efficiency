@@ -1,0 +1,15 @@
+{
+  "input_checksums.csv": "82a9ad314846e0d9dc68797f8fe4afdd15ac5fcecc5192764e628f7073ef239e",
+  "parks_attribute_frequencies.csv": "1fa4b6d23ef0679a7d5013d7f2df5b862b1bfd6e2591e90ff177303ed5afef93",
+  "parks_attributes_clean.csv": "a810814b0ff9a23cb7fcff0e64162ab20e0b3f91db34e4b68ba234b5ce0e85e5",
+  "parks_date_parse_exceptions.csv": "0ef4c88d5f6a4e5594212f732329aa026644a57d2214c5445c126a52f03ea753",
+  "parks_geometry_repair_review.csv": "b4b9286599d4b8ceb6bedcf5aee015fa06eb0accc448b03e1cfab96e63ac2cfd",
+  "parks_identity_crosswalk.csv": "d027bde10e2cda42b17e09c044f057c719886a8ce7ce26b6194c08272390ae69",
+  "provisional_geometries.gpkg": "59927be8638fdc20bc0bf0c8e8d8a265fae07f16d6d07c84c686aa82dd58f6b3",
+  "svi_nyc_clean.csv": "bcbedda3ff5a073c57c40f42f150cc32641964bcc2abb3df229e592e0e7a63ca",
+  "svi_positive_population_missing_rank.csv": "90cfde1c4e3202c681c7d53f4cb348faa06469a2f4f4081e73957198e931a4d6",
+  "svi_sentinel_report.csv": "b73ad584bf7ddc7976c66474435087e90e583c1e0255e61dfd28288cd3996a8d",
+  "tract_svi_exceptions.csv": "3abc37c9800d299fe562c4ffddfc7e9299a1a1084ed3916664c35b87730b3c66",
+  "tract_svi_join.csv": "485abc4e86dc0bc74628a987cb3342227329ca1fe2430cdf3343f4c2290b85ca",
+  "tracts_clean.csv": "9e347f0bd0b7dc5c3a1f199b114a82f2a2fb1e8fbbbb881b906dd2160de7c708"
+}

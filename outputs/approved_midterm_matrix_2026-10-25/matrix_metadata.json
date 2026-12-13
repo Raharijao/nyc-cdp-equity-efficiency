@@ -1,0 +1,64 @@
+{
+  "status": "READY FOR PRELIMINARY P-MEDIAN MODELING",
+  "provisional": true,
+  "shape": [
+    2226,
+    431
+  ],
+  "modeled_tracts": 2226,
+  "modeled_population": 8594727,
+  "attribute_eligible_properties": 629,
+  "routable_candidates": 431,
+  "no_proxy_properties": 198,
+  "validated_proxies": 4224,
+  "total_cells": 959406,
+  "finite_cells": 827895,
+  "nonfinite_cells": 131511,
+  "included_origins_without_finite_candidate": 0,
+  "candidates_without_modeled_demand": 0,
+  "finite_pair_distances_m": {
+    "min": 0.09810662304009199,
+    "median": 15551.04805159094,
+    "mean": 16207.873729485156,
+    "p90": 27730.269888227955,
+    "p95": 30935.094819802787,
+    "p99": 36948.8451018585,
+    "max": 50437.48571353603
+  },
+  "nearest_candidate_distances_m": {
+    "min": 0.09810662304009199,
+    "median": 565.6727345524757,
+    "mean": 654.2840643557943,
+    "p90": 1190.487372085087,
+    "p95": 1436.3325612307628,
+    "p99": 2165.8085093470067,
+    "max": 6681.429187033573
+  },
+  "maximum_finite_pair": {
+    "GEOID": "36005051601",
+    "GISPROPNUM": "Q345",
+    "meters": 50437.48571353603
+  },
+  "population_weighted_mean_nearest_m": 626.055015104591,
+  "units": "meters",
+  "excluded_tracts": 99,
+  "excluded_known_population": 27740,
+  "excluded_unknown_population_records": 1,
+  "eight_corrected_population": 37964,
+  "four_temporary_hold_population": 11576,
+  "source_crs_gate": "RESOLVED",
+  "model_A_model_B_identical_universe": true,
+  "matrix_sha256": "c49693f7130f5b5d036b0606a590aa1b1939a38bcda0f1b379bfc36496200729",
+  "primary_graph_sha256": "51159715757feb0876be2e2a2970ed5b71f4d9ac5c6a587c289be96165f7b10a",
+  "network_nodes": 355750,
+  "primary_directed_arcs": 1088860,
+  "weak_components": 5780,
+  "strong_components": 5780,
+  "origin_components": [
+    30807314,
+    42943494
+  ],
+  "independent_validation_origin_count": 23,
+  "elapsed_seconds": 164.36,
+  "optimization_run": false
+}

@@ -1,0 +1,9 @@
+{
+  "url": "https://overpass-api.de/api/interpreter",
+  "method": "get",
+  "query": "[out:json][timeout:300];(way[\"highway\"][\"area\"!~\"yes\"][\"access\"!~\"private\"][\"highway\"!~\"abandoned|bus_guideway|construction|cycleway|motor|no|planned|platform|proposed|raceway|razed|rest_area|services\"][\"foot\"!~\"no\"][\"service\"!~\"private\"][\"sidewalk\"!~\"separate\"][\"sidewalk:both\"!~\"separate\"][\"sidewalk:left\"!~\"separate\"][\"sidewalk:right\"!~\"separate\"](40.46,-74.28,40.94,-73.67);way[\"highway\"=\"cycleway\"][\"foot\"~\"^(yes|designated|permissive)$\"][\"access\"!~\"private\"][\"area\"!~\"yes\"](40.46,-74.28,40.94,-73.67););(._;>;);out;",
+  "requested_snapshot": "latest",
+  "database_timestamp": "2026-10-18T17:42:21Z",
+  "acquired_utc": "2026-10-18T17:45:49.049977+00:00",
+  "previous_attempts": []
+}

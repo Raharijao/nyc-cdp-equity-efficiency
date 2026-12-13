@@ -1,0 +1,89 @@
+{
+  "run_id": "66d52f0a53d01ca6",
+  "pipeline_version": "1.0.0",
+  "config_sha256": "5ccf04da2940c83ff1dab14a933bb11075640360363785c2f8d9f5177f275aae",
+  "script_sha256": "d0cf16a3dbe6692f734289f7a80f2dc3ecbdcc65d3201c0930940b06c3cd206e",
+  "software": {
+    "pandas": "3.0.6",
+    "geopandas": "1.2.0",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "pyogrio": "0.13.0"
+  },
+  "python": "3.12.4",
+  "raw_files_verified": 40,
+  "crs_evidence": "inferred_lonlat",
+  "crs_verified": false,
+  "accepted_spatial_outputs": false,
+  "model_cohort_selected": false,
+  "candidate_filter_applied": false,
+  "checks": {
+    "svi": {
+      "status": "PASS",
+      "statewide_rows": 5394,
+      "outside_nyc_rows": 3070,
+      "nyc_rows": 2324,
+      "population": 8622467,
+      "zero_population": 82,
+      "missing_ranks": 93,
+      "populated_missing_rank_tracts": 11,
+      "populated_missing_rank_population": 10895,
+      "rank_universe": "New York state; verified byte-identical official CDC 2022 New York extract",
+      "ranks_recomputed": false,
+      "imputation": false
+    },
+    "tracts_and_join": {
+      "status": "PASS",
+      "tracts": 2325,
+      "valid_geometries": 2325,
+      "both": 2324,
+      "tract_only": [
+        "36085990100"
+      ],
+      "svi_only": 0,
+      "source_geometries_preserved": true,
+      "accepted_origin_points_created": false
+    },
+    "parks": {
+      "status": "PASS",
+      "properties": 2061,
+      "identity_groups": 2061,
+      "raw_invalid_geometries": 14,
+      "repair_proposals": 14,
+      "valid_repair_proposals": 14,
+      "accepted_repairs": 0,
+      "merged_properties": 0,
+      "candidate_eligibility": "PENDING",
+      "crs": "PROVISIONAL_INFERRED_LONLAT"
+    },
+    "routing": {
+      "status": "PENDING",
+      "reason": "Actual entrance points, origin method, candidate eligibility and snapping rules unresolved; no cost matrix produced."
+    },
+    "acs": {
+      "status": "DEFERRED_NOT_SUPPLIED",
+      "blocks_primary_cleaning": false
+    },
+    "community_districts": {
+      "status": "DEFERRED_NOT_SUPPLIED",
+      "blocks_primary_cleaning": false
+    }
+  },
+  "overall_status": "CORE_CLEANING_PASS_ANALYTICAL_DECISIONS_PENDING",
+  "artifact_sha256": {
+    "input_checksums.csv": "82a9ad314846e0d9dc68797f8fe4afdd15ac5fcecc5192764e628f7073ef239e",
+    "parks_attribute_frequencies.csv": "1fa4b6d23ef0679a7d5013d7f2df5b862b1bfd6e2591e90ff177303ed5afef93",
+    "parks_attributes_clean.csv": "a810814b0ff9a23cb7fcff0e64162ab20e0b3f91db34e4b68ba234b5ce0e85e5",
+    "parks_date_parse_exceptions.csv": "0ef4c88d5f6a4e5594212f732329aa026644a57d2214c5445c126a52f03ea753",
+    "parks_geometry_repair_review.csv": "b4b9286599d4b8ceb6bedcf5aee015fa06eb0accc448b03e1cfab96e63ac2cfd",
+    "parks_identity_crosswalk.csv": "d027bde10e2cda42b17e09c044f057c719886a8ce7ce26b6194c08272390ae69",
+    "provisional_geometries.gpkg": "59927be8638fdc20bc0bf0c8e8d8a265fae07f16d6d07c84c686aa82dd58f6b3",
+    "svi_nyc_clean.csv": "bcbedda3ff5a073c57c40f42f150cc32641964bcc2abb3df229e592e0e7a63ca",
+    "svi_positive_population_missing_rank.csv": "90cfde1c4e3202c681c7d53f4cb348faa06469a2f4f4081e73957198e931a4d6",
+    "svi_sentinel_report.csv": "b73ad584bf7ddc7976c66474435087e90e583c1e0255e61dfd28288cd3996a8d",
+    "tract_svi_exceptions.csv": "3abc37c9800d299fe562c4ffddfc7e9299a1a1084ed3916664c35b87730b3c66",
+    "tract_svi_join.csv": "485abc4e86dc0bc74628a987cb3342227329ca1fe2430cdf3343f4c2290b85ca",
+    "tracts_clean.csv": "9e347f0bd0b7dc5c3a1f199b114a82f2a2fb1e8fbbbb881b906dd2160de7c708"
+  },
+  "semantic_signature": "013b3f40e141bb82b71cf3d80d6fc478d51f02c3117544bedd8b59ddcdc2499b"
+}

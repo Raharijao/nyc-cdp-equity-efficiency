@@ -1,0 +1,332 @@
+{
+  "status": "ACQUIRED_AND_STRUCTURALLY_VERIFIED",
+  "requested_snapshot": "latest",
+  "source_timestamp": "2026-10-18T17:42:21Z",
+  "source_responses_used": 1,
+  "source_mixing": false,
+  "started_utc": "2026-10-18T17:46:46.148236+00:00",
+  "completed_utc": "2026-10-18T17:59:12.268344+00:00",
+  "nodes": 355750,
+  "directed_edges": 1097026,
+  "crs": "epsg:4326",
+  "weak_components": 3216,
+  "strong_components": 3216,
+  "largest_component_sizes": [
+    284152,
+    60334,
+    1235,
+    237,
+    138,
+    135,
+    123,
+    107,
+    82,
+    80,
+    79,
+    76,
+    60,
+    55,
+    51,
+    42,
+    41,
+    41,
+    37,
+    35
+  ],
+  "borough_coverage": {
+    "Manhattan": {
+      "nodes": 40194,
+      "component_counts": {
+        "0": 37632,
+        "2": 1235,
+        "13": 54,
+        "18": 37,
+        "24": 23
+      }
+    },
+    "Brooklyn": {
+      "nodes": 71292,
+      "component_counts": {
+        "0": 69937,
+        "10": 79,
+        "21": 33,
+        "31": 24,
+        "48": 16
+      }
+    },
+    "Queens": {
+      "nodes": 138521,
+      "component_counts": {
+        "0": 134549,
+        "3": 237,
+        "4": 138,
+        "5": 135,
+        "6": 123
+      }
+    },
+    "Bronx": {
+      "nodes": 43025,
+      "component_counts": {
+        "0": 41799,
+        "7": 107,
+        "9": 80,
+        "12": 58,
+        "15": 42
+      }
+    },
+    "Staten_Island": {
+      "nodes": 62437,
+      "component_counts": {
+        "1": 60332,
+        "11": 76,
+        "20": 33,
+        "23": 32,
+        "26": 30
+      }
+    }
+  },
+  "crossing_routes": {
+    "Brooklyn Bridge": {
+      "route_found": true,
+      "length_m": 1859.1850349245572,
+      "all_names_on_route": [
+        "",
+        "Brooklyn Bridge Promenade",
+        "['Brookyln Bridge Promenade', 'Brooklyn Bridge Promenade']"
+      ],
+      "end_nodes": [
+        9368522410,
+        9368823949
+      ],
+      "approach_points_lon_lat": [
+        [
+          -74.0047,
+          40.7124
+        ],
+        [
+          -73.9895,
+          40.7005
+        ]
+      ]
+    },
+    "Manhattan Bridge": {
+      "route_found": true,
+      "length_m": 2565.3538985271307,
+      "all_names_on_route": [
+        "",
+        "Manhattan Bridge Pedestrian Path"
+      ],
+      "end_nodes": [
+        11495926913,
+        10732694733
+      ],
+      "approach_points_lon_lat": [
+        [
+          -73.9955,
+          40.7155
+        ],
+        [
+          -73.985,
+          40.6977
+        ]
+      ]
+    },
+    "Williamsburg Bridge": {
+      "route_found": true,
+      "length_m": 2589.5637857030597,
+      "all_names_on_route": [
+        "",
+        "Williamsburg Bridge Footpath",
+        "['Williamsburg Bridge Bike Path', 'Williamsburg Bridge Footpath']"
+      ],
+      "end_nodes": [
+        8310245534,
+        9767625391
+      ],
+      "approach_points_lon_lat": [
+        [
+          -73.9851,
+          40.7184
+        ],
+        [
+          -73.9596,
+          40.7129
+        ]
+      ]
+    },
+    "Queensboro Bridge": {
+      "route_found": true,
+      "length_m": 2518.141612226768,
+      "all_names_on_route": [
+        "",
+        "['Ed Koch Queensboro Bridge Outer Roadway', 'Queensboro Bridge Outer Roadway']"
+      ],
+      "end_nodes": [
+        10170751096,
+        12834567789
+      ],
+      "approach_points_lon_lat": [
+        [
+          -73.9638,
+          40.759
+        ],
+        [
+          -73.941,
+          40.751
+        ]
+      ]
+    },
+    "High Bridge": {
+      "route_found": true,
+      "length_m": 414.2112346206457,
+      "all_names_on_route": [
+        "High Bridge"
+      ],
+      "end_nodes": [
+        12647567176,
+        3583825880
+      ],
+      "approach_points_lon_lat": [
+        [
+          -73.9316175,
+          40.8424395
+        ],
+        [
+          -73.9267378,
+          40.8420028
+        ]
+      ]
+    },
+    "Broadway Bridge": {
+      "route_found": true,
+      "length_m": 1754.867435258616,
+      "all_names_on_route": [
+        "",
+        "Broadway Sidewalk (west side)",
+        "West 218th Street"
+      ],
+      "end_nodes": [
+        1760600371,
+        10868087002
+      ],
+      "approach_points_lon_lat": [
+        [
+          -73.9224,
+          40.872
+        ],
+        [
+          -73.91,
+          40.878
+        ]
+      ]
+    },
+    "Pulaski Bridge": {
+      "route_found": true,
+      "length_m": 909.573028097228,
+      "all_names_on_route": [
+        "",
+        "Pulaski Bridge"
+      ],
+      "end_nodes": [
+        6594515843,
+        5481915282
+      ],
+      "approach_points_lon_lat": [
+        [
+          -73.9534,
+          40.741
+        ],
+        [
+          -73.951,
+          40.735
+        ]
+      ]
+    },
+    "Marine Parkway Bridge": {
+      "route_found": true,
+      "length_m": 3020.0190172607963,
+      "all_names_on_route": [
+        "",
+        "Aviation Road",
+        "Beach Channel Drive Greenway",
+        "Flatbush Avenue Greenway",
+        "Haan Road",
+        "Heinzelman Road",
+        "Rockaway Point Boulevard",
+        "Steele Road",
+        "['Flatbush Avenue Greenway', 'Beach Channel Drive Greenway']"
+      ],
+      "end_nodes": [
+        7947791926,
+        42794030
+      ],
+      "approach_points_lon_lat": [
+        [
+          -73.8857,
+          40.5795
+        ],
+        [
+          -73.8846,
+          40.5645
+        ]
+      ]
+    },
+    "Cross Bay Bridge": {
+      "route_found": true,
+      "length_m": 2436.139049080892,
+      "all_names_on_route": [
+        "",
+        "Cross Bay Bridge"
+      ],
+      "end_nodes": [
+        11920512257,
+        1701257690
+      ],
+      "approach_points_lon_lat": [
+        [
+          -73.824,
+          40.598
+        ],
+        [
+          -73.82,
+          40.586
+        ]
+      ]
+    }
+  },
+  "graphml_reload_passed": true,
+  "nonpositive_or_invalid_lengths": 0,
+  "retained_all_components": true,
+  "artificial_links_added": false,
+  "ferries_added": false,
+  "settings": {
+    "network_type": "walk",
+    "custom_filter_union": [
+      "[\"highway\"][\"area\"!~\"yes\"][\"access\"!~\"private\"][\"highway\"!~\"abandoned|bus_guideway|construction|cycleway|motor|no|planned|platform|proposed|raceway|razed|rest_area|services\"][\"foot\"!~\"no\"][\"service\"!~\"private\"][\"sidewalk\"!~\"separate\"][\"sidewalk:both\"!~\"separate\"][\"sidewalk:left\"!~\"separate\"][\"sidewalk:right\"!~\"separate\"]",
+      "[\"highway\"=\"cycleway\"][\"foot\"~\"^(yes|designated|permissive)$\"][\"access\"!~\"private\"][\"area\"!~\"yes\"]"
+    ],
+    "simplify": true,
+    "retain_all": true,
+    "truncate_by_edge": true,
+    "query_bbox_south_west_north_east": [
+      40.46,
+      -74.28,
+      40.94,
+      -73.67
+    ],
+    "boundary_path": "data\\raw\\osm\\study_boundary.geojson",
+    "boundary_sha256": "41dbef10d0bfbb7e028544b80c9bd1e473a284e9e36ea122422c022005a19fe8"
+  },
+  "software": {
+    "osmnx": "2.1.1",
+    "networkx": "3.7",
+    "geopandas": "1.2.0",
+    "shapely": "2.2.0",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4"
+  },
+  "python": "3.12.4",
+  "attribution": "OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+  "interpretation": "Component counts are descriptive QA. Origin/entrance feasibility is not assessed until approved points exist. Crossing routes are structural screens; not exhaustive coverage or field access validation.",
+  "previous_mixed_date_archive": "data/raw/osm remains immutable; this new version is the preferred network for later work after reviewing this QA."
+}

@@ -1,0 +1,432 @@
+column_index,park_property_id,borough,display_name,TYPECATEGORY,SUBCATEGORY,JURISDICTION,acres_reported,repair_accepted,category_status,category_reason,joint_jurisdiction,attribute_eligible,eligible_acres_0.5,eligible_acres_1,eligible_acres_2,validated_proxy_count,access_proxy_status,preliminary_candidate_routable
+0,B002,Brooklyn,Amersfort Park,Neighborhood Park,Neighborhood Park,DPR,3.557,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+1,B007,Brooklyn,Bensonhurst Park,Recreational Field/Courts,Large Park,DPR,17.5,True,ALLOW,,False,True,True,True,True,14,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+2,B008,Brooklyn,Betsy Head Park,Community Park,Large Park,DPR,10.555,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+3,B012,Brooklyn,Brower Park,Neighborhood Park,Large Park,DPR,7.047,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+4,B016,Brooklyn,Maria Hernandez Park,Neighborhood Park,Large Park,DPR,6.873,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+5,B017,Brooklyn,Bushwick Playground,Jointly Operated Playground,JOP,DPR,2.783,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+6,B018,Brooklyn,Canarsie Park,Community Park,Large Park,DPR,132.2,False,ALLOW,,False,True,True,True,True,16,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+7,B019,Brooklyn,Carroll Park,Neighborhood Park,Neighborhood Plgd,DPR,1.874,False,ALLOW,,False,True,True,True,False,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+8,B021,Brooklyn,Commodore Barry Park,Community Park,Large Park,DPR,10.391,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+9,B025,Brooklyn,Cooper Park,Neighborhood Park,Large Park,DPR,6.401,False,ALLOW,,False,True,True,True,True,11,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+10,B026,Brooklyn,Cuyler Gore Park,Neighborhood Park,Neighborhood Plgd,DPR,1.158,False,ALLOW,,False,True,True,True,False,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+11,B028,Brooklyn,Dyker Beach Park,Community Park,Large Park,DPR,216.655,False,ALLOW,,False,True,True,True,True,20,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+12,B032,Brooklyn,Fort Greene Park,Community Park,Large Park,DPR,30.168,False,ALLOW,,False,True,True,True,True,17,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+13,B035,Brooklyn,John Paul Jones Park,Neighborhood Park,Neighborhood Park,DPR,5.317,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+14,B038,Brooklyn,Fulton Park,Neighborhood Park,Neighborhood Park,DPR,1.987,False,ALLOW,,False,True,True,True,False,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+15,B042,Brooklyn,Gravesend Park,Neighborhood Park,Neighborhood Plgd,DPR,6.379,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+16,B047,Brooklyn,Highland Park,Flagship Park,Large Park,DPR,45.059,False,ALLOW,,False,True,True,True,True,21,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+17,B049,Brooklyn,Irving Square Park,Neighborhood Park,Neighborhood Plgd,DPR,2.76,False,ALLOW,,False,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+18,B050,Brooklyn,Van Voorhees Playground,Playground,Neighborhood Plgd,DPR/CDOT,5.739,False,ALLOW,,True,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+19,B052,Brooklyn,Leif Ericson Park,Neighborhood Park,Large Park,DPR,16.8,False,ALLOW,,False,True,True,True,True,32,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+20,B054,Brooklyn,Lincoln Terrace / Arthur S. Somers Park,Community Park,Large Park,DPR,17.14,False,ALLOW,,False,True,True,True,True,17,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+21,B055,Brooklyn,Sternberg Park,Playground,Neighborhood Plgd,DPR,4.044,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+22,B056,Brooklyn,Martin Luther King Jr. Playground,Playground,Neighborhood Plgd,DPR,2.29,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+23,B057,Brooklyn,Marine Park,Community Park,Large Park,DPR,800.0,False,ALLOW,,False,True,True,True,True,42,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+24,B058,Brooklyn,McCarren Park,Community Park,Large Park,DPR,36.493,False,ALLOW,,False,True,True,True,True,43,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+25,B060,Brooklyn,McKinley Park,Neighborhood Park,Large Park,DPR,8.25,False,ALLOW,,False,True,True,True,True,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+26,B061,Brooklyn,McLaughlin Park,Recreational Field/Courts,Neighborhood Plgd,DPR,1.976,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+27,B066,Brooklyn,Owl's Head Park,Neighborhood Park,Large Park,DPR,24.218,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+28,B068,Brooklyn,Parade Ground,Recreational Field/Courts,Large Park,DPR,39.5,False,ALLOW,,False,True,True,True,True,13,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+29,B073,Brooklyn,Prospect Park,Flagship Park,Flagship Park,DPR,526.25,False,ALLOW,,False,True,True,True,True,67,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+30,B077,Brooklyn,Coffey Park,Neighborhood Park,Large Park,DPR,8.271,False,ALLOW,,False,True,True,True,True,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+31,B078,Brooklyn,Grace Playground,Jointly Operated Playground,JOP,DPR/DOE,2.73,False,ALLOW,,True,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+32,B079,Brooklyn,Saratoga Park,Neighborhood Park,Neighborhood Plgd,DPR,3.214,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+33,B080,Brooklyn,Asser Levy Park,Community Park,Large Park,DPR,21.039,False,ALLOW,,False,True,True,True,True,25,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+34,B082,Brooklyn,Shore Park and Parkway,Community Park,Large Park,DPR/CDOT,58.0,True,ALLOW,,True,True,True,True,True,42,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+35,B087,Brooklyn,Sunset Park,Community Park,Large Park,DPR,24.498,False,ALLOW,,False,True,True,True,True,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+36,B088,Brooklyn,Herbert Von King Park,Community Park,Large Park,DPR,7.819,False,ALLOW,,False,True,True,True,True,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+37,B100,Brooklyn,Seth Low Playground/ Bealin Square,Neighborhood Park,Neighborhood Plgd,DPR,4.945,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+38,B106A,Brooklyn,Police Officer John G. Scarangella Park,Neighborhood Park,Neighborhood Plgd,DPR,3.214,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+39,B109,Brooklyn,Bill Brown Playground,Neighborhood Park,Neighborhood Plgd,DPR,3.214,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+40,B110,Brooklyn,Marion Hopkinson Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.32,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+41,B111,Brooklyn,Washington Park,Neighborhood Park,Neighborhood Plgd,DPR,3.03,False,ALLOW,,False,True,True,True,True,14,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+42,B111A,Brooklyn,Washington Skate Park,Jointly Operated Playground,JOP,DPR/DOE,1.549,False,ALLOW,,True,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+43,B113A,Brooklyn,Cadman Plaza Park,Neighborhood Park,Large Park,DPR,10.384,False,ALLOW,,False,True,True,True,True,14,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+44,B113B,Brooklyn,Korean War Veterans Plaza,Neighborhood Park,Neighborhood Park,DPR,1.195,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+45,B114,Brooklyn,Msgr. McGolrick Park,Neighborhood Park,Large Park,DPR,9.134,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+46,B124,Brooklyn,William Sheridan Playground,Jointly Operated Playground,JOP,DPR/DOE,1.17,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+47,B125,Brooklyn,Calvert Vaux Park,Recreational Field/Courts,Large Park,DPR,85.527,False,ALLOW,,False,True,True,True,True,11,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+48,B126,Brooklyn,Red Hook Recreation Area,Community Park,Large Park,DPR,58.503,False,ALLOW,,False,True,True,True,True,28,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+49,B129,Brooklyn,Kaiser Park,Community Park,Large Park,DPR,26.257,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+50,B130,Brooklyn,Greenwood Playground,Neighborhood Park,Neighborhood Plgd,DPR,3.39,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+51,B131,Brooklyn,Rudd Playground,Playground,Neighborhood Plgd,DPR/TRANSIT,1.278,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+52,B132,Brooklyn,Gilbert Ramirez Park,Neighborhood Park,Neighborhood Plgd,DPR,1.034,False,ALLOW,,False,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+53,B135,Brooklyn,Newtown Barge Playground,Recreational Field/Courts,Neighborhood Plgd,DPR,6.235,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+54,B141,Brooklyn,City Line Park,Jointly Operated Playground,JOP,DPR,6.05,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+55,B144,Brooklyn,Ocean Hill Playground,Jointly Operated Playground,JOP,DPR/DOE,1.595,False,ALLOW,,True,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+56,B145,Brooklyn,Thomas Greene Playground,Community Park,Neighborhood Plgd,DPR,2.525,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+57,B146,Brooklyn,Quaker Parrot Park at the Dust Bowl,Recreational Field/Courts,Neighborhood Park,DPR,1.65,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+58,B150,Brooklyn,Kolbert Playground,Playground,Neighborhood Plgd,DPR,1.581,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+59,B151,Brooklyn,Dome Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.385,False,ALLOW,,False,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+60,B156,Brooklyn,Powell Playground,Playground,Neighborhood Plgd,DPR,1.024,False,ALLOW,,False,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+61,B157,Brooklyn,Kelly Park Playground,Jointly Operated Playground,JOP,DPR,1.447,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+62,B159,Brooklyn,Mount Prospect Park,Neighborhood Park,Large Park,DPR,7.79,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+63,B164,Brooklyn,Bath Beach Park,Playground,Neighborhood Plgd,DPR,2.964,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+64,B166B,Brooklyn,Homecrest Playground,Playground,Neighborhood Plgd,DPR,2.372,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+65,B166C,Brooklyn,Coney Island Boat Basin,Recreational Field/Courts,Large Park,DPR,36.81,False,ALLOW,,False,True,True,True,True,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+66,B166D,Brooklyn,McGuire Fields,Recreational Field/Courts,Large Park,DPR,77.181,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+67,B193,Brooklyn,Hamilton Metz Field,Neighborhood Park,Neighborhood Plgd,DPR,2.112,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+68,B210A,Brooklyn,John Allen Payne Playground,Playground,Neighborhood Plgd,DPR,1.51,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+69,B210H,Brooklyn,Harold Ickes Playground,Playground,Neighborhood Plgd,DPR,1.816,False,ALLOW,,False,True,True,True,False,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+70,B210W,Brooklyn,John J Carty Park,Neighborhood Park,Large Park,DPR,8.565,False,ALLOW,,False,True,True,True,True,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+71,B218,Brooklyn,Paerdegat Park,Community Park,Neighborhood Plgd,DPR,3.56,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+72,B219,Brooklyn,Callahan-Kelly Playground,Community Park,Neighborhood Plgd,DPR,3.461,False,ALLOW,,False,True,True,True,True,10,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+73,B221,Brooklyn,Steuben Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.171,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+74,B223DA,Brooklyn,Adam Yauch Park,Playground,Neighborhood Plgd,DPR,1.363,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+75,B223JB,Brooklyn,Susan Smith McKinney Steward Park,Playground,Neighborhood Plgd,DPR,1.884,False,ALLOW,,False,True,True,True,False,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+76,B223JC,Brooklyn,Bridge Park 3,Recreational Field/Courts,Neighborhood Plgd,DPR,1.934,False,ALLOW,,False,True,True,True,False,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+77,B225,Brooklyn,St. Andrew's Playground,Neighborhood Park,Neighborhood Plgd,DPR,3.38,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+78,B230,Brooklyn,Nicholas Naquan Heyward Jr. Park,Neighborhood Park,Neighborhood Plgd,DPR,1.041,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+79,B232,Brooklyn,Dean Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.3,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+80,B235,Brooklyn,Herman Dolgon Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.894,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+81,B236,Brooklyn,Glenwood Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.43,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+82,B245,Brooklyn,St. John's Park,Community Park,Large Park,DPR,9.04,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+83,B247,Brooklyn,Breukelen Ballfields,Community Park,Large Park,DPR/NYCHA,16.16,False,ALLOW,,True,True,True,True,True,15,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+84,B250,Brooklyn,Nostrand Playground,Jointly Operated Playground,JOP,DPR,3.023,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+85,B251,Brooklyn,Manhattan Beach Park,Community Park,Large Park,DPR,42.941,False,ALLOW,,False,True,True,True,True,10,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+86,B252,Brooklyn,West Playground,Neighborhood Park,Neighborhood Plgd,DPR,2.387,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+87,B254,Brooklyn,Wingate Park,Jointly Operated Playground,JOP,DPR/DOE,5.888,False,ALLOW,,True,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+88,B258,Brooklyn,Brevoort Playground,Playground,Neighborhood Plgd,DPR/NYCHA,1.485,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+89,B259,Brooklyn,Underwood Park,Neighborhood Park,Neighborhood Plgd,DPR,1.187,False,ALLOW,,False,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+90,B263,Brooklyn,Sumner Playground,Jointly Operated Playground,JOP,DPR/DOE,1.97,False,ALLOW,,True,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+91,B267,Brooklyn,Winthrop Playground,Jointly Operated Playground,JOP,DPR/DOE,1.252,False,ALLOW,,True,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+92,B270,Brooklyn,Brownsville Playground,Community Park,Neighborhood Plgd,DPR,3.017,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+93,B275,Brooklyn,Grady Playground,Jointly Operated Playground,JOP,DPR/DOE,3.403,False,ALLOW,,True,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+94,B284,Brooklyn,Marc And Jason's Playground,Community Park,JOP,DPR/DOE,1.148,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+95,B285,Brooklyn,Harry Maze Playground,Neighborhood Park,Neighborhood Plgd,DPR,2.427,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+96,B286,Brooklyn,Bartlett Playground,Playground,Neighborhood Plgd,DPR,1.032,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+97,B295,Brooklyn,Oxport Playground,Jointly Operated Playground,JOP,DPR/DOE,1.033,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+98,B298,Brooklyn,Stockton Playground,Jointly Operated Playground,JOP,DPR/DOE,1.089,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+99,B310,Brooklyn,Bushwick Playground,Community Park,Neighborhood Plgd,DPR,1.29,False,ALLOW,,False,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+100,B311,Brooklyn,Ten Eyck Playground,Jointly Operated Playground,JOP,DPR/DOE,1.091,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+101,B329,Brooklyn,Lindower Park,Community Park,Large Park,DPR,6.7,False,ALLOW,,False,True,True,True,True,10,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+102,B330,Brooklyn,Hickman Playground,Jointly Operated Playground,JOP,DPR/DOE,2.656,False,ALLOW,,True,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+103,B331,Brooklyn,Neptune Playground,Jointly Operated Playground,JOP,DPR/DOE,1.243,False,ALLOW,,True,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+104,B337,Brooklyn,Century Playground,Jointly Operated Playground,JOP,DPR/DOE,2.282,False,ALLOW,,True,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+105,B350,Brooklyn,Stroud Playground,Jointly Operated Playground,JOP,DPR/DOE,1.194,False,ALLOW,,True,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+106,B358,Brooklyn,De Hostos Playground,Jointly Operated Playground,JOP,DPR/DOE,1.1,False,ALLOW,,True,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+107,B369,Brooklyn,Steeplechase Park,Community Park,Large Park,DPR,10.01,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+108,B372,Brooklyn,Friends Field,Community Park,Large Park,DPR,6.7,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+109,B380,Brooklyn,Robert E. Venable Park,Neighborhood Park,Neighborhood Plgd,DPR,2.939,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+110,B381,Brooklyn,Thomas Boyland Park,Neighborhood Park,Neighborhood Plgd,DPR,1.82,False,ALLOW,,False,True,True,True,False,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+111,B382A,Brooklyn,Roberto Clemente Ballfield,Recreational Field/Courts,Neighborhood Park,DPR,1.93,False,ALLOW,,False,True,True,True,False,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+112,B382B,Brooklyn,Jacob's Ladder Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.085,False,ALLOW,,False,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+113,B385,Brooklyn,WNYC Transmitter Park,Neighborhood Park,Neighborhood Park,DPR,6.611,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+114,B387,Brooklyn,Hilltop Playground,Jointly Operated Playground,JOP,DPR/DOE,1.095,False,ALLOW,,True,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+115,B401,Brooklyn,Grand Ferry Park,Neighborhood Park,Neighborhood Park,DPR,1.7,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+116,B403,Brooklyn,Harmony Park,Neighborhood Park,Neighborhood Park,DPR,1.56,False,ALLOW,,False,True,True,True,False,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+117,B407,Brooklyn,South Oxford Park,Neighborhood Park,Neighborhood Plgd,DPR,1.187,False,ALLOW,,False,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+118,B418,Brooklyn,Valentino Pier,Neighborhood Park,Neighborhood Park,DPR,4.525,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+119,B431,Brooklyn,Brooklyn Bridge Park,Community Park,Large Park,DPR/BBPC,21.377,False,ALLOW,,True,True,True,True,True,59,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+120,B529,Brooklyn,Bushwick Inlet Park,Neighborhood Park,Neighborhood Park,DPR,35.533,False,ALLOW,,False,True,True,True,True,17,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+121,M003,Manhattan,Annunciation Playground,Playground,Neighborhood Plgd,DPR,1.24,False,ALLOW,,False,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+122,M005,Manhattan,The Battery,Neighborhood Park,Flagship Park,DPR,21.88,False,ALLOW,,False,True,True,True,True,43,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+123,M008,Manhattan,Bryant Park,Neighborhood Park,Large Park,DPR,9.603,False,ALLOW,,False,True,True,True,True,11,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+124,M009,Manhattan,Bennett Park,Neighborhood Park,Neighborhood Plgd,DPR,1.8,False,ALLOW,,False,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+125,M010,Manhattan,Central Park,Flagship Park,Flagship Park,DPR,840.01,False,ALLOW,,False,True,True,True,True,77,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+126,M011,Manhattan,Chelsea Park,Playground,Neighborhood Plgd,DPR,3.9,False,ALLOW,,False,True,True,True,True,12,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+127,M013,Manhattan,City Hall Park,Neighborhood Park,Large Park,DPR,8.8,False,ALLOW,,False,True,True,True,True,22,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+128,M014,Manhattan,Jackie Robinson Park,Neighborhood Park,Large Park,DPR,12.772,False,ALLOW,,False,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+129,M015,Manhattan,Columbus Park,Playground,Neighborhood Plgd,DPR,3.233,False,ALLOW,,False,True,True,True,True,15,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+130,M017,Manhattan,Corlears Hook Park,Neighborhood Park,Neighborhood Park,DPR,4.355,False,ALLOW,,False,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+131,M019,Manhattan,Coleman Playground,Playground,Neighborhood Plgd,DPR/CDOT,2.61,False,ALLOW,,True,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+132,M022,Manhattan,De Witt Clinton Park,Playground,Neighborhood Plgd,DPR,5.829,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+133,M028,Manhattan,Fort Washington Park,Community Park,Large Park,DPR,184.143,False,ALLOW,,False,True,True,True,True,47,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+134,M029,Manhattan,Fort Tryon Park,Community Park,Large Park,DPR,67.213,False,ALLOW,,False,True,True,True,True,16,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+135,M033,Manhattan,Hamilton Fish Park,Community Park,Neighborhood Plgd,DPR,4.3,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+136,M037,Manhattan,Highbridge Park,Community Park,Large Park,DPR,130.1,False,ALLOW,,False,True,True,True,True,43,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+137,M038,Manhattan,James J Walker Park,Neighborhood Park,Neighborhood Plgd,DPR,1.67,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+138,M042,Manhattan,Inwood Hill Park,Community Park,Large Park,DPR,196.398,False,ALLOW,,False,True,True,True,True,24,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+139,M043,Manhattan,Isham Park,Community Park,Large Park,DPR,20.132,False,ALLOW,,False,True,True,True,True,24,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+140,M045,Manhattan,John Jay Park,Community Park,Neighborhood Plgd,DPR,3.312,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+141,M047,Manhattan,Thomas Jefferson Park,Community Park,Large Park,DPR,15.524,False,ALLOW,,False,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+142,M048,Manhattan,Joan Of Arc Park,Neighborhood Park,Neighborhood Park,DPR,1.578,False,ALLOW,,False,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+143,M052,Manhattan,Madison Square Park,Neighborhood Park,Large Park,DPR,6.234,False,ALLOW,,False,True,True,True,True,13,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+144,M056,Manhattan,Morningside Park,Community Park,Large Park,DPR,29.888,False,ALLOW,,False,True,True,True,True,32,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+145,M058,Manhattan,Marcus Garvey Park,Community Park,Large Park,DPR,20.165,False,ALLOW,,False,True,True,True,True,17,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+146,M059,Manhattan,Murphy Brothers Playground,Playground,Neighborhood Plgd,DPR,1.275,False,ALLOW,,False,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+147,M065,Manhattan,Luther Gulick Park,Neighborhood Park,Neighborhood Plgd,DPR,1.451,False,ALLOW,,False,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+148,M071,Manhattan,Riverside Park,Community Park,Flagship Park,DPR/CDOT,253.168,False,ALLOW,,True,True,True,True,True,118,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+149,M072,Manhattan,Riverside Park,Neighborhood Park,Flagship Park,DPR,13.35,False,ALLOW,,False,True,True,True,True,23,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+150,M076,Manhattan,St. Vartan Park,Neighborhood Park,Neighborhood Plgd,DPR,2.759,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+151,M077,Manhattan,St. Nicholas Park,Neighborhood Park,Large Park,DPR,22.74,False,ALLOW,,False,True,True,True,True,14,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+152,M081,Manhattan,Carl Schurz Park,Neighborhood Park,Large Park,DPR/CDOT,14.938,False,ALLOW,,True,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+153,M082,Manhattan,Seward Park,Neighborhood Park,Neighborhood Plgd,DPR,3.361,False,ALLOW,,False,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+154,M086,Manhattan,Stuyvesant Square,Neighborhood Park,Neighborhood Park,DPR,3.928,False,ALLOW,,False,True,True,True,True,10,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+155,M087,Manhattan,Sakura Park,Neighborhood Park,Neighborhood Plgd,DPR,2.067,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+156,M088,Manhattan,Tompkins Square Park,Neighborhood Park,Large Park,DPR,10.502,False,ALLOW,,False,True,True,True,True,10,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+157,M089,Manhattan,Union Square Park,Community Park,Neighborhood Park,DPR,6.51,False,ALLOW,,False,True,True,True,True,22,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+158,M098,Manhattan,Washington Square Park,Neighborhood Park,Large Park,DPR,9.749,False,ALLOW,,False,True,True,True,True,12,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+159,M099,Manhattan,J. Hood Wright Park,Neighborhood Park,Large Park,DPR,6.699,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+160,M104,Manhattan,Randall's Island Park,Flagship Park,Flagship Park,DPR,254.3,False,ALLOW,,False,True,True,True,True,25,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+161,M105,Manhattan,Sara D. Roosevelt Park,Neighborhood Park,Large Park,DPR,7.85,False,ALLOW,,False,True,True,True,True,35,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+162,M107,Manhattan,Wards Island Park,Recreational Field/Courts,Flagship Park,DPR,170.7,True,ALLOW,,False,True,True,True,True,24,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+163,M108A,Manhattan,Louis Cuvillier Park,Neighborhood Park,Neighborhood Plgd,DPR/TBTA/NYPD,2.752,False,ALLOW,,True,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+164,M108G,Manhattan,Playground 103 CIII,Neighborhood Park,Neighborhood Plgd,"DPR, NYCHA",1.052,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+165,M111,Manhattan,James Weldon Johnson Playground,Jointly Operated Playground,JOP,DPR/DOE,1.048,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+166,M140,Manhattan,Recreational Area,Community Park,Large Park,DPR,23.093,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+167,M141,Manhattan,Percy E. Sutton Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.635,True,ALLOW,,False,True,True,True,False,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+168,M144,Manhattan,John V. Lindsay East River Park,Community Park,Large Park,DPR,45.88,True,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+169,M158,Manhattan,Robert Moses Playground,Playground,Neighborhood Plgd,DPR,1.093,False,ALLOW,,False,True,True,True,False,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+170,M159,Manhattan,Frederick Johnson Playground,Recreational Field/Courts,Neighborhood Plgd,DPR/CDOT,2.445,False,ALLOW,,True,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+171,M164,Manhattan,Asser Levy Playground,Community Park,Neighborhood Plgd,DPR,2.436,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+172,M165,Manhattan,Baruch Playground,Recreational Field/Courts,Neighborhood Plgd,DPR/NYCHA,2.32,False,ALLOW,,True,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+173,M186,Manhattan,Brigadier General Charles Young Playground,Neighborhood Park,Neighborhood Plgd,DPR,6.423,False,ALLOW,,False,True,True,True,True,11,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+174,M190,Manhattan,Sheltering Arms Playground,Community Park,Neighborhood Plgd,DPR,1.43,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+175,M194,Manhattan,Alfred E. Smith Playground,Community Park,Neighborhood Plgd,DPR/NYCHA,1.75,False,ALLOW,,True,True,True,True,False,13,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+176,M198,Manhattan,"Martin Luther King, Jr. Playground",Neighborhood Park,Neighborhood Plgd,DPR,1.0,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+177,M200,Manhattan,Booker T. Washington Playground,Jointly Operated Playground,JOP,DPR/DOE,1.441,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+178,M206,Manhattan,Tanahey Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.254,False,ALLOW,,False,True,True,True,False,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+179,M208D,Manhattan,Harlem River Park,Recreational Field/Courts,Neighborhood Park,DPR,5.756,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+180,M217,Manhattan,Howard Bennett Playground,Jointly Operated Playground,JOP,DPR/DOE,1.228,False,ALLOW,,True,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+181,M220,Manhattan,Frederick Douglass Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.945,False,ALLOW,,False,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+182,M223,Manhattan,Jacob H. Schiff Playground,Jointly Operated Playground,JOP,DPR,3.852,False,ALLOW,,False,True,True,True,True,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+183,M237,Manhattan,Corporal John A. Seravalli Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.143,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+184,M258,Manhattan,East River Playground,Jointly Operated Playground,JOP,DPR/DOE,1.285,False,ALLOW,,True,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+185,M263,Manhattan,Bellevue South Park,Neighborhood Park,Neighborhood Plgd,DPR,1.593,False,ALLOW,,False,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+186,M270,Manhattan,Dry Dock Playground,Community Park,Neighborhood Plgd,DPR,1.5,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+187,M283,Manhattan,Battery Park City,Community Park,Large Park,DPR/BPC Authority,26.042,False,ALLOW,,True,True,True,True,True,79,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+188,M283A,Manhattan,Battery Park City,Neighborhood Park,Neighborhood Plgd,DPR/BPC Authority,1.556,False,ALLOW,,True,True,True,True,False,12,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+189,M286,Manhattan,Asphalt Green,Community Park,Neighborhood Plgd,DPR,4.35,False,ALLOW,,False,True,True,True,True,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+190,M300,Manhattan,Sherman Creek,Neighborhood Park,Neighborhood Park,DPR,15.383,False,ALLOW,,False,True,True,True,True,11,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+191,M308,Manhattan,Washington Market Park,Neighborhood Park,Neighborhood Plgd,DPR,2.15,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+192,M353,Manhattan,Riverside Park South,Community Park,Large Park,DPR,71.933,False,ALLOW,,False,True,True,True,True,13,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+193,M399,Manhattan,Bella Abzug Park,Neighborhood Park,Neighborhood Park,DPR,2.592,False,ALLOW,,False,True,True,True,True,27,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+194,Q001,Queens,Alley Pond Park,Flagship Park,Large Park,DPR,635.514,False,ALLOW,,False,True,True,True,True,68,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+195,Q001A,Queens,Alley Athletic Playground,Recreational Field/Courts,Large Park,DPR,27.531,False,ALLOW,,False,True,True,True,True,10,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+196,Q002,Queens,Grover Cleveland Playground,Neighborhood Park,Neighborhood Plgd,DPR,5.1,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+197,Q004,Queens,Astoria Park,Community Park,Large Park,DPR,59.956,False,ALLOW,,False,True,True,True,True,30,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+198,Q004A,Queens,Ralph Demarco Park,Neighborhood Park,Neighborhood Park,DPR,5.82,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+199,Q005,Queens,Baisley Pond Park,Community Park,Large Park,DPR,109.609,False,ALLOW,,False,True,True,True,True,53,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+200,Q006,Queens,Bowne Park,Neighborhood Park,Large Park,DPR,11.788,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+201,Q007,Queens,Bayswater Park,Community Park,Large Park,DPR,40.16,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+202,Q008,Queens,Brookville Park,Community Park,Large Park,DPR,89.946,False,ALLOW,,False,True,True,True,True,24,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+203,Q009,Queens,Hermon A. MacNeil Park,Neighborhood Park,Large Park,DPR,28.87,False,ALLOW,,False,True,True,True,True,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+204,Q010A,Queens,Little Bay Park,Community Park,Large Park,DPR,55.22,False,ALLOW,,False,True,True,True,True,14,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+205,Q011,Queens,Poppenhusen Playground,Playground,Neighborhood Plgd,DPR,1.14,False,ALLOW,,False,True,True,True,False,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+206,Q012,Queens,Crocheron Park,Community Park,Large Park,DPR,45.79,False,ALLOW,,False,True,True,True,True,30,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+207,Q012B,Queens,John Golden Park,Community Park,Large Park,DPR,17.0,True,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+208,Q014,Queens,Astoria Heights Playground,Jointly Operated Playground,JOP,DPR,2.2,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+209,Q015,Queens,Forest Park,Flagship Park,Flagship Park,DPR,506.86,False,ALLOW,,False,True,True,True,True,92,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+210,Q017,Queens,The Olde Towne of Flushing Burial Ground,Neighborhood Park,Neighborhood Plgd,DPR,3.474,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+211,Q020,Queens,Highland Park,Community Park,Large Park,DPR,101.28,False,ALLOW,,False,True,True,True,True,12,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+212,Q021,Queens,Cunningham Park,Flagship Park,Large Park,DPR,358.0,False,ALLOW,,False,True,True,True,True,31,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+213,Q022,Queens,Margaret I. Carman Green - Weeping Beech,Playground,Neighborhood Plgd,DPR,2.6,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+214,Q023,Queens,Rufus King Park,Neighborhood Park,Large Park,DPR,11.5,False,ALLOW,,False,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+215,Q024,Queens,Kissena Park,Community Park,Large Park,DPR,237.147,False,ALLOW,,False,True,True,True,True,25,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+216,Q026,Queens,Park Of The Americas,Neighborhood Park,Neighborhood Plgd,DPR,3.076,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+217,Q031,Queens,Lawrence Virgilio Playground,Neighborhood Park,Neighborhood Plgd,DPR,3.009,False,ALLOW,,False,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+218,Q044,Queens,L/CPL Thomas P. Noonan Jr. Playground,Playground,Neighborhood Plgd,DPR,1.05,False,ALLOW,,False,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+219,Q048,Queens,Rainey Park,Neighborhood Park,Large Park,DPR,8.09,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+220,Q051,Queens,Archie Spigner Park,Community Park,Large Park,DPR,10.79,False,ALLOW,,False,True,True,True,True,16,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+221,Q052,Queens,Captain Tilly Park,Neighborhood Park,Large Park,DPR,9.16,False,ALLOW,,False,True,True,True,True,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+222,Q066F,Queens,Hoyt Playground,Neighborhood Park,Neighborhood Plgd,DPR,2.2,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+223,Q082,Queens,Wayanda Park,Jointly Operated Playground,JOP,DPR,2.554,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+224,Q085,Queens,Gorman Playground,Neighborhood Park,Neighborhood Plgd,DPR,2.755,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+225,Q086,Queens,Flushing Fields,Community Park,Large Park,DPR,7.671,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+226,Q089B,Queens,Harvey Park,Community Park,Large Park,DPR,9.154,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+227,Q092,Queens,Police Officer Edward Byrne Park,Community Park,Neighborhood Plgd,DPR,4.966,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+228,Q094,Queens,Tudor Park,Community Park,Large Park,DPR,13.543,False,ALLOW,,False,True,True,True,True,16,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+229,Q094D,Queens,Gemini Fields,Recreational Field/Courts,Neighborhood Park,DPR,10.761,False,ALLOW,,False,True,True,True,True,12,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+230,Q095,Queens,Vito Locascio Field,Recreational Field/Courts,Neighborhood Park,DPR,3.258,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+231,Q096B,Queens,Southern Fields,Recreational Field/Courts,Neighborhood Park,DPR,5.593,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+232,Q096E,Queens,Lefferts Playground,Playground,Neighborhood Plgd,DPR,2.937,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+233,Q098,Queens,Frank D. O'Connor Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.537,False,ALLOW,,False,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+234,Q099,Queens,Flushing Meadows Corona Park,Flagship Park,Flagship Park,DPR,870.761,False,ALLOW,,False,True,True,True,True,73,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+235,Q102,Queens,Juniper Valley Park,Community Park,Large Park,DPR,55.639,False,ALLOW,,False,True,True,True,True,29,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+236,Q103,Queens,Raymond O’Connor Park,Neighborhood Park,Neighborhood Plgd,DPR,5.4,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+237,Q104,Queens,Queensbridge Park,Community Park,Large Park,DPR,20.863,False,ALLOW,,False,True,True,True,True,13,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+238,Q105,Queens,Howard Von Dohlen Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.381,False,ALLOW,,False,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+239,Q106,Queens,Daniel M. O'Connell Playground,Neighborhood Park,Neighborhood Plgd,DPR,2.043,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+240,Q107,Queens,Springfield Park,Community Park,Large Park,DPR,23.543,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+241,Q108,Queens,Laurelton Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.785,False,ALLOW,,False,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+242,Q118,Queens,Police Officer Nicholas Demutiis Park,Neighborhood Park,Neighborhood Plgd,DPR,1.151,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+243,Q119,Queens,Frederick B. Judge Playground,Neighborhood Park,Neighborhood Plgd,DPR,2.217,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+244,Q121,Queens,Detective Keith L Williams Park,Community Park,Large Park,DPR,7.683,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+245,Q126,Queens,Francis Lewis Park,Neighborhood Park,Large Park,DPR,16.831,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+246,Q127,Queens,Marconi Park,Neighborhood Park,Neighborhood Plgd,DPR,4.635,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+247,Q128,Queens,London Planetree Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.837,False,ALLOW,,False,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+248,Q129,Queens,"Phil ""Scooter"" Rizzuto Park",Community Park,Neighborhood Plgd,DPR,4.353,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+249,Q131,Queens,Frank Principe Park,Community Park,Large Park,DPR,7.461,False,ALLOW,,False,True,True,True,True,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+250,Q133A,Queens,Hempstead Ballfield,Recreational Field/Courts,Neighborhood Park,DPR,1.94,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+251,Q141,Queens,Murray Playground,Neighborhood Park,Neighborhood Plgd,DPR,2.524,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+252,Q162H,Queens,Beach 30th Street Playground,Neighborhood Park,Neighborhood Plgd,DPR,7.122,False,ALLOW,,False,True,True,True,True,14,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+253,Q162J,Queens,Beach 17 Playground,Neighborhood Park,Neighborhood Plgd,DPR,13.75,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+254,Q162J01,Queens,Beach 9 Playground,Neighborhood Park,Neighborhood Plgd,DPR,4.863,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+255,Q174A,Queens,St. Michael's Playground,Neighborhood Park,Neighborhood Plgd,DPR,5.43,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+256,Q205A,Queens,Big Bush Playground,Community Park,Neighborhood Plgd,DPR,2.5,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+257,Q207,Queens,MacDonald Park,Neighborhood Park,Neighborhood Park,DPR,1.415,False,ALLOW,,False,True,True,True,False,12,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+258,Q218,Queens,Dutch Kills Playground,Jointly Operated Playground,JOP,DPR/DOE,2.4,False,ALLOW,,True,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+259,Q220B,Queens,Norelli-Hargreaves Playground,Playground,Neighborhood Plgd,DPR,1.427,False,ALLOW,,False,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+260,Q220E,Queens,Playground One Forty,Playground,Neighborhood Plgd,DPR,1.37,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+261,Q221,Queens,Farm Playground,Jointly Operated Playground,JOP,DPR/DOE,3.757,False,ALLOW,,True,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+262,Q226,Queens,Hallets Cove Playground,Neighborhood Park,Neighborhood Park,DPR,5.84399754,False,ALLOW,,False,True,True,True,True,15,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+263,Q294,Queens,Utopia Playground,Neighborhood Park,Neighborhood Plgd,DPR,2.98,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+264,Q298,Queens,Paul Raimonda Playground,Playground,Neighborhood Plgd,DPR,1.31,False,ALLOW,,False,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+265,Q300,Queens,Kissena Corridor Park,Community Park,Large Park,DPR,100.873,False,ALLOW,,False,True,True,True,True,67,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+266,Q300A,Queens,Kissena Corridor Park,Community Park,Large Park,DPR,45.937,False,ALLOW,,False,True,True,True,True,40,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+267,Q300A1,Queens,Holy Cow Playground,Jointly Operated Playground,JOP,DPR,2.7,False,ALLOW,,False,True,True,True,True,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+268,Q301,Queens,Jamaica Playground,Jointly Operated Playground,JOP,DPR/DOE,2.456,False,ALLOW,,True,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+269,Q302,Queens,Evergreen Park,Jointly Operated Playground,JOP,DPR,3.32,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+270,Q303,Queens,Travers Park,Playground,Neighborhood Plgd,DPR,1.919,False,ALLOW,,False,True,True,True,False,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+271,Q305,Queens,Mafera Park,Community Park,Neighborhood Plgd,DPR,5.4,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+272,Q308,Queens,Bowne Playground,Jointly Operated Playground,JOP,DPR/DOE,1.28,False,ALLOW,,True,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+273,Q310,Queens,Glen Oaks Oval,Community Park,Neighborhood Plgd,DPR,2.948,False,ALLOW,,False,True,True,True,True,11,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+274,Q314,Queens,Fresh Meadows Playground,Jointly Operated Playground,JOP,DPR/DOE,1.35,False,ALLOW,,True,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+275,Q320,Queens,Vleigh Playground,Jointly Operated Playground,JOP,DPR/DOE,2.243,False,ALLOW,,True,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+276,Q329,Queens,Pomonok Playground,Jointly Operated Playground,JOP,DPR/DOE,3.596,False,ALLOW,,True,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+277,Q335,Queens,Russell Sage Playground,Jointly Operated Playground,JOP,DPR/DOE,1.526,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+278,Q336,Queens,Judge Moses Weinstein Playground,Community Park,Neighborhood Plgd,DPR,3.25,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+279,Q339,Queens,Cambria Playground,Community Park,Neighborhood Plgd,DPR,4.635,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+280,Q340,Queens,Torsney Playground,Playground,Neighborhood Plgd,DPR,2.027,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+281,Q345,Queens,Redfern Playground,Playground,Neighborhood Plgd,DPR,3.04,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+282,Q347,Queens,Colden Playground,Jointly Operated Playground,JOP,DPR/DOE,1.466,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+283,Q351,Queens,Peters Field,Neighborhood Park,Neighborhood Plgd,DPR,2.872,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+284,Q353,Queens,Grassmere Playground,Jointly Operated Playground,JOP,DPR/DOE,1.239,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+285,Q357B,Queens,Real Good Playground,Playground,Neighborhood Plgd,DPR,1.598,False,ALLOW,,False,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+286,Q359,Queens,Haggerty Park,Neighborhood Park,Neighborhood Plgd,DPR,3.867,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+287,Q360J,Queens,Crowley Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.7,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+288,Q360M,Queens,Frontera Park,Playground,Neighborhood Plgd,DPR,1.47,False,ALLOW,,False,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+289,Q360N,Queens,Hoffman Park,Playground,Neighborhood Plgd,DPR,2.857,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+290,Q361,Queens,Moore Homestead Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.978,False,ALLOW,,False,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+291,Q364,Queens,Marie Curie Playground,Jointly Operated Playground,JOP,DPR/DOE,2.552,False,ALLOW,,True,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+292,Q371,Queens,Rockaway Community Park,Community Park,Large Park,DPR,255.4,False,ALLOW,,False,True,True,True,True,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+293,Q373,Queens,Helen Marshall Playground,Jointly Operated Playground,JOP,DPR/DOE,3.827,False,ALLOW,,True,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+294,Q381,Queens,Francis Lewis Playground,Jointly Operated Playground,JOP,DPR/DOE,1.206,False,ALLOW,,True,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+295,Q387A,Queens,Bayside Fields,Recreational Field/Courts,Neighborhood Park,DPR,2.69,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+296,Q388,Queens,Linnaeus Park,Recreational Field/Courts,Neighborhood Park,DPR,2.066,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+297,Q394,Queens,Conch Playground,Jointly Operated Playground,JOP,DPR/DOE,1.889,False,ALLOW,,True,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+298,Q396,Queens,Montbellier Park,Community Park,Neighborhood Plgd,DPR,4.427,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+299,Q406,Queens,Springfield Park North,Jointly Operated Playground,JOP,DPR/DOE,1.045,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+300,Q410,Queens,Hinton Park,Neighborhood Park,Neighborhood Park,DPR,3.735,False,ALLOW,,False,True,True,True,True,13,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+301,Q413,Queens,Rochdale Park,Jointly Operated Playground,Large Park,DPR,8.833,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+302,Q415,Queens,Louis Armstrong Playground,Jointly Operated Playground,JOP,DPR/DOE,1.085,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+303,Q423,Queens,Reiff Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.529,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+304,Q425,Queens,Yellowstone Park,Neighborhood Park,Neighborhood Plgd,DPR,1.745,False,ALLOW,,False,True,True,True,False,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+305,Q428,Queens,Horace Harding Playground,Jointly Operated Playground,JOP,DPR/DOE,1.304,False,ALLOW,,True,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+306,Q437,Queens,Murray Hill Playground,Jointly Operated Playground,JOP,DPR/DOE,1.206,False,ALLOW,,True,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+307,Q445,Queens,Frank Golden Park,Neighborhood Park,Large Park,DPR,11.422,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+308,Q448,Queens,Roy Wilkins Recreation Center,Community Park,Large Park,DPR,56.831,False,ALLOW,,False,True,True,True,True,11,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+309,Q450,Queens,Corona Golf Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.722,False,ALLOW,,False,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+310,Q458,Queens,Fort Totten Park,Neighborhood Park,Large Park,DPR/FEDERAL,60.394,False,ALLOW,,True,True,True,True,True,34,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+311,Q460,Queens,Broad Channel Park,Neighborhood Park,Neighborhood Plgd,DPR,1.55,False,ALLOW,,False,True,True,True,False,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+312,Q465,Queens,Socrates Sculpture Park,Neighborhood Park,Neighborhood Park,DPR,6.28,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+313,Q467,Queens,Broad Channel American Park,Recreational Field/Courts,Large Park,DPR,18.768,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+314,Q471,Queens,Hunter's Point South Park,Neighborhood Park,Neighborhood Park,DPR,22.809,False,ALLOW,,False,True,True,True,True,29,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+315,Q474,Queens,Simeone Park,Neighborhood Park,Neighborhood Park,DPR,1.78,False,ALLOW,,False,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+316,Q476,Queens,College Point Fields,Recreational Field/Courts,Large Park,DPR,26.83,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+317,Q492,Queens,Elmhurst Park,Community Park,Neighborhood Park,DPR,6.219,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+318,R005,Staten Island,Clove Lakes Park,Community Park,Large Park,DPR,193.423,False,ALLOW,,False,True,True,True,True,35,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+319,R008,Staten Island,Faber Pool and Park,Community Park,Neighborhood Plgd,DPR,4.339,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+320,R011,Staten Island,Hero Park,Neighborhood Park,Neighborhood Park,DPR,3.024,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+321,R013,Staten Island,LaTourette Park & Golf Course,Flagship Park,Flagship Park,DPR,760.79,False,ALLOW,,False,True,True,True,True,18,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+322,R015,Staten Island,Walker Park,Recreational Field/Courts,Neighborhood Plgd,DPR,5.278,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+323,R017,Staten Island,Freshkills Park,Community Park,Flagship Park,DPR,953.065,False,ALLOW,,False,True,True,True,True,36,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+324,R019,Staten Island,Veterans Park,Neighborhood Park,Neighborhood Park,DPR,1.324,False,ALLOW,,False,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+325,R022,Staten Island,Silver Lake Park,Community Park,Large Park,DPR,205.977,False,ALLOW,,False,True,True,True,True,22,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+326,R025,Staten Island,Mahoney Playground,Neighborhood Park,Neighborhood Plgd,DPR/NYCHA,2.21,False,ALLOW,,True,True,True,True,True,10,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+327,R026,Staten Island,Gerard P. Dugan Playground,Community Park,Neighborhood Plgd,DPR,3.333,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+328,R029,Staten Island,Westerleigh Park,Neighborhood Park,Neighborhood Park,DPR,2.889,False,ALLOW,,False,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+329,R030,Staten Island,Willowbrook Park,Community Park,Flagship Park,DPR,214.947,False,ALLOW,,False,True,True,True,True,11,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+330,R031,Staten Island,Wolfe's Pond Park,Community Park,Large Park,DPR,302.693,False,ALLOW,,False,True,True,True,True,35,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+331,R045,Staten Island,Schmul Park,Neighborhood Park,Large Park,DPR,7.395,False,ALLOW,,False,True,True,True,True,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+332,R059,Staten Island,Von Briesen Park,Neighborhood Park,Large Park,DPR,13.938,False,ALLOW,,False,True,True,True,True,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+333,R061,Staten Island,Rev. Dr. Maggie Howard Playground,Jointly Operated Playground,JOP,DPR/DOE,4.096,False,ALLOW,,True,True,True,True,True,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+334,R064,Staten Island,Christopher J. Igneri Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.145,False,ALLOW,,False,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+335,R067,Staten Island,Gen. Douglas MacArthur Park,Community Park,Neighborhood Plgd,DPR,5.165,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+336,R068,Staten Island,The Big Park,Neighborhood Park,Neighborhood Plgd,DPR/NYCHA,3.014,False,ALLOW,,True,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+337,R069,Staten Island,Terrace Playground,Jointly Operated Playground,JOP,DPR/DOE,1.922,False,ALLOW,,True,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+338,R071,Staten Island,Great Kills Veterans Playground,Jointly Operated Playground,JOP,DPR/DOE,1.065,False,ALLOW,,True,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+339,R073,Staten Island,Naples Playground,Jointly Operated Playground,JOP,DPR/DOE,3.216,False,ALLOW,,True,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+340,R075A,Staten Island,Father Macris Park,Recreational Field/Courts,Large Park,DPR,13.469,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+341,R076,Staten Island,Markham Playground,Jointly Operated Playground,JOP,DPR/DOE,2.836,False,ALLOW,,True,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+342,R078,Staten Island,Northerleigh Park,Neighborhood Park,Neighborhood Park,DPR,3.955,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+343,R087,Staten Island,Dongan Playground,Jointly Operated Playground,JOP,DPR/DOE,1.05,False,ALLOW,,True,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+344,R089,Staten Island,Greencroft Playground,Jointly Operated Playground,JOP,DPR/DOE,3.23,False,ALLOW,,True,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+345,R090,Staten Island,Lieutenant John H. Martinson Playground,Jointly Operated Playground,JOP,DPR/DOE,1.375,False,ALLOW,,True,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+346,R097,Staten Island,Ida Court,Playground,Neighborhood Park,DPR,1.6,False,ALLOW,,False,True,True,True,False,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+347,R106,Staten Island,Bloomingdale Park,Community Park,Large Park,DPR,138.1,False,ALLOW,,False,True,True,True,True,12,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+348,R109,Staten Island,CPL. Thompson Park,Community Park,Large Park,DPR,10.5,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+349,R111,Staten Island,Lt. Lia Playground,Playground,Neighborhood Plgd,DPR,1.37,False,ALLOW,,False,True,True,True,False,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+350,R114,Staten Island,Jennifer's Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.6,False,ALLOW,,False,True,True,True,False,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+351,R123,Staten Island,Cottages Hill New Brighton Park,Neighborhood Park,Neighborhood Plgd,DPR,2.057,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+352,R125,Staten Island,Lopez Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.115,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+353,R144,Staten Island,Sobel Court Park,Playground,Neighborhood Plgd,DPR,1.137,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+354,R145,Staten Island,Seaside Wildlife Nature Park,Neighborhood Park,Neighborhood Park,DPR,20.907,False,ALLOW,,False,True,True,True,True,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+355,R160,Staten Island,Heritage Park,Neighborhood Park,Neighborhood Park,DPR,9.934,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+356,R169,Staten Island,Goodhue Park,Neighborhood Park,Large Park,DPR,26.532,False,ALLOW,,False,True,True,True,True,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+357,R172,Staten Island,Brookfield Park,Neighborhood Park,Large Park,DPR,258.72,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+358,X001,Bronx,Aqueduct Walk,Community Park,Large Park,DPR,4.926,False,ALLOW,,False,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+359,X001A,Bronx,Aqueduct Walk,Community Park,Large Park,DPR,8.607,False,ALLOW,,False,True,True,True,True,21,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+360,X002,Bronx,Bronx Park,Flagship Park,Large Park,DPR,718.373,False,ALLOW,,False,True,True,True,True,94,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+361,X007,Bronx,Castle Hill Park,Neighborhood Park,Neighborhood Park,DPR,8.834,False,ALLOW,,False,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+362,X008,Bronx,Claremont Park,Community Park,Large Park,DPR,38.536,False,ALLOW,,False,True,True,True,True,15,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+363,X010,Bronx,Crotona Park,Flagship Park,Large Park,DPR,127.5,False,ALLOW,,False,True,True,True,True,65,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+364,X010A,Bronx,Walter Gladwin Park,Neighborhood Park,Large Park,DPR,15.0,False,ALLOW,,False,True,True,True,True,12,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+365,X013,Bronx,Devoe Park,Neighborhood Park,Neighborhood Park,DPR,5.44,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+366,X015,Bronx,Joseph Rodman Drake Park & Enslaved African Burial Ground,Neighborhood Park,Neighborhood Park,DPR,2.49,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+367,X016,Bronx,Owen F. Dolen Park,Neighborhood Park,Neighborhood Park,DPR,1.4,False,ALLOW,,False,True,True,True,False,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+368,X017,Bronx,Richman (Echo) Park,Neighborhood Park,Neighborhood Park,DPR,4.385,False,ALLOW,,False,True,True,True,True,11,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+369,X019,Bronx,Ewen Park,Neighborhood Park,Large Park,DPR,7.84,False,ALLOW,,False,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+370,X020,Bronx,Fort Independence Playground,Playground,Neighborhood Plgd,DPR,3.02,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+371,X028,Bronx,Joyce Kilmer Park,Community Park,Large Park,DPR,6.882,False,ALLOW,,False,True,True,True,True,10,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+372,X030,Bronx,Macombs Dam Park,Community Park,Large Park,DPR,44.174,False,ALLOW,,False,True,True,True,True,39,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+373,X034,Bronx,Rev. T. Wendell Foster Park and Recreation Center,Community Park,Large Park,DPR,15.049,False,ALLOW,,False,True,True,True,True,14,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+374,X038,Bronx,Washington's Walk,Neighborhood Park,Neighborhood Park,DPR,4.637,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+375,X039,Bronx,Pelham Bay Park,Flagship Park,Flagship Park,DPR,2771.747,True,ALLOW,,False,True,True,True,True,42,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+376,X040,Bronx,Poe Park,Playground,Neighborhood Plgd,DPR,2.331,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+377,X041,Bronx,Pulaski Park,Recreational Field/Courts,Neighborhood Plgd,DPR,1.45,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+378,X044,Bronx,St. James Park,Neighborhood Park,Large Park,DPR,11.39,False,ALLOW,,False,True,True,True,True,12,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+379,X045,Bronx,St. Mary's Park,Community Park,Large Park,DPR,35.311,False,ALLOW,,False,True,True,True,True,22,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+380,X047,Bronx,Franz Sigel Park,Community Park,Large Park,DPR,15.99,False,ALLOW,,False,True,True,True,True,10,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+381,X051,Bronx,University Woods,Neighborhood Park,Neighborhood Park,DPR,3.306,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+382,X055,Bronx,Brust Park,Neighborhood Park,Neighborhood Plgd,DPR,1.79,False,ALLOW,,False,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+383,X080,Bronx,Henry Hudson Park,Neighborhood Park,Large Park,DPR,8.972,False,ALLOW,,False,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+384,X088B,Bronx,Clason Point Park,Community Park,Large Park,DPR,14.872,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+385,X092,Bronx,Van Cortlandt Park,Flagship Park,Flagship Park,DPR,1146.43,True,ALLOW,,False,True,True,True,True,64,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+386,X104,Bronx,Williamsbridge Oval,Neighborhood Park,Large Park,DPR,19.749,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+387,X108,Bronx,Belmont Playground,Playground,Neighborhood Plgd,DPR,2.213,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+388,X111,Bronx,Cedar Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.8,False,ALLOW,,False,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+389,X118,Bronx,Soundview Park,Flagship Park,Large Park,DPR,269.415,False,ALLOW,,False,True,True,True,True,25,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+390,X122,Bronx,Colucci Playground,Neighborhood Park,Neighborhood Plgd,DPR,4.0,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+391,X123,Bronx,Noble Playground,Playground,Neighborhood Plgd,DPR,3.21,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+392,X126,Bronx,Ferry Point Park,Flagship Park,Large Park,DPR,398.09,False,ALLOW,,False,True,True,True,True,13,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+393,X136,Bronx,Harris Park,Neighborhood Park,Large Park,DPR,15.32,False,ALLOW,,False,True,True,True,True,13,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+394,X138,Bronx,Playground One Thirty Four CXXXIV,Neighborhood Park,Neighborhood Plgd,DPR,1.95,False,ALLOW,,False,True,True,True,False,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+395,X147A,Bronx,Starlight Park,Neighborhood Park,Large Park,DPR,17.256,False,ALLOW,,False,True,True,True,True,10,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+396,X148H,Bronx,Admiral Farragut Playground,Playground,Neighborhood Plgd,DPR,1.359,False,ALLOW,,False,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+397,X148H1,Bronx,Prospect Playground,Jointly Operated Playground,JOP,DPR/DOE,1.438,False,ALLOW,,True,True,True,True,False,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+398,X150E,Bronx,Fordham Landing Playground,Playground,Neighborhood Plgd,DPR,3.9,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+399,X150I,Bronx,Cooney Grauer Field,Recreational Field/Courts,Neighborhood Park,DPR,1.274,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+400,X150J,Bronx,Bailey Playground,Playground,Neighborhood Plgd,DPR,3.533,False,ALLOW,,False,True,True,True,True,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+401,X152,Bronx,Vinmont Veteran Park,Jointly Operated Playground,JOP,DPR/DOE,3.5,False,ALLOW,,True,True,True,True,True,14,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+402,X155,Bronx,Patterson Playground,Jointly Operated Playground,JOP,DPR/DOE,2.37,False,ALLOW,,True,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+403,X156,Bronx,Eastchester Playground,Playground,Neighborhood Plgd,DPR,1.025,False,ALLOW,,False,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+404,X158,Bronx,Sedgwick Playground,Playground,Neighborhood Plgd,DPR,1.054,False,ALLOW,,False,True,True,True,False,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+405,X159,Bronx,Captain William Harry Thompson Playground,Neighborhood Park,Neighborhood Plgd,DPR,1.0,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+406,X160,Bronx,Caserta Playground,Jointly Operated Playground,JOP,DPR/DOE,1.0,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+407,X165,Bronx,Edenwald Playground,Jointly Operated Playground,JOP,DPR/NYCHA,2.537,False,ALLOW,,True,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+408,X182,Bronx,Millbrook Playground,Playground,Neighborhood Plgd,DPR,1.053,False,ALLOW,,False,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+409,X186,Bronx,Riverdale Playground,Jointly Operated Playground,JOP,DPR/DOE,2.58,False,ALLOW,,True,True,True,True,True,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+410,X191A,Bronx,Bicentennial Veterans Memorial Park,Neighborhood Park,Large Park,DPR,9.395,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+411,X193,Bronx,Stars & Stripes Playground,Jointly Operated Playground,JOP,DPR/DOE,2.646,False,ALLOW,,True,True,True,True,True,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+412,X201,Bronx,Seton Park,Community Park,Large Park,DPR,11.689,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+413,X202,Bronx,Marble Hill Playground,Playground,Neighborhood Plgd,DPR,1.646,False,ALLOW,,False,True,True,True,False,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+414,X217,Bronx,Willis Playground,Jointly Operated Playground,JOP,DPR/DOE,1.882,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+415,X221,Bronx,Space Time Playground,Jointly Operated Playground,JOP,DPR/DOE,1.28,False,ALLOW,,True,True,True,True,False,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+416,X232,Bronx,Burns Playground,Jointly Operated Playground,JOP,DPR/DOE,1.623,False,ALLOW,,True,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+417,X251,Bronx,Co-op City Field,Recreational Field/Courts,Neighborhood Park,DPR,3.4,False,ALLOW,,False,True,True,True,True,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+418,X255,Bronx,Bill Rainey Park,Recreational Field/Courts,Large Park,DPR,7.738,False,ALLOW,,False,True,True,True,True,9,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+419,X256,Bronx,Pelham Bay Little League,Recreational Field/Courts,Neighborhood Park,DPR,1.26,False,ALLOW,,False,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+420,X260,Bronx,Julio Carballo Fields,Recreational Field/Courts,Neighborhood Plgd,DPR,3.351,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+421,X262,Bronx,Harding Park,Neighborhood Park,Neighborhood Plgd,DPR,2.16,False,ALLOW,,False,True,True,True,True,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+422,X263,Bronx,Quarry Ballfields,Recreational Field/Courts,Neighborhood Park,DPR,4.417,False,ALLOW,,False,True,True,True,True,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+423,X266,Bronx,Vidalia Park,Neighborhood Park,Neighborhood Plgd,DPR,2.136,False,ALLOW,,False,True,True,True,True,2,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+424,X271,Bronx,Grant Park,Neighborhood Park,Neighborhood Park,DPR,4.72,False,ALLOW,,False,True,True,True,True,8,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+425,X288,Bronx,West Farms Rapids,Neighborhood Park,Neighborhood Park,DPR,1.016,False,ALLOW,,False,True,True,True,False,7,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+426,X289,Bronx,Mapes Park,Neighborhood Park,Neighborhood Park,DPR,1.868,False,ALLOW,,False,True,True,True,False,1,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+427,X305,Bronx,Concrete Plant Park,Neighborhood Park,Large Park,DPR,6.282,False,ALLOW,,False,True,True,True,True,6,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+428,X307,Bronx,Barretto Point Park,Neighborhood Park,Neighborhood Park,DPR,12.224,False,ALLOW,,False,True,True,True,True,5,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+429,X344,Bronx,Mill Pond Park,Neighborhood Park,Large Park,DPR,11.57,False,ALLOW,,False,True,True,True,True,3,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True
+430,X353,Bronx,Yolanda García Park,Neighborhood Park,Neighborhood Park,DPR,1.075,False,ALLOW,,False,True,True,True,False,4,COMPUTATIONALLY_VALIDATED_OSM_BOUNDARY_CROSSING,True

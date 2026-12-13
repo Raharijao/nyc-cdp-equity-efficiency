@@ -1,0 +1,62 @@
+{
+  "status": "STRUCTURAL_QA_PASS_SOURCE_DATE_LIMITATION",
+  "graph_sha256": "b733eb087b1bb02a61aa8735ca6ab591d430657988ea51f9cb0caea1c7c1a1d1",
+  "nodes": 355757,
+  "directed_edges": 1096928,
+  "graph_class": "MultiDiGraph",
+  "crs": "epsg:4326",
+  "weak_components": 3225,
+  "strong_components": 3225,
+  "largest_component_sizes": [
+    284094,
+    60334,
+    1235,
+    237,
+    138,
+    135,
+    123,
+    107,
+    82,
+    80,
+    79,
+    76,
+    60,
+    55,
+    51,
+    47,
+    42,
+    41,
+    41,
+    37
+  ],
+  "isolated_nodes": 0,
+  "length_m_min": 0.03738127279511718,
+  "length_m_max": 3915.026783660669,
+  "invalid_or_nonpositive_lengths": 0,
+  "source_timestamps": {
+    "e576458cd5f2e5ffba092982cb9214e269a5100b.json": "2026-10-18T14:10:21Z",
+    "pedestrian_cycleways_supplement.json": "2026-07-24T11:04:51Z"
+  },
+  "mixed_date_sources": true,
+  "gpkg_counts": {
+    "nodes": 355757,
+    "edges": 1096928
+  },
+  "gpkg_layers": [
+    [
+      "nodes",
+      "POINT",
+      4326
+    ],
+    [
+      "edges",
+      "LINESTRING",
+      4326
+    ]
+  ],
+  "all_components_retained": true,
+  "origin_component_assignments": "PENDING_APPROVED_TRACT_ORIGINS",
+  "candidate_component_assignments": "PENDING_REAL_ENTRANCE_POINTS",
+  "routing_feasibility": "NOT_ASSESSED",
+  "interpretation": "Component count alone is not a failure. Evaluate components used by actual origins and entrances, then quantify reachable and unreachable demand. No artificial or ferry links added."
+}

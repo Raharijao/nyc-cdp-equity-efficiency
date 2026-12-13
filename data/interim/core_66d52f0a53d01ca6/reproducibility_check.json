@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "repeat_run_semantic_signature": "013b3f40e141bb82b71cf3d80d6fc478d51f02c3117544bedd8b59ddcdc2499b",
+  "tests": [
+    "All NYC source tract IDs preserved",
+    "All -999 rank sentinels become null and all valid supplied ranks unchanged",
+    "All 2325 tract geometries preserved",
+    "Geometry-only tract population stays null",
+    "All 11 populated missing-rank cases retained",
+    "No modeling cohort selected",
+    "All 2061 Parks properties retained; no eligibility filtering",
+    "All 14 geometry repair proposals remain pending",
+    "All 40 raw checksums unchanged",
+    "Repeated core run produced identical CSV hashes and semantic results"
+  ]
+}

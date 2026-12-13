@@ -1,0 +1,25 @@
+NYC PEDESTRIAN NETWORK: VALIDATION REPORT
+Nodes: 355,757; directed edges: 1,096,928
+GraphML reload: passed; edge lengths: finite and nonnegative
+Borough coverage (node counts):
+  Manhattan: 40,196
+  Brooklyn: 71,295
+  Queens: 138,521
+  Bronx: 43,026
+  Staten Island: 62,437
+Connected components retained: 3,225
+Crossing route checks (approach locations are approximate; inspect JSON for exact points):
+  Brooklyn Bridge: 1859 meters; tagged bridges on route: ['Brooklyn Bridge Promenade', "['Brooklyn Bridge Promenade', 'Brookyln Bridge Promenade']"]
+  Manhattan Bridge: 2565 meters; tagged bridges on route: ['Manhattan Bridge Pedestrian Path']
+  Williamsburg Bridge: 2590 meters; tagged bridges on route: ['Williamsburg Bridge Footpath', "['Williamsburg Bridge Footpath', 'Williamsburg Bridge Bike Path']"]
+  Queensboro Bridge: 2518 meters; tagged bridges on route: ["['Queensboro Bridge Outer Roadway', 'Ed Koch Queensboro Bridge Outer Roadway']"]
+  High Bridge: 414 meters; tagged bridges on route: ['High Bridge']
+  Broadway Bridge: 1755 meters; tagged bridges on route: ['Broadway Sidewalk (west side)']
+  Pulaski Bridge: 910 meters; tagged bridges on route: ['', 'Pulaski Bridge']
+  Marine Parkway Bridge: 3022 meters; tagged bridges on route: ["['Beach Channel Drive Greenway', 'Flatbush Avenue Greenway']"]
+  Cross Bay Bridge: 2436 meters; tagged bridges on route: ['', 'Cross Bay Bridge']
+
+Method: default OSMnx walk filter plus cycleways explicitly permitting pedestrians.
+Source responses, boundaries, settings and versions are archived.
+These are structural checks, not field validation of OSM access permissions.
+No walking-time modeling, census-tract/park linkage or optimization performed.

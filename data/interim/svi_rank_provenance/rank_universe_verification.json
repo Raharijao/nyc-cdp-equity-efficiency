@@ -1,0 +1,21 @@
+{
+  "status": "VERIFIED_MATCH_TO_OFFICIAL_NEW_YORK_STATE_RANKS",
+  "comparison_time_utc": "2026-10-18T17:45:52.897782+00:00",
+  "source_url": "https://svi.cdc.gov/Documents/Data/2022/csv/states/NewYork.csv",
+  "source_documentation_url": "https://svi.cdc.gov/dataDownloads/data-download.html",
+  "source_sha256": "b3b46f71f7c2352f78534bd203158a8b4f9de1aabd4a1cb0775506fb2cd2768f",
+  "intake_sha256": "b3b46f71f7c2352f78534bd203158a8b4f9de1aabd4a1cb0775506fb2cd2768f",
+  "intake_rows": 5394,
+  "official_rows": 5394,
+  "same_fips_set": true,
+  "field_mismatch_counts": {
+    "E_TOTPOP": 0,
+    "RPL_THEMES": 0,
+    "RPL_THEME1": 0,
+    "RPL_THEME2": 0,
+    "RPL_THEME3": 0,
+    "RPL_THEME4": 0
+  },
+  "interpretation": "CDC documents that individual-state downloads rank tracts within that state. All supplied ranks and primary population were compared numerically by FIPS. Original download route remains unknown; exact value agreement supports New York state rank interpretation, not national rank interpretation. No ranks were recomputed or replaced.",
+  "input_modified": false
+}
